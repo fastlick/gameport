@@ -28,6 +28,19 @@
     .secondary { color: #ecf4ff; border: 1px solid #475674; margin-top: .8rem; background: #141b31; }
     .secondary:hover { border-color: #75f1ee; }
     a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .guide { margin-top: 1rem; border: 1px solid #475674; border-radius: 1rem; background: #11172a; }
+    .guide summary { padding: 1rem; cursor: pointer; font-weight: 750; line-height: 1.5; color: #7ef3ee; }
+    .guide-body { padding: 0 1rem 1.2rem; }
+    .guide ol { padding-left: 1.4rem; margin: 1rem 0; }
+    .guide li { margin-bottom: 1rem; color: #c9d2e5; line-height: 1.65; }
+    .guide strong { color: #f8faff; }
+    .guide a { color: #7ef3ee; overflow-wrap: anywhere; }
+    .guide-note { padding: .85rem; border-left: 3px solid #7ef3ee; background: #18243a; font-size: .9rem; }
+    .command-label { margin: 1rem 0 .5rem; font-weight: 650; color: #f8faff; }
+    .command { display: block; width: 100%; min-height: 8rem; padding: .8rem; border: 1px solid #475674; border-radius: .65rem; background: #080e1d; color: #f8faff; font: .9rem/1.6 ui-monospace, monospace; resize: vertical; overflow-wrap: anywhere; }
+    .copy-command { width: 100%; margin-top: .65rem; border: 0; font: inherit; cursor: pointer; }
+    .copy-status { margin-top: .5rem; font-size: .9rem; min-height: 1.5rem; }
+    .guide summary:focus-visible, .guide button:focus-visible, .command:focus-visible { outline: 3px solid white; outline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -46,8 +59,39 @@
         <p class="destination">dropdrive.rip</p>
       </div>
     </section>
+    <details class="guide" id="huong-dan-ipa">
+      <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
+      <div class="guide-body">
+        <p class="guide-note">Theo tài liệu siboot hiện tại, cách này yêu cầu iOS 27 trở lên và kết nối Wi-Fi. Kiểm tra phiên bản iOS trước khi làm theo.</p>
+        <ol>
+          <li><strong>Bước 1 — Bật Chế độ nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển, bật lên và khởi động lại máy theo yêu cầu. Nếu chưa thấy mục này, kiểm tra lại khi siboot yêu cầu ghép đôi thiết bị.</li>
+          <li><strong>Bước 2 — Tải ứng dụng</strong><br>Tải hai ứng dụng <strong>a-Shell</strong> và <strong>LocalDevVPN</strong> trên App Store.</li>
+          <li><strong>Bước 3 — Chạy lệnh cài đặt</strong><br>Kết nối Wi-Fi, mở LocalDevVPN và bật kết nối. Sau đó mở a-Shell, dán câu lệnh bên dưới rồi nhấn Return. Giữ a-Shell mở và làm theo hướng dẫn ghép đôi, đăng nhập trên màn hình. Chuẩn bị tài khoản Apple phụ do bạn sở hữu.</li>
+          <li><strong>Bước 4 — Cài game và gia hạn</strong><br>Cài IPA game theo video của kênh. Với tài khoản Apple miễn phí, ứng dụng được ký có thời hạn 7 ngày. Khoảng ngày thứ 6, bật LocalDevVPN, mở lại siboot trong a-Shell và vào <strong>My apps</strong> để gia hạn trước khi hết hạn.</li>
+        </ol>
+        <label class="command-label" for="ipa-command">Câu lệnh trong video</label>
+        <textarea class="command" id="ipa-command" readonly spellcheck="false" rows="4">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
+        <button class="button primary copy-command" type="button" id="copy-ipa-command">Sao chép câu lệnh</button>
+        <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+        <p>Lệnh tải và chạy script từ FrizzleM/siboot. Kiểm tra đúng nguồn trước khi chạy và nhập tài khoản Apple. Xem <a href="https://github.com/FrizzleM/siboot" rel="noopener noreferrer">hướng dẫn gốc của siboot</a>.</p>
+      </div>
+    </details>
     <a class="button secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer">Telegram</a>
     <a class="button secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer">Xem kênh TikTok @gameport_ios</a>
   </main>
+  <script>
+    const commandField = document.getElementById('ipa-command');
+    const copyStatus = document.getElementById('copy-ipa-status');
+    document.getElementById('copy-ipa-command').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(commandField.value);
+        copyStatus.textContent = 'Đã sao chép. Mở a-Shell để dán câu lệnh.';
+      } catch {
+        commandField.focus();
+        commandField.select();
+        copyStatus.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
+      }
+    });
+  </script>
 </body>
 </html>
