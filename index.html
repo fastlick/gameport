@@ -59,6 +59,13 @@
     .cafe-qr { margin-top: 1rem; }
     .cafe-qr img { display: block; width: min(100%, 19rem); height: auto; margin: 1rem auto .75rem; border-radius: 1rem; }
     .cafe-qr a { color: #ffe4bb; font-size: .85rem; }
+    #catalog-search-label { display: block; margin-top: .8rem; font-weight: 650; }
+    #catalog-search { width: 100%; margin: .35rem 0; padding: .65rem; font: inherit; color: inherit; background: #080e1d; border: 1px solid #475674; border-radius: .65rem; }
+    #catalog-search-label[hidden], #catalog-search[hidden] { display: none; }
+    #catalog-count { font-size: .85rem; }
+    #catalog-list { list-style: none; padding: .25rem; margin: .65rem 0 0; max-height: 24rem; overflow: auto; }
+    #catalog-list li { margin: 0; border-bottom: 1px solid #374560; }
+    #catalog-list a { display: block; padding: .55rem .35rem; }
   </style>
 </head>
 <body>
@@ -101,6 +108,158 @@
         <a class="button primary" href="https://drive.google.com/file/d/11wwpJ0MbdwikcnXtmmhZE56Q1BQ1tHfw/view" rel="noopener noreferrer" data-goatcounter-click="myhero-ipa" data-goatcounter-title="Tải IPA My Hero One Justice 2" data-goatcounter-no-session="1">Tải IPA My Hero One Justice 2</a>
       </div>
     </section>
+    <details class="guide" id="thu-vien-game" style="margin-bottom: 1rem;">
+      <summary>Thư viện game iOSPorting · 141 game</summary>
+      <div class="guide-body">
+        <p>Chọn tên game để xem chi tiết trên <a href="https://iosporting.fun/#">iOSPorting</a>.</p>
+        <label id="catalog-search-label" for="catalog-search" hidden>Tìm theo tên game</label>
+        <input id="catalog-search" type="search" autocomplete="off" placeholder="Ví dụ: Celeste, Portal…" hidden>
+        <p id="catalog-count" role="status" hidden></p>
+        <ul id="catalog-list" tabindex="0" aria-label="Danh sách game iOSPorting">
+          <li><a href="https://iosporting.fun/#celeste-a14" rel="noopener noreferrer">Celeste (A14+)</a></li>
+          <li><a href="https://iosporting.fun/#lego-star-wars-the-skywalker-saga" rel="noopener noreferrer">LEGO® Star Wars™: The Skywalker Saga</a></li>
+          <li><a href="https://iosporting.fun/#lollipop-chainsaw-repop" rel="noopener noreferrer">LOLLIPOP CHAINSAW RePOP</a></li>
+          <li><a href="https://iosporting.fun/#burnout-paradise-remastered" rel="noopener noreferrer">Burnout Paradise Remastered</a></li>
+          <li><a href="https://iosporting.fun/#celeste-2" rel="noopener noreferrer">Celeste</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-security-breach" rel="noopener noreferrer">FNaF SB</a></li>
+          <li><a href="https://iosporting.fun/#gigabash" rel="noopener noreferrer">GIGABASH</a></li>
+          <li><a href="https://iosporting.fun/#lego-2k-drive" rel="noopener noreferrer">Lego 2K Drive</a></li>
+          <li><a href="https://iosporting.fun/#portal" rel="noopener noreferrer">Portal</a></li>
+          <li><a href="https://iosporting.fun/#portal-2" rel="noopener noreferrer">Portal 2</a></li>
+          <li><a href="https://iosporting.fun/#trainlax-railway-puzzle-simulator" rel="noopener noreferrer">Trainlax Railway Puzzle Simulator</a></li>
+          <li><a href="https://iosporting.fun/#core-keeper" rel="noopener noreferrer">Core Keeper</a></li>
+          <li><a href="https://iosporting.fun/#devil-may-cry-3-special-edition" rel="noopener noreferrer">Devil May Cry 3 Special Edition</a></li>
+          <li><a href="https://iosporting.fun/#hades-ii" rel="noopener noreferrer">Hades II</a></li>
+          <li><a href="https://iosporting.fun/#hello-kitty-island-adventure" rel="noopener noreferrer">Hello Kitty Island Adventure</a></li>
+          <li><a href="https://iosporting.fun/#mullet-madjack" rel="noopener noreferrer">MULLET MADJACK</a></li>
+          <li><a href="https://iosporting.fun/#plateup" rel="noopener noreferrer">PLATEUP!</a></li>
+          <li><a href="https://iosporting.fun/#resident-evil-4" rel="noopener noreferrer">Resident Evil 4</a></li>
+          <li><a href="https://iosporting.fun/#well-dweller" rel="noopener noreferrer">Well Dweller</a></li>
+          <li><a href="https://iosporting.fun/#little-nightmares" rel="noopener noreferrer">LITTLE NIGHTMARES</a></li>
+          <li><a href="https://iosporting.fun/#little-nightmares-ii" rel="noopener noreferrer">LITTLE NIGHTMARES II</a></li>
+          <li><a href="https://iosporting.fun/#signalis" rel="noopener noreferrer">Signalis</a></li>
+          <li><a href="https://iosporting.fun/#sonic-mania-plus" rel="noopener noreferrer">Sonic Mania Plus</a></li>
+          <li><a href="https://iosporting.fun/#south-park-the-fractured-but-whole" rel="noopener noreferrer">South Park The Fractured But Whole</a></li>
+          <li><a href="https://iosporting.fun/#beach-buggy-racing-2-island-adventure" rel="noopener noreferrer">BBR2IA</a></li>
+          <li><a href="https://iosporting.fun/#blasphemous" rel="noopener noreferrer">Blasphemous</a></li>
+          <li><a href="https://iosporting.fun/#blasphemous-ii" rel="noopener noreferrer">Blasphemous II</a></li>
+          <li><a href="https://iosporting.fun/#dark-souls-remastered-2" rel="noopener noreferrer">DSR</a></li>
+          <li><a href="https://iosporting.fun/#dave-the-diver" rel="noopener noreferrer">DAVE THE DIVER</a></li>
+          <li><a href="https://iosporting.fun/#dragon-loop" rel="noopener noreferrer">Dragon Loop</a></li>
+          <li><a href="https://iosporting.fun/#dredge" rel="noopener noreferrer">DREDGE</a></li>
+          <li><a href="https://iosporting.fun/#kanjozoku-game-car-racing-highway" rel="noopener noreferrer">Kanjozoku Game レーサー - Car Racing &amp; Highway</a></li>
+          <li><a href="https://iosporting.fun/#omori" rel="noopener noreferrer">Omori</a></li>
+          <li><a href="https://iosporting.fun/#soulkin-4" rel="noopener noreferrer">Soulkin</a></li>
+          <li><a href="https://iosporting.fun/#splatoon-raiders" rel="noopener noreferrer">Splatoon raiders</a></li>
+          <li><a href="https://iosporting.fun/#stanley-parable-ultra-deluxe" rel="noopener noreferrer">Stanley Parable Ultra Deluxe</a></li>
+          <li><a href="https://iosporting.fun/#animal-crossing-new-horizons" rel="noopener noreferrer">Animal Crossing: New Horizons</a></li>
+          <li><a href="https://iosporting.fun/#castlevania-belmont-s-curse" rel="noopener noreferrer">Castlevania: Belmont’s Curse</a></li>
+          <li><a href="https://iosporting.fun/#dragon-ball-sparking-zero" rel="noopener noreferrer">DRAGON BALL: Sparking! ZERO</a></li>
+          <li><a href="https://iosporting.fun/#grand-theft-auto-vi" rel="noopener noreferrer">GTA VI</a></li>
+          <li><a href="https://iosporting.fun/#kirby-star-allies" rel="noopener noreferrer">Kirby Star Allies</a></li>
+          <li><a href="https://iosporting.fun/#metal-gear-solid-master-collection-vol-2-bonus-content" rel="noopener noreferrer">METAL GEAR SOLID: MASTER COLLECTION Vol.2 BONUS CONTENT</a></li>
+          <li><a href="https://iosporting.fun/#mortal-kombat-9-xbox" rel="noopener noreferrer">MK9</a></li>
+          <li><a href="https://iosporting.fun/#naruto-x-boruto-ultimate-ninja-storm-connections" rel="noopener noreferrer">NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS</a></li>
+          <li><a href="https://iosporting.fun/#need-for-speed-most-wanted-xbox" rel="noopener noreferrer">NFSMW</a></li>
+          <li><a href="https://iosporting.fun/#sonic-forces-2" rel="noopener noreferrer">Sonic Forces</a></li>
+          <li><a href="https://iosporting.fun/#sonic-frontiers" rel="noopener noreferrer">Sonic Frontiers</a></li>
+          <li><a href="https://iosporting.fun/#sonic-x-shadow-generations" rel="noopener noreferrer">Sonic X Shadow Generations</a></li>
+          <li><a href="https://iosporting.fun/#stray" rel="noopener noreferrer">Stray</a></li>
+          <li><a href="https://iosporting.fun/#terraria" rel="noopener noreferrer">Terraria</a></li>
+          <li><a href="https://iosporting.fun/#the-binding-of-isaac-rebirth" rel="noopener noreferrer">The Binding of Isaac: Rebirth</a></li>
+          <li><a href="https://iosporting.fun/#undertale" rel="noopener noreferrer">Undertale</a></li>
+          <li><a href="https://iosporting.fun/#undertale-yellow" rel="noopener noreferrer">Undertale Yellow</a></li>
+          <li><a href="https://iosporting.fun/#untitled-goose-game" rel="noopener noreferrer">untitled goose game</a></li>
+          <li><a href="https://iosporting.fun/#yo-kai-watch-4-w-english-patch" rel="noopener noreferrer">Yo-kai Watch 4 w English Patch</a></li>
+          <li><a href="https://iosporting.fun/#dragon-ball-xenoverse-2" rel="noopener noreferrer">Dragon Ball Xenoverse 2</a></li>
+          <li><a href="https://iosporting.fun/#hades" rel="noopener noreferrer">Hades</a></li>
+          <li><a href="https://iosporting.fun/#metal-gear-solid-peace-walker-master-collection-version" rel="noopener noreferrer">Peace Walker</a></li>
+          <li><a href="https://iosporting.fun/#persona-4-golden-2" rel="noopener noreferrer">Persona 4 Golden</a></li>
+          <li><a href="https://iosporting.fun/#prince-of-persia-lost-crown" rel="noopener noreferrer">Prince of Persia Lost Crown</a></li>
+          <li><a href="https://iosporting.fun/#psi-ops-the-mindgate-conspiracy-xbox" rel="noopener noreferrer">Psi-Ops: The Mindgate Conspiracy Xbox</a></li>
+          <li><a href="https://iosporting.fun/#shin-megami-tensei-v" rel="noopener noreferrer">SMTV</a></li>
+          <li><a href="https://iosporting.fun/#the-legend-of-zelda-tears-of-the-kingdom" rel="noopener noreferrer">TOTK</a></li>
+          <li><a href="https://iosporting.fun/#until-then" rel="noopener noreferrer">Until Then</a></li>
+          <li><a href="https://iosporting.fun/#assassin-s-creed-iv-black-flag" rel="noopener noreferrer">AC4 Black Flag</a></li>
+          <li><a href="https://iosporting.fun/#donkey-kong-country-tropical-freeze" rel="noopener noreferrer">DKCTF</a></li>
+          <li><a href="https://iosporting.fun/#high-on-life" rel="noopener noreferrer">High On Life</a></li>
+          <li><a href="https://iosporting.fun/#medal-of-honor-allied-assault" rel="noopener noreferrer">MoD: AA</a></li>
+          <li><a href="https://iosporting.fun/#super-test-not-yet" rel="noopener noreferrer">Mario Tennis</a></li>
+          <li><a href="https://iosporting.fun/#ultrakill" rel="noopener noreferrer">ULTRAKILL</a></li>
+          <li><a href="https://iosporting.fun/#cult-of-the-lamb" rel="noopener noreferrer">Cult Of The Lamb</a></li>
+          <li><a href="https://iosporting.fun/#cuphead" rel="noopener noreferrer">Cuphead</a></li>
+          <li><a href="https://iosporting.fun/#dark-souls-remastered" rel="noopener noreferrer">Dark Souls</a></li>
+          <li><a href="https://iosporting.fun/#dawnfolk" rel="noopener noreferrer">Dawnfolk</a></li>
+          <li><a href="https://iosporting.fun/#dead-cells" rel="noopener noreferrer">Dead Cells</a></li>
+          <li><a href="https://iosporting.fun/#deltarune" rel="noopener noreferrer">DELTARUNE</a></li>
+          <li><a href="https://iosporting.fun/#demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles" rel="noopener noreferrer">Demon Slayer</a></li>
+          <li><a href="https://iosporting.fun/#diablo-iii" rel="noopener noreferrer">Diablo III</a></li>
+          <li><a href="https://iosporting.fun/#dispatch" rel="noopener noreferrer">Dispatch</a></li>
+          <li><a href="https://iosporting.fun/#dungeons-of-hinterburg" rel="noopener noreferrer">DoH</a></li>
+          <li><a href="https://iosporting.fun/#factorio" rel="noopener noreferrer">Factorio</a></li>
+          <li><a href="https://iosporting.fun/#geometry-dash" rel="noopener noreferrer">Geometry Dash</a></li>
+          <li><a href="https://iosporting.fun/#hogwarts-legacy" rel="noopener noreferrer">Hogwarts Legacy</a></li>
+          <li><a href="https://iosporting.fun/#hollow-knight" rel="noopener noreferrer">Hollow Knight</a></li>
+          <li><a href="https://iosporting.fun/#hollow-knight-silksong" rel="noopener noreferrer">Silksong</a></li>
+          <li><a href="https://iosporting.fun/#silk-song-lite-mods" rel="noopener noreferrer">Silk song lite mods</a></li>
+          <li><a href="https://iosporting.fun/#tom-clancy-s-ghost-recon-2-summit-strike" rel="noopener noreferrer">Ghost Recon 2: Summit Strike</a></li>
+          <li><a href="https://iosporting.fun/#tom-clancy-s-ghost-recon-2-xbox" rel="noopener noreferrer">Ghost Recon 2</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds" rel="noopener noreferrer">Angry Birds</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-epic" rel="noopener noreferrer">Angry Birds Epic</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-go" rel="noopener noreferrer">Angry Birds Go!</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-rio" rel="noopener noreferrer">Angry Birds Rio</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-seasons" rel="noopener noreferrer">Angry Birds Seasons</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-space" rel="noopener noreferrer">Angry Birds Space</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-star-wars" rel="noopener noreferrer">Angry Birds Star Wars</a></li>
+          <li><a href="https://iosporting.fun/#angry-birds-star-wars-ii" rel="noopener noreferrer">Angry Birds Star Wars II</a></li>
+          <li><a href="https://iosporting.fun/#animal-well" rel="noopener noreferrer">Animal Well</a></li>
+          <li><a href="https://iosporting.fun/#astral-chain" rel="noopener noreferrer">Astral Chain</a></li>
+          <li><a href="https://iosporting.fun/#bad-piggies" rel="noopener noreferrer">Bad Piggies</a></li>
+          <li><a href="https://iosporting.fun/#ball-x-pit" rel="noopener noreferrer">BALL x PIT</a></li>
+          <li><a href="https://iosporting.fun/#forza-horizon-xbox-360-ios-port" rel="noopener noreferrer">FH1</a></li>
+          <li><a href="https://iosporting.fun/#nier-automata-the-end-of-yorha-edition" rel="noopener noreferrer">NieR: Automata - The End of YoRHa Edition</a></li>
+          <li><a href="https://iosporting.fun/#paper-mario-the-thousand-year-door" rel="noopener noreferrer">TTYD</a></li>
+          <li><a href="https://iosporting.fun/#super-mario-3d-world-bowser-s-fury" rel="noopener noreferrer">SM3DW+BF</a></li>
+          <li><a href="https://iosporting.fun/#super-mario-odyssey" rel="noopener noreferrer">Super Mario Odyssey</a></li>
+          <li><a href="https://iosporting.fun/#the-legend-of-zelda-echoes-of-wisdom" rel="noopener noreferrer">Echoes of Wisdom</a></li>
+          <li><a href="https://iosporting.fun/#the-legend-of-zelda-ocarina-of-time" rel="noopener noreferrer">OOTR</a></li>
+          <li><a href="https://iosporting.fun/#disco-elysium" rel="noopener noreferrer">Disco Elysium</a></li>
+          <li><a href="https://iosporting.fun/#dragon-ball-sparking-zero-6" rel="noopener noreferrer">Dbsz</a></li>
+          <li><a href="https://iosporting.fun/#castlevania" rel="noopener noreferrer">Castlevania Dominus Collection</a></li>
+          <li><a href="https://iosporting.fun/#pragmata" rel="noopener noreferrer">Pragmata</a></li>
+          <li><a href="https://iosporting.fun/#bayonetta-2" rel="noopener noreferrer">Bayonetta 2</a></li>
+          <li><a href="https://iosporting.fun/#mirror-s-edge" rel="noopener noreferrer">Mirror's Edge</a></li>
+          <li><a href="https://iosporting.fun/#platform-9-no-way-out" rel="noopener noreferrer">Platform 9 - NO WAY OUT</a></li>
+          <li><a href="https://iosporting.fun/#sonic-forces" rel="noopener noreferrer">Sonic Forces</a></li>
+          <li><a href="https://iosporting.fun/#sonic-superstars" rel="noopener noreferrer">Sonic superstars</a></li>
+          <li><a href="https://iosporting.fun/#grand-theft-auto-vice-city-definitive" rel="noopener noreferrer">GTA Vice City Definitive</a></li>
+          <li><a href="https://iosporting.fun/#persona-5-royal" rel="noopener noreferrer">Persona 5 Royal</a></li>
+          <li><a href="https://iosporting.fun/#assassin-s-creed-2" rel="noopener noreferrer">AC2</a></li>
+          <li><a href="https://iosporting.fun/#mk8d" rel="noopener noreferrer">MK8D</a></li>
+          <li><a href="https://iosporting.fun/#pok-mon-lza" rel="noopener noreferrer">Pokémon LZA</a></li>
+          <li><a href="https://iosporting.fun/#pok-mon-sword" rel="noopener noreferrer">Pokémon sword</a></li>
+          <li><a href="https://iosporting.fun/#the-legend-of-zelda-breath-of-the-wild" rel="noopener noreferrer">Zelda BOTW</a></li>
+          <li><a href="https://iosporting.fun/#zelda-links-awakening" rel="noopener noreferrer">Zelda LA</a></li>
+          <li><a href="https://iosporting.fun/#counterflame" rel="noopener noreferrer">CF</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-3" rel="noopener noreferrer">FNaF 3</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-4" rel="noopener noreferrer">FNaF 4</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-6-pizzeria-simulator" rel="noopener noreferrer">FNaF 6</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-help-wanted" rel="noopener noreferrer">FNaF HW</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-sister-location" rel="noopener noreferrer">FNaF SL</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-ultimate-custom-night" rel="noopener noreferrer">FNaF UCN</a></li>
+          <li><a href="https://iosporting.fun/#legend-of-zelda-tears-of-the-kingdom" rel="noopener noreferrer">TOTK</a></li>
+          <li><a href="https://iosporting.fun/#minecraft-rust-edition" rel="noopener noreferrer">Minecraft</a></li>
+          <li><a href="https://iosporting.fun/#super-smash-bros-ultimate" rel="noopener noreferrer">SSBU</a></li>
+          <li><a href="https://iosporting.fun/#bayonetta-ios" rel="noopener noreferrer">Bayonetta iOS</a></li>
+          <li><a href="https://iosporting.fun/#donkey-kong-bananza" rel="noopener noreferrer">DK Bananza</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-2" rel="noopener noreferrer">FNaF 2</a></li>
+          <li><a href="https://iosporting.fun/#five-nights-at-freddy-s-9" rel="noopener noreferrer">FNaF 1</a></li>
+          <li><a href="https://iosporting.fun/#grand-theft-auto-san-andreas" rel="noopener noreferrer">GTA SA</a></li>
+          <li><a href="https://iosporting.fun/#ocarina-retuned" rel="noopener noreferrer">OOT ReTuned</a></li>
+          <li><a href="https://iosporting.fun/#pokemon-pokopika" rel="noopener noreferrer">Pokemon pokopia</a></li>
+        </ul>
+      </div>
+    </details>
     <section class="game" aria-labelledby="youtube-vip-title" style="margin-top: 1rem;">
       <img src="youtube-vip.webp" width="1064" height="532" loading="lazy" alt="Ảnh bìa YouTube VIP với biểu tượng phát video trên nền xanh tím">
       <div class="content">
@@ -201,5 +360,31 @@
     };
   </script>
   <script data-goatcounter="https://gameport-ios-fastlick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    {
+      const search = document.getElementById('catalog-search');
+      const label = document.getElementById('catalog-search-label');
+      const count = document.getElementById('catalog-count');
+      const list = document.getElementById('catalog-list');
+      const entries = Array.from(list.children, row => ({
+        row,
+        name: row.textContent.toLocaleLowerCase('vi')
+      }));
+      function filterCatalog() {
+        const term = search.value.trim().toLocaleLowerCase('vi');
+        let matches = 0;
+        for (const entry of entries) {
+          const match = entry.name.includes(term);
+          entry.row.hidden = !match;
+          matches += Number(match);
+        }
+        count.textContent = matches ? matches + ' game' : 'Không tìm thấy game phù hợp.';
+        list.scrollTop = 0;
+      }
+      label.hidden = search.hidden = count.hidden = false;
+      search.addEventListener('input', filterCatalog);
+      filterCatalog();
+    }
+  </script>
 </body>
 </html>
