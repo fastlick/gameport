@@ -123,15 +123,46 @@
       <div class="guide-body">
         <p class="guide-note">Theo tài liệu siboot hiện tại, cách này yêu cầu iOS 27 trở lên và kết nối Wi-Fi. Kiểm tra phiên bản iOS trước khi làm theo.</p>
         <ol>
-          <li><strong>Bước 1 — Bật Chế độ nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển, bật lên và khởi động lại máy theo yêu cầu. Nếu chưa thấy mục này, kiểm tra lại khi siboot yêu cầu ghép đôi thiết bị.</li>
-          <li><strong>Bước 2 — Tải ứng dụng</strong><br>Tải hai ứng dụng <strong>a-Shell</strong> và <strong>LocalDevVPN</strong> trên App Store.</li>
-          <li><strong>Bước 3 — Chạy lệnh cài đặt</strong><br>Kết nối Wi-Fi, mở LocalDevVPN và bật kết nối. Sau đó mở a-Shell, dán câu lệnh bên dưới rồi nhấn Return. Giữ a-Shell mở và làm theo hướng dẫn ghép đôi, đăng nhập trên màn hình. Chuẩn bị tài khoản Apple phụ do bạn sở hữu.</li>
-          <li><strong>Bước 4 — Cài game và gia hạn</strong><br>Cài IPA game theo video của kênh. Với tài khoản Apple miễn phí, ứng dụng được ký có thời hạn 7 ngày. Khoảng ngày thứ 6, bật LocalDevVPN, mở lại siboot trong a-Shell và vào <strong>My apps</strong> để gia hạn trước khi hết hạn.</li>
-        </ol>
-        <label class="command-label" for="ipa-command">Câu lệnh trong video</label>
+          <li><strong>Bước 1: Bật chế độ nhà phát triển</strong><br>
+            Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển (Developer Mode).<br>
+            Bật và khởi động lại thiết bị.<br>
+            Nếu chưa thấy tùy chọn này, hãy đợi siboot chuyển sang trạng thái chờ ghép nối.
+          </li>
+          <li><strong>Bước 2: Kết nối LocalDevVPN</strong><br>
+            Kết nối Wi-Fi.<br>
+            Mở LocalDevVPN và nhấn <strong>Connect</strong>.
+          </li>
+          <li><strong>Bước 3: Cài đặt siboot</strong><br>
+            Mở a-Shell hoặc a-Shell mini.<br>
+            <label class="command-label" for="ipa-command">Dán lệnh sau và nhấn Return:</label>
         <textarea class="command" id="ipa-command" readonly spellcheck="false" rows="4">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
         <button class="button primary copy-command" type="button" id="copy-ipa-command">Sao chép câu lệnh</button>
         <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+
+            Cho phép quyền truy cập mạng cục bộ (<strong>Allow</strong>).<br>
+            Vào tab <strong>Install</strong>, chọn ứng dụng muốn cài và nhấn <strong>Install</strong>.
+          </li>
+          <li><strong>Bước 4: Ghép nối thiết bị (chỉ thực hiện một lần)</strong><br>
+            Nhấn <strong>Start pairing</strong>.<br>
+            Cửa sổ hình trong hình (PiP) sẽ hiển thị mã ghép nối.<br>
+            Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → <strong>Pair with siboot</strong> (ở cuối trang).<br>
+            Nhập mật mã thiết bị và mã ghép nối 6 chữ số.<br>
+            Quay lại a-Shell.
+          </li>
+          <li><strong>Bước 5: Đăng nhập tài khoản Apple</strong><br>
+            Nhập email, mật khẩu và mã xác minh Apple.<br>
+            Theo nhà phát triển, siboot không lưu mật khẩu.
+          </li>
+          <li><strong>Bước 6: Tin cậy ứng dụng</strong><br>
+            Vào Cài đặt → Cài đặt chung → Quản lý VPN &amp; Thiết bị.<br>
+            Chọn tài khoản Apple và cấp quyền tin cậy.
+          </li>
+          <li><strong>Bước 7: Sử dụng và gia hạn</strong><br>
+            Luôn giữ a-Shell mở khi siboot đang hoạt động.<br>
+            Tài khoản miễn phí: ứng dụng có hiệu lực 7 ngày, gia hạn tại mục <strong>My apps</strong>.<br>
+            Tài khoản trả phí (nhóm): hiệu lực 1 năm.
+          </li>
+        </ol>
         <p>Lệnh tải và chạy script từ FrizzleM/siboot. Kiểm tra đúng nguồn trước khi chạy và nhập tài khoản Apple. Xem <a href="https://github.com/FrizzleM/siboot" rel="noopener noreferrer">hướng dẫn gốc của siboot</a>.</p>
       </div>
     </details>
