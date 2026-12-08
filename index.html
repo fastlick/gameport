@@ -41,6 +41,21 @@
     .copy-command { width: 100%; margin-top: .65rem; border: 0; font: inherit; cursor: pointer; }
     .copy-status { margin-top: .5rem; font-size: .9rem; min-height: 1.5rem; }
     .guide summary:focus-visible, .guide button:focus-visible, .command:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+    .cafe-card { position: relative; margin-top: 1.4rem; padding: 1.5rem 1.2rem; text-align: center; border: 1px solid #b7a0eb70; border-radius: 1.4rem; background: radial-gradient(circle at 50% 0, #68456c66, transparent 75%), #17172c; overflow: hidden; }
+    .cafe-sticker { position: relative; width: 6rem; height: 5.5rem; margin: .3rem auto .9rem; animation: cafe-bob 3s ease-in-out infinite; }
+    .cafe-cup { position: absolute; left: .7rem; top: 1.3rem; width: 4rem; height: 3.4rem; background: #fff0d9; border: 3px solid #e7bb96; border-radius: .5rem .5rem 1.5rem 1.5rem; box-shadow: 0 .4rem 0 #080b1830; }
+    .cafe-cup::before { content: ''; position: absolute; right: -1.1rem; top: .3rem; width: 1rem; height: 1.4rem; border: 5px solid #e7bb96; border-left: 0; border-radius: 0 1rem 1rem 0; }
+    .cafe-face { display: block; padding-top: .6rem; color: #614136; font-size: 1.35rem; font-weight: 800; letter-spacing: .1rem; }
+    .cafe-cheeks { position: absolute; top: 1.8rem; left: .45rem; width: .65rem; height: .3rem; border-radius: 50%; background: #ee9caa; box-shadow: 2.15rem 0 #ee9caa; }
+    .cafe-heart { position: absolute; right: .1rem; top: 0; color: #ffadd1; font-size: 1.4rem; animation: cafe-heart 2.8s ease-in-out infinite; }
+    .cafe-sparkle { position: absolute; left: .1rem; top: .3rem; color: #ffe6a2; font-size: 1.25rem; animation: cafe-heart 3.5s ease-in-out infinite .4s; }
+    .cafe-card h2 { font-size: 1.15rem; color: #ffe8ce; margin-bottom: .65rem; }
+    .cafe-card p { max-width: 24rem; margin-inline: auto; font-size: .92rem; color: #e6d6ee; }
+    .cafe-card .cafe-thanks { margin-top: .8rem; color: #bfaecb; font-size: .8rem; }
+    @keyframes cafe-bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+    @keyframes cafe-heart { 0%,100% { transform: translateY(0) scale(.9); opacity: .65; } 50% { transform: translateY(-7px) scale(1.1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .cafe-sticker, .cafe-heart, .cafe-sparkle { animation: none; } }
   </style>
 </head>
 <body>
@@ -119,6 +134,13 @@
     </details>
     <a class="button secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram</a>
     <a class="button secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">Xem kênh TikTok @gameport_ios</a>
+
+    <section class="cafe-card" aria-labelledby="cafe-title">
+      <div class="cafe-sticker" aria-hidden="true"><span class="cafe-sparkle">✦</span><div class="cafe-cup"><span class="cafe-face">• ᴗ •</span><span class="cafe-cheeks"></span></div><span class="cafe-heart">♥</span></div>
+      <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
+      <p>Ủng hộ Ly cafe để có động lực vọc vạch share cho anh em</p>
+      <p class="cafe-thanks">Cảm ơn anh em đã đồng hành cùng Ly ♡</p>
+    </section>
   </main>
   <script>
     const commandField = document.getElementById('ipa-command');
