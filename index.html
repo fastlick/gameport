@@ -56,6 +56,12 @@
     @keyframes cafe-bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
     @keyframes cafe-heart { 0%,100% { transform: translateY(0) scale(.9); opacity: .65; } 50% { transform: translateY(-7px) scale(1.1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .cafe-sticker, .cafe-heart, .cafe-sparkle { animation: none; } }
+    .cafe-qr { margin-top: 1rem; }
+    .cafe-qr summary { display: block; padding: .8rem 1rem; border-radius: .85rem; background: #ffe4bb; color: #493123; cursor: pointer; font-weight: 750; list-style: none; }
+    .cafe-qr summary::-webkit-details-marker { display: none; }
+    .cafe-qr summary:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .cafe-qr img { display: block; width: min(100%, 19rem); height: auto; margin: 1rem auto .75rem; border-radius: 1rem; }
+    .cafe-qr a { color: #ffe4bb; font-size: .85rem; }
   </style>
 </head>
 <body>
@@ -139,6 +145,11 @@
       <div class="cafe-sticker" aria-hidden="true"><span class="cafe-sparkle">✦</span><div class="cafe-cup"><span class="cafe-face">• ᴗ •</span><span class="cafe-cheeks"></span></div><span class="cafe-heart">♥</span></div>
       <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
       <p>Ủng hộ Ly cafe để có động lực vọc vạch share cho anh em</p>
+      <details class="cafe-qr">
+        <summary>☕ Mở mã QR ủng hộ Ly</summary>
+        <img src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ cafe cho Ly">
+        <a href="ly-cafe-qr.jpeg" download="QR-ung-ho-Ly.jpeg">Lưu ảnh QR về máy</a>
+      </details>
       <p class="cafe-thanks">Cảm ơn anh em đã đồng hành cùng Ly ♡</p>
     </section>
   </main>
