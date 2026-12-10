@@ -354,11 +354,12 @@
       sky.appendChild(flake);
     }
     const music = document.getElementById('holiday-music');
-    music.volume = 0.3;
+    music.volume = 0.5;
     function playMusic() {
       if (!document.hidden) music.play().catch(() => {});
     }
-    document.addEventListener('click', playMusic);
+    document.addEventListener('touchend', playMusic, { passive: true, capture: true });
+    document.addEventListener('click', playMusic, true);
     document.addEventListener('keydown', playMusic);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) music.pause();
