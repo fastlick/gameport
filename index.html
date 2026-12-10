@@ -62,7 +62,13 @@
     .imported-game { margin-top: 1rem; }
     .imported-game img { object-fit: contain; background: #090e1b; }
   
-    #music-toggle { padding: .65rem 1.2rem; min-height: 44px; border: 1px solid #5eead4; border-radius: 99px; color: #bcfff4; background: #112533; font: inherit; cursor: pointer; }
+    .winter-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; color: #e4faff; }
+    .winter-sky span { position: absolute; top: -2rem; opacity: .62; animation: snowfall var(--speed) linear var(--delay) infinite; }
+    @keyframes snowfall { to { transform: translate(24px, calc(100vh + 4rem)) rotate(130deg); } }
+    .holiday-trim { display: flex; align-items: center; justify-content: center; gap: .65rem; font-size: 1.5rem; margin: .7rem auto; }
+    .holiday-trim::before, .holiday-trim::after { content: ''; width: 2.5rem; height: 2px; background: linear-gradient(90deg, transparent, #f7cc75); }
+    .holiday-trim::after { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { .winter-sky { display: none; } }
     @media (prefers-reduced-motion: no-preference) {
       .game.card-enter { animation: card-enter .48s ease-out both; }
       @keyframes card-enter { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -70,13 +76,15 @@
 </style>
 </head>
 <body>
+  <div class="winter-sky" aria-hidden="true"></div>
+  <audio id="holiday-music" src="noel-remix.mp3" loop preload="metadata" playsinline></audio>
   <main>
     <header>
       <img class="avatar" src="avatar.webp" width="320" height="320" alt="">
       <h1>Port Game iOS</h1>
       <p class="handle">@gameport_ios</p>
       <p>Hướng dẫn &amp; review game port trên iPhone.</p>
-      <button type="button" id="music-toggle" hidden>♫ Bật nhạc</button>
+      <div class="holiday-trim" aria-hidden="true">🎄 <span>🎅🏻</span> 🎁</div>
     </header>
     <section class="game imported-game" id="dragon-ball-xenoverse-2" aria-labelledby="xenoverse-title" style="margin: 0 0 1rem;">
       <img src="xenoverse-patrol.jpg" width="960" height="480" loading="lazy" decoding="async" alt="">
@@ -335,50 +343,28 @@
   <script data-goatcounter="https://gameport-ios-fastlick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   (() => {
-    const button = document.getElementById('music-toggle');
-    const AudioEngine = window.AudioContext || window.webkitAudioContext;
-    if (AudioEngine) button.hidden = false;
-    let audio;
-    let timer;
-    const melody = [64, 67, 71, 69, 67, 0, 64, 62, 60, 64, 67, 0, 69, 67, 62, 0];
-    function stopMusic() {
-      clearInterval(timer);
-      if (audio) audio.close().catch(() => {});
-      audio = null;
-      button.textContent = '♫ Bật nhạc';
+    const sky = document.querySelector('.winter-sky');
+    for (let i = 0; i < 22; i++) {
+      const flake = document.createElement('span');
+      flake.textContent = i % 4 === 0 ? '❄' : '•';
+      flake.style.left = ((i * 47) % 100) + '%';
+      flake.style.fontSize = (8 + (i * 3) % 10) + 'px';
+      flake.style.setProperty('--speed', (9 + i % 7) + 's');
+      flake.style.setProperty('--delay', -(i * 2.37) + 's');
+      sky.appendChild(flake);
     }
-    button.addEventListener('click', async () => {
-      if (audio) { stopMusic(); return; }
-      const context = new AudioEngine();
-      audio = context;
-      try {
-        await context.resume();
-        if (audio !== context) return;
-        button.textContent = '♫ Tắt nhạc';
-        let beat = 0;
-        function tone(note, length, level, type) {
-          const oscillator = context.createOscillator();
-          const gain = context.createGain();
-          const now = context.currentTime;
-          oscillator.type = type;
-          oscillator.frequency.value = 440 * 2 ** ((note - 69) / 12);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(level, now + 0.018);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
-          oscillator.connect(gain).connect(context.destination);
-          oscillator.start(now);
-          oscillator.stop(now + length);
-        }
-        function playBeat() {
-          if (melody[beat]) tone(melody[beat], 0.38, 0.055, 'triangle');
-          if (beat % 4 === 0) tone([45, 41, 48, 43][beat / 4], 1.05, 0.07, 'sine');
-          beat = (beat + 1) % melody.length;
-        }
-        playBeat();
-        timer = setInterval(playBeat, 340);
-      } catch { if (audio === context) stopMusic(); }
+    const music = document.getElementById('holiday-music');
+    music.volume = 0.3;
+    function playMusic() {
+      if (!document.hidden) music.play().catch(() => {});
+    }
+    document.addEventListener('click', playMusic);
+    document.addEventListener('keydown', playMusic);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) music.pause();
+      else playMusic();
     });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
+    playMusic();
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) if (entry.isIntersecting) {
