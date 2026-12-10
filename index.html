@@ -73,6 +73,17 @@
       .game.card-enter { animation: card-enter .48s ease-out both; }
       @keyframes card-enter { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     }
+
+    #port-notice { box-sizing: border-box; width: min(26rem, calc(100% - 2rem)); max-height: 86vh; overflow: auto; padding: 1.5rem; border: 1px solid #438c91; border-radius: 22px; background: #101c30; color: #f6f9ff; box-shadow: 0 18px 70px #0009; margin: auto; }
+    #port-notice::backdrop { background: #040a16ba; }
+    .notice-brand { display: flex; align-items: center; gap: .7rem; color: #9af4e9; font-weight: 700; }
+    .notice-brand img { width: 48px; height: 48px; border-radius: 14px; }
+    #port-notice h2 { margin: 1rem 0 .65rem; }
+    #port-notice p { line-height: 1.55; }
+    .notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+    .notice-actions button { min-height: 44px; padding: .6rem 1.3rem; background: #79ede0; border: 0; border-radius: 12px; font: inherit; font-weight: 700; color: #102336; cursor: pointer; }
+    .notice-actions a { color: #9af4e9; }
+    @media (prefers-reduced-motion: no-preference) { .notice-sticker { display: inline-block; animation: bell-tilt 1s ease-in-out 3; } @keyframes bell-tilt { 25% { transform: rotate(-14deg); } 65% { transform: rotate(12deg); } } }
 </style>
 </head>
 <body>
@@ -396,5 +407,13 @@
     }
   })();
   </script>
+  <dialog id="port-notice" aria-labelledby="notice-heading" aria-describedby="notice-device notice-feedback">
+    <div class="notice-brand"><img src="avatar.webp" width="48" height="48" alt=""> Port Game iOS <span aria-hidden="true" class="notice-sticker">🔔</span></div>
+    <h2 id="notice-heading">Anh em lưu ý trước khi tải game</h2>
+    <p id="notice-device">Mình chưa test game trên tất cả các dòng iPhone. Để chơi ổn định hơn, mình khuyên anh em dùng <strong>iPhone 12 trở lên</strong> và xem yêu cầu riêng của từng game.</p>
+    <p id="notice-feedback">Các bản port vẫn còn lỗi. Nếu gặp lỗi, anh em gửi giúp mình tên game, dòng iPhone và mô tả lỗi qua Telegram để mình kiểm tra, tối ưu nhé!</p>
+    <form method="dialog" class="notice-actions"><button autofocus>Đã hiểu</button><a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Báo lỗi qua Telegram</a></form>
+  </dialog>
+  <script>document.getElementById('port-notice').showModal();</script>
 </body>
 </html>
