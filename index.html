@@ -77,7 +77,7 @@
 </head>
 <body>
   <div class="winter-sky" aria-hidden="true"></div>
-  <audio id="holiday-music" src="noel-remix.mp3" loop preload="metadata" playsinline></audio>
+  <audio id="holiday-music" src="rum-and-coke.mp3" preload="metadata" playsinline></audio>
   <main>
     <header>
       <img class="avatar" src="avatar.webp" width="320" height="320" alt="">
@@ -354,7 +354,14 @@
       sky.appendChild(flake);
     }
     const music = document.getElementById('holiday-music');
-    music.volume = 0.5;
+    const tracks = ['rum-and-coke.mp3', 'noel-remix.mp3'];
+    let trackIndex = 0;
+    music.volume = 0.75;
+    music.addEventListener('ended', () => {
+      trackIndex = (trackIndex + 1) % tracks.length;
+      music.src = tracks[trackIndex];
+      playMusic();
+    });
     function playMusic() {
       if (!document.hidden) music.play().catch(() => {});
     }
