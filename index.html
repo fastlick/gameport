@@ -85,6 +85,7 @@
       <p class="handle">@gameport_ios</p>
       <p>Hướng dẫn &amp; review game port trên iPhone.</p>
       <div class="holiday-trim" aria-hidden="true">🎄 <span>🎅🏻</span> 🎁</div>
+      <p id="sound-hint" hidden aria-live="polite"></p>
     </header>
     <section class="game imported-game" id="dragon-ball-xenoverse-2" aria-labelledby="xenoverse-title" style="margin: 0 0 1rem;">
       <img src="xenoverse-patrol.jpg" width="960" height="480" loading="lazy" decoding="async" alt="">
@@ -356,16 +357,27 @@
     const music = document.getElementById('holiday-music');
     const tracks = ['rum-and-coke.mp3', 'noel-remix.mp3'];
     let trackIndex = 0;
-    music.volume = 0.75;
+    music.volume = 1;
+    music.muted = false;
+    const hint = document.getElementById('sound-hint');
+    music.addEventListener('playing', () => { hint.hidden = true; });
     music.addEventListener('ended', () => {
       trackIndex = (trackIndex + 1) % tracks.length;
       music.src = tracks[trackIndex];
       playMusic();
     });
     function playMusic() {
-      if (!document.hidden) music.play().catch(() => {});
+      if (document.hidden || !music.paused) return;
+      music.play().catch(error => {
+        if (error.name === 'AbortError' || !music.paused) return;
+        hint.textContent = error.name === 'NotAllowedError'
+          ? '♫ Chạm vào tên kênh để nghe nhạc nền.'
+          : 'Chưa tải được nhạc. Chạm vào tên kênh để thử lại.';
+        hint.hidden = false;
+      });
     }
     document.addEventListener('touchend', playMusic, { passive: true, capture: true });
+    document.addEventListener('pointerup', playMusic, true);
     document.addEventListener('click', playMusic, true);
     document.addEventListener('keydown', playMusic);
     document.addEventListener('visibilitychange', () => {
