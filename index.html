@@ -124,6 +124,7 @@
 <body>
   <div class="winter-sky" aria-hidden="true"></div>
   <audio id="holiday-music" src="noel-remix.mp3" autoplay preload="auto" playsinline></audio>
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-toggle-label">Bật nhạc</span></button>
   <main>
     <header>
       <img class="avatar" src="avatar.webp" width="320" height="320" alt="">
@@ -474,7 +475,8 @@
       userPausedMusic = false;
       playMusic();
     });
-    function playMusic() {
+    function playMusic(event) {
+      if (event?.target?.closest?.('#music-toggle')) return;
       if (document.hidden || userPausedMusic || !music.paused) return;
       music.play().catch(error => {
         if (error.name === 'AbortError' || !music.paused) return;
@@ -513,6 +515,5 @@
     <form method="dialog" class="notice-actions"><button autofocus>Đã hiểu</button><a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Báo lỗi qua Telegram</a></form>
   </dialog>
   <script>document.getElementById('port-notice').showModal();</script>
-  <button id="music-toggle" class="music-toggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-toggle-label">Bật nhạc</span></button>
 </body>
 </html>
