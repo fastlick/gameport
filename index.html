@@ -371,49 +371,23 @@
     <details class="guide" id="huong-dan-ipa">
       <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
       <div class="guide-body">
-        <p class="guide-note">Theo tài liệu siboot hiện tại, cách này yêu cầu iOS 27 trở lên và kết nối Wi-Fi. Kiểm tra phiên bản iOS trước khi làm theo.</p>
+        <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu iOS 27 trở lên và Wi-Fi. Với iOS 17.4–26.x, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
         <ol>
-          <li><strong>Bước 1: Bật chế độ nhà phát triển</strong><br>
-            Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển (Developer Mode).<br>
-            Bật và khởi động lại thiết bị.<br>
-            Nếu chưa thấy tùy chọn này, hãy đợi siboot chuyển sang trạng thái chờ ghép nối.
+          <li><strong>Bước 1: Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback">cấu hình Loopback</a>, mở WireGuard, nhấn dấu + → tạo từ tệp rồi chọn Loopback.conf.</li>
+          <li><strong>Bước 2: Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
+          <li><strong>Bước 3: Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
+            <label class="command-label" for="ipa-command">Lệnh cài siboot:</label>
+            <textarea class="command" id="ipa-command" readonly spellcheck="false" rows="4">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
+            <button class="button primary copy-command" type="button" id="copy-ipa-command">Sao chép câu lệnh</button>
+            <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+            Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
           </li>
-          <li><strong>Bước 2: Kết nối LocalDevVPN</strong><br>
-            Kết nối Wi-Fi.<br>
-            Mở LocalDevVPN và nhấn <strong>Connect</strong>.
-          </li>
-          <li><strong>Bước 3: Cài đặt siboot</strong><br>
-            Mở a-Shell hoặc a-Shell mini.<br>
-            <label class="command-label" for="ipa-command">Dán lệnh sau và nhấn Return:</label>
-        <textarea class="command" id="ipa-command" readonly spellcheck="false" rows="4">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
-        <button class="button primary copy-command" type="button" id="copy-ipa-command">Sao chép câu lệnh</button>
-        <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
-
-            Cho phép quyền truy cập mạng cục bộ (<strong>Allow</strong>).<br>
-            Vào tab <strong>Install</strong>, chọn ứng dụng muốn cài và nhấn <strong>Install</strong>.
-          </li>
-          <li><strong>Bước 4: Ghép nối thiết bị (chỉ thực hiện một lần)</strong><br>
-            Nhấn <strong>Start pairing</strong>.<br>
-            Cửa sổ hình trong hình (PiP) sẽ hiển thị mã ghép nối.<br>
-            Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → <strong>Pair with siboot</strong> (ở cuối trang).<br>
-            Nhập mật mã thiết bị và mã ghép nối 6 chữ số.<br>
-            Quay lại a-Shell.
-          </li>
-          <li><strong>Bước 5: Đăng nhập tài khoản Apple</strong><br>
-            Nhập email, mật khẩu và mã xác minh Apple.<br>
-            Theo nhà phát triển, siboot không lưu mật khẩu.
-          </li>
-          <li><strong>Bước 6: Tin cậy ứng dụng</strong><br>
-            Vào Cài đặt → Cài đặt chung → Quản lý VPN &amp; Thiết bị.<br>
-            Chọn tài khoản Apple và cấp quyền tin cậy.
-          </li>
-          <li><strong>Bước 7: Sử dụng và gia hạn</strong><br>
-            Luôn giữ a-Shell mở khi siboot đang hoạt động.<br>
-            Tài khoản miễn phí: ứng dụng có hiệu lực 7 ngày, gia hạn tại mục <strong>My apps</strong>.<br>
-            Tài khoản trả phí (nhóm): hiệu lực 1 năm.
-          </li>
+          <li><strong>Bước 4: Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
+          <li><strong>Bước 5: Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
+          <li><strong>Bước 6: Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller">GitHub của tác giả</a>.</li>
+          <li><strong>Bước 7: Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút + trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
         </ol>
-        <p>Lệnh tải và chạy script từ FrizzleM/siboot. Kiểm tra đúng nguồn trước khi chạy và nhập tài khoản Apple. Xem <a href="https://github.com/FrizzleM/siboot" rel="noopener noreferrer">hướng dẫn gốc của siboot</a>.</p>
+        <p>Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
       </div>
     </details>
 
