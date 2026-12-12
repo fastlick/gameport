@@ -115,7 +115,11 @@
       .category-title { margin-bottom: .2rem; }
     }
   
-</style>
+    .music-toggle { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .7rem 1rem; border: 1px solid #75f1ee; border-radius: 999px; background: #101c30f2; color: #f8faff; box-shadow: 0 .6rem 1.6rem #04051190; font: inherit; font-weight: 750; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .music-toggle:hover { background: #213047; }
+    .music-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (min-width: 900px) { .music-toggle { right: 2rem; bottom: 2rem; } }
+  </style>
 </head>
 <body>
   <div class="winter-sky" aria-hidden="true"></div>
@@ -442,22 +446,45 @@
     music.volume = 1;
     music.muted = false;
     const hint = document.getElementById('sound-hint');
-    music.addEventListener('playing', () => { hint.hidden = true; });
+    const musicToggle = document.getElementById('music-toggle');
+    const musicToggleLabel = document.getElementById('music-toggle-label');
+    let userPausedMusic = false;
+    function syncMusicToggle() {
+      const playing = !music.paused && !music.ended;
+      musicToggleLabel.textContent = playing ? 'Tắt nhạc' : 'Bật nhạc';
+      musicToggle.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+      musicToggle.setAttribute('aria-pressed', String(playing));
+    }
+    music.addEventListener('playing', () => { hint.hidden = true; syncMusicToggle(); });
+    music.addEventListener('play', syncMusicToggle);
+    music.addEventListener('pause', syncMusicToggle);
     music.addEventListener('ended', () => {
       trackIndex = (trackIndex + 1) % tracks.length;
       music.src = tracks[trackIndex];
+      syncMusicToggle();
+      playMusic();
+    });
+    musicToggle.addEventListener('click', () => {
+      if (!music.paused) {
+        userPausedMusic = true;
+        music.pause();
+        syncMusicToggle();
+        return;
+      }
+      userPausedMusic = false;
       playMusic();
     });
     function playMusic() {
-      if (document.hidden || !music.paused) return;
+      if (document.hidden || userPausedMusic || !music.paused) return;
       music.play().catch(error => {
         if (error.name === 'AbortError' || !music.paused) return;
         hint.textContent = error.name === 'NotAllowedError'
-          ? '♫ Chạm vào tên kênh để nghe nhạc nền.'
-          : 'Chưa tải được nhạc. Chạm vào tên kênh để thử lại.';
+          ? '♫ Nhấn nút ở góc phải dưới để bật nhạc nền.'
+          : 'Nhạc chưa phát được. Nhấn nút nhạc ở góc phải dưới để thử lại.';
         hint.hidden = false;
       });
     }
+    syncMusicToggle();
     document.addEventListener('touchend', playMusic, { passive: true, capture: true });
     document.addEventListener('pointerup', playMusic, true);
     document.addEventListener('click', playMusic, true);
@@ -486,5 +513,6 @@
     <form method="dialog" class="notice-actions"><button autofocus>Đã hiểu</button><a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Báo lỗi qua Telegram</a></form>
   </dialog>
   <script>document.getElementById('port-notice').showModal();</script>
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-toggle-label">Bật nhạc</span></button>
 </body>
 </html>
