@@ -141,6 +141,17 @@
     .category.page-view { margin-top: .5rem; }
     @media (min-width: 640px) { .category-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .category { gap: 1rem; } }
     @media (min-width: 1280px) { .category { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; } }
+  
+    .recent-updates { margin: 1.2rem 0 2rem; }
+    .recent-updates h2 { margin: 0 0 .8rem; color: #7ef3ee; font-size: 1.2rem; }
+    .recent-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+    .recent-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #374560; border-radius: 1rem; background: #11172a; color: #f8faff; text-decoration: none; }
+    .recent-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .recent-card span { padding: .65rem .7rem .2rem; font-weight: 750; font-size: .9rem; line-height: 1.25; }
+    .recent-card small { padding: 0 .7rem .65rem; color: #7ef3ee; }
+    .recent-card:hover { border-color: #75f1ee; transform: translateY(-2px); }
+    .recent-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (min-width: 900px) { .recent-updates { width: min(100%, 70rem); margin: 1.5rem auto 2.2rem; } .recent-grid { gap: 1rem; } .recent-card { max-width: 22rem; } }
   </style>
 </head>
 <body>
@@ -157,6 +168,19 @@
       <p id="sound-hint" hidden aria-live="polite"></p>
     </header>
     <nav class="category-nav" aria-label="Danh mục"><a href="#games">🎮 Game</a><a href="#online-games">🌐 Game Online</a><a href="#apps">📱 Ứng dụng</a><a href="#tools">🛠 Hướng dẫn</a></nav>
+    <section class="recent-updates" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">✨ Game mới cập nhật</h2>
+      <div class="recent-grid">
+        <a class="recent-card" href="#online-games" data-open-game="vnhax-pubg-mobile">
+          <img src="vnhax-pubg-mobile.webp" width="1280" height="590" alt="">
+          <span>FREE CRACK VNHAX PUBG MOBILE IOS</span><small>Game Online</small>
+        </a>
+        <a class="recent-card" href="#online-games" data-open-game="delta-phot-alpha">
+          <img src="delta-phot-alpha.webp" width="2048" height="944" alt="">
+          <span>DELTA PHỌT ALPHA</span><small>Game Online</small>
+        </a>
+      </div>
+    </section>
     <button id="back-categories" type="button" hidden>← Tất cả danh mục</button>
     <p id="category-prompt">Chọn danh mục để xem danh sách.</p>
     <section id="games" class="category" aria-labelledby="games-heading"><h2 class="category-title" id="games-heading">🎮 Game iOS Port</h2>
@@ -540,7 +564,7 @@
       const back = document.getElementById('back-categories');
       const prompt = document.getElementById('category-prompt');
       const categories = [...document.querySelectorAll('main > .category')];
-      const homeExtras = [...document.querySelectorAll('main > a.button.secondary, main > .cafe-card')];
+      const homeExtras = [...document.querySelectorAll('main > a.button.secondary, main > .cafe-card, main > .recent-updates')];
       const cards = categories.flatMap(category => [...category.querySelectorAll('.game')]);
       cards.forEach((card, index) => {
         const content = card.querySelector('.content');
@@ -584,9 +608,19 @@
           category.classList.toggle('page-view', category === active);
         });
         homeExtras.forEach(item => { item.hidden = Boolean(active); });
+        if (active) {
+          const pendingGameId = sessionStorage.getItem('recentGameToOpen');
+          const targetGame = pendingGameId ? active.querySelector('#' + CSS.escape(pendingGameId)) : null;
+          if (targetGame) {
+            sessionStorage.removeItem('recentGameToOpen');
+            targetGame.querySelector('.game-preview')?.click();
+            targetGame.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        }
         document.title = active ? (active.querySelector('.category-title').textContent.trim() + ' · Port Game iOS') : 'Port Game iOS · @gameport_ios';
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
+      document.querySelectorAll('.recent-card[data-open-game]').forEach(card => card.addEventListener('click', () => sessionStorage.setItem('recentGameToOpen', card.dataset.openGame)));
       back.addEventListener('click', () => {
         history.pushState(null, '', location.pathname + location.search);
         renderPage();
