@@ -144,14 +144,15 @@
   
     .recent-updates { margin: 1.2rem 0 2rem; }
     .recent-updates h2 { margin: 0 0 .8rem; color: #7ef3ee; font-size: 1.2rem; }
-    .recent-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
-    .recent-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #374560; border-radius: 1rem; background: #11172a; color: #f8faff; text-decoration: none; }
-    .recent-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .recent-card span { padding: .65rem .7rem .2rem; font-weight: 750; font-size: .9rem; line-height: 1.25; }
-    .recent-card small { padding: 0 .7rem .65rem; color: #7ef3ee; }
+    .recent-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+    .recent-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #374560; border-radius: .8rem; background: #11172a; color: #f8faff; text-decoration: none; transition: transform .18s ease,border-color .18s ease; }
+    .recent-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a1020; }
+    .recent-card span { padding: .45rem .5rem .15rem; font-weight: 750; font-size: .76rem; line-height: 1.22; overflow-wrap: anywhere; }
+    .recent-card small { padding: 0 .5rem .5rem; color: #7ef3ee; font-size: .68rem; }
     .recent-card:hover { border-color: #75f1ee; transform: translateY(-2px); }
     .recent-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    @media (min-width: 900px) { .recent-updates { width: min(100%, 70rem); margin: 1.5rem auto 2.2rem; } .recent-grid { gap: 1rem; } .recent-card { max-width: 22rem; } }
+    @media (min-width: 640px) { .recent-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; } .recent-card span { font-size: .88rem; } }
+    @media (min-width: 900px) { .recent-updates { width: min(100%, 70rem); margin: 1.5rem auto 2.2rem; } .recent-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1rem; } }
   </style>
 </head>
 <body>
@@ -169,17 +170,8 @@
     </header>
     <nav class="category-nav" aria-label="Danh mục"><a href="#games">🎮 Game</a><a href="#online-games">🌐 Game Online</a><a href="#apps">📱 Ứng dụng</a><a href="#tools">🛠 Hướng dẫn</a></nav>
     <section class="recent-updates" aria-labelledby="recent-heading">
-      <h2 id="recent-heading">✨ Game mới cập nhật</h2>
-      <div class="recent-grid">
-        <a class="recent-card" href="#online-games" data-open-game="vnhax-pubg-mobile">
-          <img src="vnhax-pubg-mobile.webp" width="1280" height="590" alt="">
-          <span>FREE CRACK VNHAX PUBG MOBILE IOS</span><small>Game Online</small>
-        </a>
-        <a class="recent-card" href="#online-games" data-open-game="delta-phot-alpha">
-          <img src="delta-phot-alpha.webp" width="2048" height="944" alt="">
-          <span>DELTA PHỌT ALPHA</span><small>Game Online</small>
-        </a>
-      </div>
+      <h2 id="recent-heading">🎮 Tất cả game</h2>
+      <div class="recent-grid" id="home-game-grid"></div>
     </section>
     <button id="back-categories" type="button" hidden>← Tất cả danh mục</button>
     <p id="category-prompt">Chọn danh mục để xem danh sách.</p>
@@ -571,7 +563,8 @@
         const title = content && content.querySelector('h2');
         const image = card.querySelector(':scope > img');
         if (!content || !title) return;
-        const detailId = (card.id || 'game-' + index) + '-details';
+        if (!card.id) card.id = 'game-item-' + index;
+        const detailId = card.id + '-details';
         content.id = detailId;
         content.hidden = true;
         const preview = document.createElement('button');
@@ -593,6 +586,30 @@
           card.classList.toggle('expanded', expanded);
         });
       });
+      const homeGrid = document.getElementById('home-game-grid');
+      cards.forEach((card) => {
+        const title = card.querySelector('.content h2');
+        const image = card.querySelector(':scope > img');
+        const category = card.closest('.category');
+        if (!title || !image || !category) return;
+        const link = document.createElement('a');
+        link.className = 'recent-card';
+        link.href = '#' + category.id;
+        link.dataset.openGame = card.id;
+        const thumb = document.createElement('img');
+        thumb.src = image.getAttribute('src');
+        thumb.alt = image.alt || title.textContent.trim();
+        thumb.loading = 'lazy';
+        link.append(thumb);
+        const name = document.createElement('span');
+        name.textContent = title.textContent.trim();
+        link.append(name);
+        const group = document.createElement('small');
+        group.textContent = category.querySelector('.category-title')?.textContent.trim() || 'Game';
+        link.append(group);
+        homeGrid.append(link);
+      });
+      homeGrid.querySelectorAll('.recent-card[data-open-game]').forEach(card => card.addEventListener('click', () => sessionStorage.setItem('recentGameToOpen', card.dataset.openGame)));
       nav.querySelectorAll('a').forEach(link => {
         const category = document.querySelector(link.getAttribute('href'));
         const count = category ? category.querySelectorAll('.game').length + category.querySelectorAll('.guide').length : 0;
@@ -620,7 +637,6 @@
         document.title = active ? (active.querySelector('.category-title').textContent.trim() + ' · Port Game iOS') : 'Port Game iOS · @gameport_ios';
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      document.querySelectorAll('.recent-card[data-open-game]').forEach(card => card.addEventListener('click', () => sessionStorage.setItem('recentGameToOpen', card.dataset.openGame)));
       back.addEventListener('click', () => {
         history.pushState(null, '', location.pathname + location.search);
         renderPage();
