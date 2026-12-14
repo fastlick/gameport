@@ -551,7 +551,7 @@
       const homeGrid = document.getElementById('home-game-grid');
       cards.forEach((card) => {
         const title = card.querySelector('.content h2');
-        const image = card.querySelector(':scope > img');
+        const image = card.querySelector('.game-preview img, :scope > img');
         const category = card.closest('.category');
         if (!title || !image || !category) return;
         const link = document.createElement('a');
