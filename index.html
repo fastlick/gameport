@@ -2,426 +2,1414 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0b1a">
-  <meta name="description" content="Port Game iOS (@gameport_ios) — Hướng dẫn và review game port trên iPhone.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c18">
+  <meta name="description" content="Port Game iOS (@gameport_ios) — Hướng dẫn & review game port trên iPhone.">
   <link rel="icon" href="avatar.webp" type="image/webp">
   <title>Port Game iOS · @gameport_ios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a0b1a; color: #f8faff; }
+    :root {
+      color-scheme: dark;
+      --bg: #080c18;
+      --bg-elevated: rgba(17, 25, 44, 0.72);
+      --surface: rgba(20, 29, 52, 0.78);
+      --surface-solid: #11182c;
+      --surface-hover: rgba(30, 43, 74, 0.88);
+      --border: rgba(132, 168, 224, 0.16);
+      --border-strong: rgba(117, 241, 238, 0.48);
+      --text: #f3f7ff;
+      --text-muted: #9eb0ce;
+      --accent: #69f0ec;
+      --accent-dark: #072230;
+      --accent-2: #8f7bff;
+      --warn-bg: rgba(245, 179, 66, 0.1);
+      --warn-border: rgba(245, 179, 66, 0.35);
+      --warn-text: #ffd68c;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 18px 48px rgba(2, 5, 16, 0.55);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 15% 2%, #15334a 0, transparent 54%), radial-gradient(ellipse at 100% 80%, #21143c 0, transparent 52%); }
-    main { width: min(100% - 2rem, 32rem); margin-inline: auto; padding: clamp(1.75rem, 7vh, 4.75rem) 0 2rem; }
-    header { text-align: center; margin-bottom: 1.65rem; }
-    .avatar { width: 6.8rem; height: 6.8rem; border: 1px solid #6beffe; border-radius: 50%; box-shadow: 0 0 2rem #30e7f131; display: block; margin: 0 auto 1rem; }
-    .handle { color: #7ef3ee; margin: .35rem 0 .55rem; font-size: .92rem; font-weight: 650; }
-    h1 { margin: 0; font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -.055em; line-height: 1.05; }
-    p { color: #c9d2e5; margin: 0; line-height: 1.55; }
-    .game { overflow: hidden; border: 1px solid #374560; border-radius: 1.35rem; background: #11172a; box-shadow: 0 1rem 2.5rem #04051180; }
-    .game img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
-    .content { padding: 1.15rem; }
-    h2 { margin: 0 0 .85rem; font-size: clamp(1.25rem, 5vw, 1.55rem); letter-spacing: -.025em; }
-    .button { border-radius: .85rem; display: block; padding: .75rem .95rem; text-align: center; text-decoration: none; font-weight: 735; line-height: 1.35; }
-    .primary { color: #082332; background: #75f1ee; }
-    .primary:hover { background: #a7fffc; }
-    .destination { margin-top: .5rem; font-size: .85rem; color: #b8c3de; text-align: center; }
-    .secondary { color: #ecf4ff; border: 1px solid #475674; margin-top: .8rem; background: #141b31; }
-    .secondary:hover { border-color: #75f1ee; }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .guide { margin-top: 1rem; border: 1px solid #475674; border-radius: 1rem; background: #11172a; }
-    #tools > .guide { grid-column: 1 / -1; width: 100%; box-sizing: border-box; }
-    .guide summary { padding: 1rem; cursor: pointer; font-weight: 750; line-height: 1.5; color: #7ef3ee; }
-    .guide-body { padding: 0 1rem 1.2rem; }
-    .guide ol { padding-left: 1.4rem; margin: 1rem 0; }
-    .guide li { margin-bottom: 1rem; color: #c9d2e5; line-height: 1.65; }
-    .guide strong { color: #f8faff; }
-    .guide a { color: #7ef3ee; overflow-wrap: anywhere; }
-    .guide-note { padding: .85rem; border-left: 3px solid #7ef3ee; background: #18243a; font-size: .9rem; }
-    .command-label { margin: 1rem 0 .5rem; font-weight: 650; color: #f8faff; }
-    .command { display: block; width: 100%; min-height: 8rem; padding: .8rem; border: 1px solid #475674; border-radius: .65rem; background: #080e1d; color: #f8faff; font: .9rem/1.6 ui-monospace, monospace; resize: vertical; overflow-wrap: anywhere; }
-    .copy-command { width: 100%; margin-top: .65rem; border: 0; font: inherit; cursor: pointer; }
-    .copy-status { margin-top: .5rem; font-size: .9rem; min-height: 1.5rem; }
-    .guide summary:focus-visible, .guide button:focus-visible, .command:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-
-    .cafe-card { position: relative; margin-top: 1.4rem; padding: 1.5rem 1.2rem; text-align: center; border: 1px solid #b7a0eb70; border-radius: 1.4rem; background: radial-gradient(circle at 50% 0, #68456c66, transparent 75%), #17172c; overflow: hidden; }
-    .cafe-sticker { position: relative; width: 6rem; height: 5.5rem; margin: .3rem auto .9rem; animation: cafe-bob 3s ease-in-out infinite; }
-    .cafe-cup { position: absolute; left: .7rem; top: 1.3rem; width: 4rem; height: 3.4rem; background: #fff0d9; border: 3px solid #e7bb96; border-radius: .5rem .5rem 1.5rem 1.5rem; box-shadow: 0 .4rem 0 #080b1830; }
-    .cafe-cup::before { content: ''; position: absolute; right: -1.1rem; top: .3rem; width: 1rem; height: 1.4rem; border: 5px solid #e7bb96; border-left: 0; border-radius: 0 1rem 1rem 0; }
-    .cafe-face { display: block; padding-top: .6rem; color: #614136; font-size: 1.35rem; font-weight: 800; letter-spacing: .1rem; }
-    .cafe-cheeks { position: absolute; top: 1.8rem; left: .45rem; width: .65rem; height: .3rem; border-radius: 50%; background: #ee9caa; box-shadow: 2.15rem 0 #ee9caa; }
-    .cafe-heart { position: absolute; right: .1rem; top: 0; color: #ffadd1; font-size: 1.4rem; animation: cafe-heart 2.8s ease-in-out infinite; }
-    .cafe-sparkle { position: absolute; left: .1rem; top: .3rem; color: #ffe6a2; font-size: 1.25rem; animation: cafe-heart 3.5s ease-in-out infinite .4s; }
-    .cafe-card h2 { font-size: 1.15rem; color: #ffe8ce; margin-bottom: .65rem; }
-    .cafe-card p { max-width: 24rem; margin-inline: auto; font-size: .92rem; color: #e6d6ee; }
-    .cafe-card .cafe-thanks { margin-top: .8rem; color: #bfaecb; font-size: .8rem; }
-    @keyframes cafe-bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
-    @keyframes cafe-heart { 0%,100% { transform: translateY(0) scale(.9); opacity: .65; } 50% { transform: translateY(-7px) scale(1.1); opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .cafe-sticker, .cafe-heart, .cafe-sparkle { animation: none; } }
-    .cafe-qr { margin-top: 1rem; }
-    .cafe-qr img { display: block; width: min(100%, 19rem); height: auto; margin: 1rem auto .75rem; border-radius: 1rem; }
-    .cafe-qr a { color: #ffe4bb; font-size: .85rem; }
-    .imported-game { margin-top: 1rem; }
-    .imported-game img { object-fit: contain; background: #090e1b; }
-  
-    .winter-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; color: #e4faff; }
-    .winter-sky span { position: absolute; top: -2rem; opacity: .62; animation: snowfall var(--speed) linear var(--delay) infinite; }
-    @keyframes snowfall { to { transform: translate(24px, calc(100vh + 4rem)) rotate(130deg); } }
-    .holiday-trim { display: flex; align-items: center; justify-content: center; gap: .65rem; font-size: 1.5rem; margin: .7rem auto; }
-    .holiday-trim::before, .holiday-trim::after { content: ''; width: 2.5rem; height: 2px; background: linear-gradient(90deg, transparent, #f7cc75); }
-    .holiday-trim::after { transform: rotate(180deg); }
-    @media (prefers-reduced-motion: reduce) { .winter-sky { display: none; } }
-    @media (prefers-reduced-motion: no-preference) {
-      .game.card-enter { animation: card-enter .48s ease-out both; }
-      @keyframes card-enter { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 10% -5%, rgba(25, 120, 150, 0.28), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 95% 12%, rgba(92, 62, 180, 0.24), transparent 58%),
+        radial-gradient(ellipse 80% 55% at 50% 100%, rgba(24, 62, 108, 0.22), transparent 62%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #port-notice { box-sizing: border-box; width: min(26rem, calc(100% - 2rem)); max-height: 86vh; overflow: auto; padding: 1.5rem; border: 1px solid #438c91; border-radius: 22px; background: #101c30; color: #f6f9ff; box-shadow: 0 18px 70px #0009; margin: auto; }
-    #port-notice::backdrop { background: #040a16ba; }
-    .notice-brand { display: flex; align-items: center; gap: .7rem; color: #9af4e9; font-weight: 700; }
-    .notice-brand img { width: 48px; height: 48px; border-radius: 14px; }
-    #port-notice h2 { margin: 1rem 0 .65rem; }
-    #port-notice p { line-height: 1.55; }
-    .notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
-    .notice-actions button { min-height: 44px; padding: .6rem 1.3rem; background: #79ede0; border: 0; border-radius: 12px; font: inherit; font-weight: 700; color: #102336; cursor: pointer; }
-    .notice-actions a { color: #9af4e9; }
-    @media (prefers-reduced-motion: no-preference) { .notice-sticker { display: inline-block; animation: bell-tilt 1s ease-in-out 3; } @keyframes bell-tilt { 25% { transform: rotate(-14deg); } 65% { transform: rotate(12deg); } } }
-    .category { margin: 1.8rem 0; scroll-margin-top: 1rem; }
-    .category-title { color: #7ef3ee; padding-bottom: .75rem; border-bottom: 1px solid #374560; margin-bottom: 1rem; }
-    .category-nav { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1rem 0 1.5rem; }
-    .category-nav a { flex: 1 1 auto; min-height: 44px; padding: .75rem .65rem; border: 1px solid #475674; border-radius: .85rem; background: #141b31; color: #ecf4ff; text-align: center; text-decoration: none; font-weight: 700; }
-    .category-nav a:hover { border-color: #75f1ee; background: #213047; }
-    #youtube-crash-fix { scroll-margin-top: 1rem; padding: 1rem; background: #11172a; border-radius: 1rem; }
-
-    @media (min-width: 900px) {
-      main { width: min(calc(100% - 4rem), 80rem); padding-top: 3rem; }
-      header { margin-bottom: 2rem; }
-      .avatar { width: 8rem; height: 8rem; }
-      h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
-      .category-nav { position: sticky; top: .75rem; z-index: 5; width: fit-content; max-width: 100%; margin: 1.25rem auto 2rem; padding: .55rem; gap: .55rem; border: 1px solid #475674; border-radius: 1.15rem; background: #0c1325eF; box-shadow: 0 .75rem 2rem #04051170; backdrop-filter: blur(14px); }
-      .category-nav a { flex: 0 0 auto; min-width: 8rem; padding-inline: 1rem; }
-      .category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0; scroll-margin-top: 6rem; }
-      .category-title { grid-column: 1 / -1; margin: 0; font-size: 1.8rem; }
-      .category > .game { display: flex; flex-direction: column; height: 100%; margin: 0 !important; }
-      .category > .game img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-      .category > .game .content { display: flex; flex: 1; flex-direction: column; gap: .7rem; padding: 1.25rem; }
-      .category > .game h2 { font-size: 1.45rem; margin: 0; }
-      .category > .game .button { margin-top: .25rem; }
-      .category > .game p { margin: 0; }
-      .category > .guide { margin: 0; }
-      #youtube-crash-fix { grid-column: 1 / -1; }
-      .cafe-card { max-width: 50rem; margin: 2rem auto; padding: 2rem; }
-    }
-    @media (min-width: 1280px) {
-      .category { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-      .category-title { margin-bottom: .2rem; }
-    }
-  
-    .music-toggle { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .7rem 1rem; border: 1px solid #75f1ee; border-radius: 999px; background: #101c30f2; color: #f8faff; box-shadow: 0 .6rem 1.6rem #04051190; font: inherit; font-weight: 750; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .music-toggle:hover { background: #213047; }
-    .music-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    @media (min-width: 900px) { .music-toggle { right: 2rem; bottom: 2rem; } }
-  
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, textarea { font-family: inherit; }
     [hidden] { display: none !important; }
-    .category-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 48rem); margin: 1.4rem auto; gap: .75rem; }
-    .category-nav a { display: flex; min-height: 5rem; align-items: center; justify-content: center; }
-    #back-categories { display: block; margin: 1rem auto 1.2rem; min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #475674; border-radius: .85rem; background: #141b31; color: #ecf4ff; font: inherit; font-weight: 700; cursor: pointer; }
-    #category-prompt { margin: 0 auto 1.2rem; text-align: center; color: #b8c3de; }
-    .category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-    .category > .category-title { grid-column: 1 / -1; }
-    .category > .game { min-width: 0; margin: 0 !important; height: auto; align-self: start; }
-    .game-preview { display: flex; width: 100%; height: 100%; min-height: 100%; flex-direction: column; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
-    .game-preview img { width: 100%; aspect-ratio: 4 / 3 !important; object-fit: cover !important; }
-    .game-preview-title { display: flex; flex: 1; align-items: center; min-height: 3.1rem; padding: .6rem .7rem; font-size: clamp(.86rem, 2.5vw, 1.05rem); font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
-    .game-preview:hover .game-preview-title { color: #7ef3ee; }
-    .game-preview:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-    .game .content[hidden] { display: none !important; }
-    .game.expanded .content { display: block !important; padding: .85rem; }
-    .game.expanded .content h2 { display: none; }
-    .game.expanded .content > * { margin-top: .65rem; }
-    .game.expanded .content > *:first-child { margin-top: 0; }
-    .category.page-view { margin-top: .5rem; }
-    @media (min-width: 640px) { .category-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .category { gap: 1rem; } }
-    @media (min-width: 1280px) { .category { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; } }
-  
-    .recent-updates { margin: 1.2rem 0 2rem; }
-    .recent-updates h2 { margin: 0 0 .8rem; color: #7ef3ee; font-size: 1.2rem; }
-    .recent-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
-    .recent-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #374560; border-radius: .8rem; background: #11172a; color: #f8faff; text-decoration: none; transition: transform .18s ease,border-color .18s ease; }
-    .recent-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a1020; }
-    .recent-card span { padding: .45rem .5rem .15rem; font-weight: 750; font-size: .76rem; line-height: 1.22; overflow-wrap: anywhere; }
-    .recent-card small { padding: 0 .5rem .5rem; color: #7ef3ee; font-size: .68rem; }
-    .recent-card:hover { border-color: #75f1ee; transform: translateY(-2px); }
-    .recent-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    @media (min-width: 640px) { .recent-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; } .recent-card span { font-size: .88rem; } }
-    @media (min-width: 900px) { .recent-updates { width: min(100%, 70rem); margin: 1.5rem auto 2.2rem; } .recent-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1rem; } }
 
-    .button.zalo-contact { display: flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.2rem; background: #fff; color: #0057b8; -webkit-text-fill-color: #0057b8; border: 1px solid #dce9fa; }
-    .button.zalo-contact:hover { background: #edf5ff; }
-    .button.zalo-contact img { display: block; flex: 0 0 2rem; width: 2rem; height: 2rem; object-fit: contain; }
-    .button.zalo-contact span { color: #0057b8; -webkit-text-fill-color: #0057b8; }
+    .container {
+      width: min(100% - 1.5rem, 1140px);
+      margin-inline: auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem) 0 5.5rem;
+    }
+
+    /* Notice Banner */
+    .notice-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.72rem 0.9rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(16, 28, 50, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .notice-banner strong { color: var(--text); }
+    .notice-banner a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .notice-banner a:hover { text-decoration: underline; }
+    .notice-icon {
+      flex: 0 0 auto;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(105, 240, 236, 0.14);
+      font-size: 0.95rem;
+    }
+    .notice-text { flex: 1; min-width: 0; }
+    .notice-close {
+      flex: 0 0 auto;
+      width: 1.85rem;
+      height: 1.85rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+    .notice-close:hover { background: rgba(255, 255, 255, 0.14); color: var(--text); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: clamp(1rem, 3vw, 2rem) 1rem 1.5rem;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: clamp(5.5rem, 16vw, 7rem);
+      aspect-ratio: 1;
+      margin: 0 auto 1rem;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      opacity: 0.85;
+      filter: blur(8px);
+      z-index: 0;
+    }
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(105, 240, 236, 0.75);
+      background: #0d1526;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.75rem;
+      margin-bottom: 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(105, 240, 236, 0.3);
+      background: rgba(105, 240, 236, 0.08);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      background: linear-gradient(120deg, #ffffff 15%, #b8f7f5 55%, #b4a6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0.55rem auto 0;
+      max-width: 30rem;
+      color: var(--text-muted);
+      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.1rem;
+    }
+    .stat-pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(17, 25, 44, 0.6);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong { color: var(--text); font-weight: 700; }
+
+    /* Sticky Toolbar: Search + Filter Tabs */
+    .toolbar {
+      position: sticky;
+      top: 0.6rem;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.7rem;
+      margin: 0.6rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(10, 15, 29, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(3, 6, 16, 0.5);
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.6rem 2.4rem 0.6rem 2.4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 22, 0.75);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input::placeholder { color: #7183a3; }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(105, 240, 236, 0.16);
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.55rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+    .search-clear:hover { color: var(--text); background: rgba(255, 255, 255, 0.16); }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2.35rem;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-pill:hover {
+      border-color: rgba(105, 240, 236, 0.4);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .pill-count {
+      font-size: 0.72rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+    }
+    .filter-pill.active .pill-count { background: rgba(7, 34, 48, 0.16); }
+
+    /* Section Headings */
+    .section-block { margin-bottom: 2.2rem; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .section-header span {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (min-width: 720px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+      .search-box { flex: 0 0 18rem; }
+      .filter-tabs { flex: 1; justify-content: flex-end; }
+      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    }
+    @media (min-width: 1024px) {
+      .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px rgba(2, 6, 18, 0.55);
+    }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0a1020;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .card-icon-cover {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      background: radial-gradient(circle at 50% 45%, #274a65 0, #14243a 48%, #0e1527 100%);
+    }
+    .card-tag {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(8, 12, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--accent);
+    }
+    .card-tag.online { color: #9ec5ff; }
+    .card-tag.app { color: #d5b8ff; }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 0.8rem 0.85rem 0.85rem;
+      gap: 0.38rem;
+    }
+    .card-title {
+      margin: 0;
+      font-size: clamp(0.86rem, 2.2vw, 0.96rem);
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      margin-top: auto;
+      padding-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      background: rgba(17, 25, 44, 0.35);
+    }
+
+    /* Guide Timeline */
+    .guide-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    .guide-card summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .guide-card summary::-webkit-details-marker { display: none; }
+    .guide-card summary::after {
+      content: '▾';
+      color: var(--accent);
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+    .guide-card[open] summary::after { transform: rotate(180deg); }
+    .guide-body {
+      padding: 0 1.25rem 1.35rem;
+      border-top: 1px solid var(--border);
+    }
+    .guide-note {
+      margin: 1rem 0 1.25rem;
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(105, 240, 236, 0.08);
+      font-size: 0.88rem;
+      color: #d6e4f7;
+    }
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      counter-reset: step;
+    }
+    .timeline li {
+      position: relative;
+      padding: 0.9rem 1rem 0.9rem 3.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(8, 13, 26, 0.55);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .timeline li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0.85rem;
+      top: 0.95rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .timeline strong { color: var(--text); }
+    .timeline a, .guide-body > p a { color: var(--accent); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+    .timeline a:hover, .guide-body > p a:hover { text-decoration: underline; }
+    .code-wrap {
+      margin: 0.65rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #060a14;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid rgba(105, 240, 236, 0.35);
+      border-radius: 8px;
+      padding: 0.28rem 0.65rem;
+      background: rgba(105, 240, 236, 0.12);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); color: var(--accent-dark); }
+    .code-area {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border: 0;
+      background: transparent;
+      color: #dff8ff;
+      font: 0.84rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: none;
+      overflow-wrap: anywhere;
+    }
+    .copy-status { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--accent); min-height: 1.1rem; }
+
+    /* Footer: 2 Columns Contact + Donate */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+    @media (min-width: 720px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 1.35rem;
+    }
+    .panel h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .contact-stack { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      min-height: 2.9rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: linear-gradient(135deg, #69f0ec, #4fd2df);
+      color: var(--accent-dark);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(105, 240, 236, 0.08); }
+    .btn-zalo {
+      background: #ffffff;
+      color: #0057b8;
+      border-color: #dce9fa;
+    }
+    .btn-zalo:hover { background: #edf5ff; }
+    .btn-zalo img { width: 1.55rem; height: 1.55rem; object-fit: contain; }
+
+    .cafe-panel {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(143, 123, 255, 0.2), transparent 72%), var(--bg-elevated);
+      border-color: rgba(183, 160, 235, 0.28);
+    }
+    .cafe-panel p { margin: 0 0 0.9rem; font-size: 0.88rem; color: #d8cee8; }
+    .cafe-qr {
+      width: min(100%, 13rem);
+      margin: 0 auto 0.7rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .cafe-dl {
+      color: #ffe4bb;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .cafe-dl:hover { text-decoration: underline; }
+    .cafe-thanks { margin: 0.7rem 0 0; font-size: 0.78rem; color: #b7aacb; }
+
+    .site-foot {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c7e9c;
+    }
+
+    /* Detail Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      background: rgba(3, 6, 15, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      position: relative;
+      width: min(100%, 34rem);
+      max-height: 90svh;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      background: #10172b;
+      box-shadow: var(--shadow);
+      transform: translateY(28px);
+      transition: transform 0.25s ease;
+    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 1rem; }
+      .modal-sheet { border-radius: 22px; transform: translateY(14px) scale(0.98); }
+      .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      z-index: 2;
+      width: 2.2rem;
+      height: 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      background: rgba(8, 12, 24, 0.75);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #080d1a;
+      overflow: hidden;
+    }
+    .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 1.2rem 1.25rem 1.5rem; }
+    .modal-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .modal-body h3 { margin: 0 0 0.65rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .modal-desc { margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+    .modal-list { margin: 0 0 0.9rem; padding-left: 1.2rem; color: #d3e0f4; font-size: 0.9rem; line-height: 1.7; }
+    .modal-note {
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .modal-info {
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(105, 240, 236, 0.08);
+      color: #d6e4f7;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    /* Mini Floating Music Button */
+    .music-fab {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 50%;
+      border: 1px solid rgba(105, 240, 236, 0.55);
+      background: rgba(14, 22, 42, 0.88);
+      color: var(--accent);
+      box-shadow: 0 10px 28px rgba(2, 6, 18, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .music-fab:hover { transform: scale(1.06); background: rgba(24, 38, 68, 0.95); }
+    .music-fab.playing { animation: pulse-ring 2.2s ease-out infinite; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(105, 240, 236, 0.45), 0 10px 28px rgba(2, 6, 18, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(105, 240, 236, 0), 0 10px 28px rgba(2, 6, 18, 0.65); }
+      100% { box-shadow: 0 0 0 0 rgba(105, 240, 236, 0), 0 10px 28px rgba(2, 6, 18, 0.65); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-fab.playing { animation: none; }
+      .card, .card-media img, .modal-backdrop, .modal-sheet { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="winter-sky" aria-hidden="true"></div>
-  <audio id="holiday-music" src="noel-remix.mp3" autoplay preload="auto" playsinline></audio>
-  <button id="music-toggle" class="music-toggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-toggle-label">Bật nhạc</span></button>
-  <main>
-    <header>
-      <img class="avatar" src="avatar.webp" width="320" height="320" alt="">
+  <audio id="bg-music" src="noel-remix.mp3" preload="metadata" playsinline></audio>
+  <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
+
+  <main class="container">
+    <div class="notice-banner" id="notice-banner" role="note">
+      <div class="notice-icon" aria-hidden="true">ℹ</div>
+      <div class="notice-text">
+        Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.
+      </div>
+      <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
+    </div>
+
+    <header class="hero">
+      <div class="avatar-wrap">
+        <img class="avatar" src="avatar.webp" width="320" height="320" alt="Port Game iOS">
+      </div>
+      <div class="hero-badge">@gameport_ios</div>
       <h1>Port Game iOS</h1>
-      <p class="handle">@gameport_ios</p>
-      <p>Hướng dẫn &amp; review game port trên iPhone.</p>
-      <div class="holiday-trim" aria-hidden="true">🎄 <span>🎅🏻</span> 🎁</div>
-      <p id="sound-hint" hidden aria-live="polite"></p>
+      <p class="hero-sub">Hướng dẫn, review &amp; tổng hợp game port, ứng dụng cho iPhone.</p>
+      <div class="hero-stats" id="hero-stats">
+        <span class="stat-pill"><strong id="stat-games">9</strong> Game Port</span>
+        <span class="stat-pill"><strong id="stat-online">3</strong> Game Online</span>
+        <span class="stat-pill"><strong id="stat-apps">2</strong> Ứng dụng</span>
+      </div>
     </header>
-    <nav class="category-nav" aria-label="Danh mục"><a href="#games">🎮 Game</a><a href="#online-games">🌐 Game Online</a><a href="#apps">📱 Ứng dụng</a><a href="#tools">🛠 Hướng dẫn</a></nav>
-    <section class="recent-updates" aria-labelledby="recent-heading">
-      <h2 id="recent-heading">🎮 Tất cả game</h2>
-      <div class="recent-grid" id="home-game-grid"></div>
-    </section>
-    <button id="back-categories" type="button" hidden>← Tất cả danh mục</button>
-    <p id="category-prompt">Chọn danh mục để xem danh sách.</p>
-    <section id="games" class="category" aria-labelledby="games-heading"><h2 class="category-title" id="games-heading">🎮 Game iOS Port</h2>
-    <section class="game imported-game" id="naruto-storm-4-road-to-boruto" aria-labelledby="naruto-storm-4-road-to-boruto-title" style="margin: 0 0 1rem;">
-      <img src="https://image.api.playstation.com/cdn/EP0700/CUSA06210_00/p4461AvBMbNi2S9dsmKloUhD4iMbJbaH.png" width="960" height="540" loading="lazy" decoding="async" alt="Ảnh bìa Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto" style="aspect-ratio: 16 / 9;">
-      <div class="content">
-        <h2 id="naruto-storm-4-road-to-boruto-title">Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto</h2>
-        <p class="game-summary">Game đối kháng hành động trong thế giới Naruto, mở rộng cốt truyện với Boruto và thế hệ ninja mới.</p>
-        <a class="button primary" href="https://gofile.io/d/yHzjnt9c" rel="noopener noreferrer" aria-label="Tải IPA Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto">Tải IPA</a>
-        <a class="button secondary" href="https://gofile.io/d/5xnp7Bmb" rel="noopener noreferrer" aria-label="Tải Data Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto">Tải Data</a>
+
+    <div class="toolbar" role="search">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm game hoặc ứng dụng…" aria-label="Tìm game hoặc ứng dụng">
+        <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
       </div>
+      <div class="filter-tabs" role="tablist" aria-label="Lọc danh mục">
+        <button class="filter-pill active" type="button" role="tab" aria-selected="true" data-filter="all">Tất cả <span class="pill-count" data-count="all"></span></button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="games">Game Port <span class="pill-count" data-count="games"></span></button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="online">Online <span class="pill-count" data-count="online"></span></button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="apps">Ứng dụng <span class="pill-count" data-count="apps"></span></button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="tools">Hướng dẫn</button>
+      </div>
+    </div>
+
+    <section class="section-block" data-section="games" id="games">
+      <div class="section-header">
+        <h2>🎮 Game iOS Port</h2>
+        <span id="label-games">9 game</span>
+      </div>
+      <div class="card-grid" id="grid-games"></div>
     </section>
 
-    
-
-    
-
-    <section class="game imported-game" id="demon-slayer-hinokami-chronicles" aria-labelledby="demon-slayer-title" style="margin: 0 0 1rem;">
-      <img src="https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DemonSlayerKimetsuNoYaibaTheHinokamiChronicles_image500w.jpg" width="1122" height="1402" alt="Ảnh minh họa Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles" style="aspect-ratio: 1122 / 1402;">
-      <div class="content">
-        <h2 id="demon-slayer-title">Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles</h2>
-        <p class="game-summary">Game hành động đối kháng dựa trên thế giới Kimetsu no Yaiba.</p>
-        <a class="button primary" href="https://gofile.io/d/bSd43mJr" aria-label="Tải IPA Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles">Tải game</a>
-        <a class="button secondary" href="https://gofile.io/d/ZITkdqAj" aria-label="Tải data Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles">Tải data</a>
+    <section class="section-block" data-section="online" id="online-games">
+      <div class="section-header">
+        <h2>🌐 Game Online</h2>
+        <span id="label-online">3 game</span>
       </div>
+      <div class="card-grid" id="grid-online"></div>
     </section>
 
-    <section class="game imported-game" id="db-sparking-zero" aria-labelledby="db-sparking-zero-title" style="margin: 0 0 1rem;">
-      <img src="https://cdn11.bigcommerce.com/s-xs1cevxe43/images/stencil/1280x1280/products/2959/14517/dragon-ball-sparking-zero__75998.1736211508.jpg?c=2" width="900" height="1125" alt="Ảnh minh họa Dragon Ball: Sparking! ZERO" style="aspect-ratio: 900 / 1125;">
-      <div class="content">
-        <h2 id="db-sparking-zero-title">Dragon Ball: Sparking! ZERO</h2>
-        <p class="game-summary">Game đối kháng Dragon Ball với dàn nhân vật và trận đấu tốc độ cao.</p>
-        <a class="button primary" href="https://gofile.io/d/6eo9Y0YI" aria-label="Tải IPA Dragon Ball: Sparking! ZERO">Tải game IPA</a>
-        <a class="button secondary" href="https://gofile.io/d/4PZU8PIs" aria-label="Tải Data Dragon Ball: Sparking! ZERO">Tải Data</a>
-        <a class="button secondary" href="db-sparking-zero-game.zip" download aria-label="Tải file Game Dragon Ball: Sparking! ZERO">Tải File Game</a>
-        <a class="button secondary" href="db-sparking-zero-save-100.zip" download aria-label="Tải file Save Dragon Ball: Sparking! ZERO hoàn thành 100%">File Save 100%</a>
-        <p><strong>Hướng dẫn dùng file Save và file Game:</strong></p>
-        <p>Bước 1: Giải nén file Save rồi chép vào thư mục Save.</p>
-        <p>Bước 2: Tạo thư mục Game rồi cho file Game vào (không cần giải nén).</p>
-        
+    <section class="section-block" data-section="apps" id="apps">
+      <div class="section-header">
+        <h2>📱 Ứng dụng</h2>
+        <span id="label-apps">2 ứng dụng</span>
       </div>
+      <div class="card-grid" id="grid-apps"></div>
     </section>
 
-    
-    <section class="game" aria-labelledby="game-title">
-      <img src="https://media.gamestop.com/i/gamestop/10110542/NARUTO-SHIPPUDEN-Ultimate-Ninja-STORM-3-Full-Burst---PlayStation-3?fmt=auto&h=768&w=768" alt="Ảnh bìa Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst">
-      <div class="content">
-        <h2 id="game-title">Naruto Storm 3 Full Burst</h2>
-        <p class="game-summary">Đối kháng anime. Theo chân Naruto trong Đại chiến Ninja lần thứ tư, kết hợp nhẫn thuật với đòn hỗ trợ của đồng đội để xoay chuyển trận đấu.</p>
-        
-        <a class="button primary" href="https://dropdrive.rip/d/GjQlOGpd" rel="noopener noreferrer" data-goatcounter-click="button-1" data-goatcounter-title="Mở link Naruto Storm 3" data-goatcounter-no-session="1" aria-label="Tải game (khoảng 6,85 GB) – Naruto Storm 3 Full Burst">Tải game (khoảng 6,85 GB)</a>
-        <p class="destination">dropdrive.rip</p>
+    <div class="empty-state" id="empty-state" hidden>
+      Không tìm thấy game hoặc ứng dụng nào khớp với từ khoá của bạn.
+    </div>
+
+    <section class="section-block" data-section="tools" id="tools">
+      <div class="section-header">
+        <h2>🛠 Hướng dẫn cài đặt</h2>
+        <span>7 bước</span>
       </div>
-    </section>
-    <section class="game" aria-labelledby="gta5-title" style="margin-top: 1rem;">
-      <img src="https://img.huffingtonpost.com/asset/5d02bf252400005117909416.jpeg?ops=scalefit_1440" width="1064" height="532" loading="lazy" alt="Ảnh bìa Grand Theft Auto V">
-      <div class="content">
-        <h2 id="gta5-title">Tải game GTA 5</h2>
-        <p class="game-summary">Hành động thế giới mở. Khám phá Los Santos qua câu chuyện của Michael, Franklin và Trevor, ba nhân vật có vai trò riêng trong những phi vụ lớn.</p>
-        
-        <a class="button secondary" href="https://github.com/fastlick/gameport/releases/download/gta5-ipa/GTAV.ipa" rel="noopener noreferrer" style="margin: 0 0 .8rem;" data-goatcounter-click="button-2" data-goatcounter-title="Tải IPA GTA 5" data-goatcounter-no-session="1" aria-label="Tải game (76 MB) – Tải game GTA 5">Tải game (76 MB)</a>
-        <a class="button primary" href="https://vik1ngf1le.online/f/BEJclLxqiM" rel="noopener noreferrer" data-goatcounter-click="button-3" data-goatcounter-title="Tải Data GTA 5" data-goatcounter-no-session="1" aria-label="Tải data (chưa rõ dung lượng) – Tải game GTA 5">Tải data (chưa rõ dung lượng)</a>
-      </div>
-    </section>
-    
-    
-    
-    <section class="game imported-game" aria-labelledby="port-lego-star-wars-the-skywalker-saga">
-      <img src="https://static.gabestore.ru/product/1VsH92kBN6oPyTeY_7BqtGHzEuEIJ1d4.jpg" width="960" height="480" loading="lazy" decoding="async" alt="Ảnh bìa LEGO Star Wars: The Skywalker Saga">
-      <div class="content">
-        <h2 id="port-lego-star-wars-the-skywalker-saga">LEGO® Star Wars™: The Skywalker Saga</h2>
-        <p class="game-summary">Phiêu lưu hành động. Chơi lại câu chuyện của chín phần phim Star Wars qua những màn đấu kiếm ánh sáng, lái phi thuyền và giải đố bằng gạch LEGO.</p>
-        <a class="button primary" href="https://gofile.io/d/9B0qdCp5" rel="noopener noreferrer" aria-label="Tải game (999 MB) – LEGO® Star Wars™: The Skywalker Saga">Tải game (999 MB)</a>
-        <a class="button secondary" href="https://gofile.io/d/cswdoOwn" rel="noopener noreferrer" aria-label="Tải data (16,8 GB) – LEGO® Star Wars™: The Skywalker Saga">Tải data (16,8 GB)</a>
-      </div>
-    </section>
-    
-    
-    
-    
-    
-    <section class="game imported-game" aria-labelledby="port-lego-2k-drive">
-      <img src="https://i5.walmartimages.com/seo/LEGO-2K-Drive-PlayStation-4_58beafa6-5333-4313-a0c3-0a01a26dd40e.7f00442c71632482de1b0363832505ee.jpeg" width="960" height="480" loading="lazy" decoding="async" alt="Ảnh bìa LEGO 2K Drive">
-      <div class="content">
-        <h2 id="port-lego-2k-drive">LEGO 2K Drive</h2>
-        <p class="game-summary">Đua xe thế giới mở. Tự ráp xe bằng gạch LEGO rồi chuyển giữa xe đường phố, xe địa hình và thuyền khi lao từ đường nhựa xuống mặt nước.</p>
-        <a class="button primary" href="https://gofile.io/d/tpfGJ5yS" rel="noopener noreferrer" aria-label="Tải game (866 MB) – LEGO 2K Drive">Tải game (866 MB)</a>
-        <a class="button secondary" href="https://gofile.io/d/tTyHKHkp" rel="noopener noreferrer" aria-label="Tải data (5,2 GB) – LEGO 2K Drive">Tải data (5,2 GB)</a>
-      </div>
-    </section>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-        <section class="game imported-game" id="attack-on-titan-2" aria-labelledby="aot2-title" style="margin: 0 0 1rem;">
-      <img src="https://www.gamecity.ne.jp/shingeki2/images/package.jpg" width="460" height="215" alt="Ảnh bìa Attack on Titan 2">
-      <div class="content">
-        <h2 id="aot2-title">Attack on Titan 2 — iOS Port</h2>
-        <p class="game-summary">Hành động. Tham gia Trinh Sát Đoàn, sử dụng bộ cơ động và chiến đấu với các Titan.</p>
-        <a class="button primary" href="https://gofile.io/d/tCv8XfZP" rel="noopener noreferrer">Tải game (61,2 MB)</a>
-        <a class="button secondary" href="https://gofile.io/d/d6DJB4i3" rel="noopener noreferrer">Tải data (14,2 GB)</a>
-      </div>
-    </section>
-<section class="game imported-game" id="dragon-ball-xenoverse-2" aria-labelledby="xenoverse-title" style="margin: 0 0 1rem;">
-      <img src="https://playtracker.net/cdn-cgi/image/format%3Dauto/https%3A/playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_8474.jpg" width="960" height="480" loading="lazy" decoding="async" alt="Ảnh bìa DRAGON BALL XENOVERSE 2">
-      <div class="content">
-        <h2 id="xenoverse-title">DRAGON BALL XENOVERSE 2</h2>
-        <p class="game-summary">Đối kháng 3D. Tạo chiến binh của riêng bạn, học chiêu từ các sư phụ và cùng Trunks sửa lại những biến cố trong lịch sử Dragon Ball.</p>
-        
-        <a class="button primary" href="https://dropdrive.rip/d/7DPp01Hy" rel="noopener noreferrer" aria-label="Tải game (6,61 GB) – DRAGON BALL XENOVERSE 2">Tải game (6,61 GB)</a>
-      </div>
+      <details class="guide-card" id="huong-dan-ipa" open>
+        <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
+        <div class="guide-body">
+          <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu <strong>iOS 27 trở lên</strong> và Wi-Fi. Với <strong>iOS 17.4–26.x</strong>, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
+          <ol class="timeline">
+            <li><strong>Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">cấu hình Loopback</a>, mở WireGuard, nhấn dấu <strong>+</strong> → tạo từ tệp rồi chọn <code>Loopback.conf</code>.</li>
+            <li><strong>Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
+            <li><strong>Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
+              <div class="code-wrap">
+                <div class="code-head">
+                  <span>Lệnh cài siboot</span>
+                  <button class="copy-btn" type="button" id="copy-ipa-command">Sao chép</button>
+                </div>
+                <textarea class="code-area" id="ipa-command" readonly spellcheck="false" rows="2">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
+              </div>
+              <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+              Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
+            </li>
+            <li><strong>Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
+            <li><strong>Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
+            <li><strong>Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/" rel="noopener noreferrer">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub của tác giả</a>.</li>
+            <li><strong>Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút <strong>+</strong> trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
+          </ol>
+          <p style="margin-top: 1rem; font-size: 0.86rem; color: var(--text-muted);">Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
+        </div>
+      </details>
     </section>
 
-    </section>
-    <section id="online-games" class="category" aria-labelledby="online-heading"><h2 class="category-title" id="online-heading">🌐 Game Online</h2>
-<section class="game imported-game" id="vnhax-pubg-mobile" aria-labelledby="vnhax-pubg-title">
-  <img src="https://www.vsi.tv/fileadmin/_processed_/8/0/csm_PUBG_1f6c103988.jpg" width="1280" height="590" loading="lazy" alt="Ảnh quảng bá PUBG Mobile">
-  <div class="content">
-    <h2 id="vnhax-pubg-title">FREE CRACK VNHAX PUBG MOBILE IOS</h2>
-    <p>Menu PUBG Mobile iOS do bên thứ ba cung cấp.</p>
-    <a class="button primary" href="https://keygiare.online/product/free-crack-vnhax-pubg-mobile-ios" rel="noopener noreferrer">Tải Game</a>
-  </div>
-</section>
+    <div class="footer-grid">
+      <section class="panel" aria-labelledby="contact-title">
+        <h2 id="contact-title">Liên hệ &amp; Cộng đồng</h2>
+        <div class="contact-stack">
+          <a class="btn btn-zalo" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="28" height="28" alt="" decoding="async">
+            <span>Zalo · 0777555821</span>
+          </a>
+          <a class="btn btn-secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram · Báo lỗi &amp; Hỗ trợ</a>
+          <a class="btn btn-secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">TikTok · @gameport_ios</a>
+        </div>
+      </section>
 
-<section class="game imported-game" id="delta-phot-alpha" aria-labelledby="delta-phot-title">
-  <img src="https://i0.wp.com/finalweapon.net/wp-content/uploads/2025/06/Delta-Force-Releasing-on-PlayStation-5-and-Xbox-Series-XS-on-August-19.webp?fit=2500%2C1389&ssl=1" width="2048" height="944" loading="lazy" alt="Ảnh quảng bá Delta Force">
-  <div class="content">
-    <h2 id="delta-phot-title">DELTA PHỌT ALPHA</h2>
-    <p>✅ Chức năng như bản cũ.<br>✅ Tải thêm DNS bên dưới.<br>✅ Chạm 3 ngón tay vào màn hình để bật menu.</p>
-    <p><strong>Cách chơi:</strong> Tải DNS → vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để cài cấu hình → mở game.</p>
-    <p>Lưu ý: Đây là bản chỉnh sửa không chính thức; DNS không đảm bảo tránh khóa tài khoản. Tệp DNS do bên thứ ba cung cấp có thông tin thiết bị, ghi hạn 22/12/2026 và có thể yêu cầu mật khẩu để gỡ.</p>
-    <a class="button primary" href="https://www.mediafire.com/file/3eahtfm1y4gilr4/Garena+Delta+Force_1.203.37119_1795607492.ipa/file?action=check" rel="noopener noreferrer">Tải IPA</a>
-    <a class="button secondary" href="dnsantibandelta.mobileconfig">Tải DNS</a>
-  </div>
-</section>
-<section class="game imported-game" id="lien-quan-hack-menu" aria-labelledby="lien-quan-hack-menu-title" style="margin: 0 0 1rem;">
-  <img src="https://vcdn1-vnexpress.vnecdn.net/2024/03/11/1709806758955-1709806763-1710129737.png?dpr=1&fit=crop&h=408&q=100&s=PNIRCbPFMOmes1AW3tJZ2g&w=680" width="1280" height="590" loading="lazy" decoding="async" alt="Ảnh quảng bá Liên Quân Mobile">
-  <div class="content">
-    <h2 id="lien-quan-hack-menu-title">Liên Quân Hack Menu Antiband</h2>
-    <p class="game-summary">Liên Quân Mobile là game MOBA 5v5: chọn tướng, phối hợp cùng đồng đội, tranh mục tiêu và phá nhà chính đối phương. Ảnh và IPA ở đây là bản mod không chính thức do bên thứ ba cung cấp.</p>
-    <p><strong>Lưu ý:</strong> “Antiband” là tuyên bố của bản mod, không bảo đảm tránh bị khóa tài khoản. Bản chỉnh sửa có thể vi phạm điều khoản trò chơi, gây lỗi hoặc ảnh hưởng tài khoản và thiết bị. Hãy cân nhắc kỹ trước khi cài; không dùng tài khoản chính.</p>
-    <a class="button primary" href="https://github.com/fastlick/gameport/releases/download/lien-quan-hack-menu-ipa/Lien-Quan-Hack-Menu.ipa" rel="noopener noreferrer" aria-label="Tải IPA Liên Quân Hack Menu Antiband (440,55 MB)">Tải game (440,55 MB)</a>
-  </div>
-</section>
-</section>
-       <section id="apps" class="category" aria-labelledby="apps-heading"><h2 class="category-title" id="apps-heading">📱 Ứng dụng</h2>
-<section class="game" aria-labelledby="get-more-ram-title" style="margin-top: 1rem;">
-      <div aria-hidden="true" style="min-height: 12rem; aspect-ratio: 2 / 1; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #274a65 0, #14243a 45%, #101528 100%); color: #83f3ef; font-size: 4rem;">
-        🧠
-      </div>
-      <div class="content">
-        <h2 id="get-more-ram-title">Get More Ram</h2>
-        <p class="game-summary">Tệp cài đặt IPA cho iPhone và iPad.</p>
-        <p class="destination">IPA · 2,45 MB</p>
-        <a class="button primary" href="./Get%20More%20Ram.ipa" download aria-label="Tải file IPA Get More Ram, dung lượng 2,45 MB">Tải IPA (2,45 MB)</a>
-      </div>
-    </section>
-    <section class="game" aria-labelledby="youtube-vip-title" style="margin-top: 1rem;">
-      <img src="youtube-vip.webp" width="1064" height="532" loading="lazy" alt="Ảnh bìa YouTube VIP với biểu tượng phát video trên nền xanh tím">
-      <div class="content">
-        <h2 id="youtube-vip-title">YouTube VIP</h2>
-        <ul style="color: #c9d2e5; line-height: 1.7; padding-left: 1.25rem; margin: 0 0 1rem;">
-          <li>Không quảng cáo</li>
-          <li>Tải được video</li>
-          <li>Cá nhân hoá</li>
-          <li>Nhiều chức năng khác…</li>
-        </ul>
-        <a class="button primary" href="https://github.com/fastlick/gameport/releases/download/youtube-vip-ipa/YouTube.ipa" rel="noopener noreferrer" data-goatcounter-click="button-6" data-goatcounter-title="Tải IPA YouTube VIP" data-goatcounter-no-session="1">Tải IPA YouTube VIP</a>
+      <section class="panel cafe-panel" aria-labelledby="cafe-title">
+        <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
+        <p>Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
+        <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
+        <div><a class="cafe-dl" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a></div>
+        <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
+      </section>
+    </div>
 
-      </div>
-    </section>
-    </section>
-    <section id="tools" class="category" aria-labelledby="tools-heading"><h2 class="category-title" id="tools-heading">🛠 Hướng dẫn &amp; công cụ</h2>
-    <details class="guide" id="huong-dan-ipa">
-      <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
-      <div class="guide-body">
-        <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu iOS 27 trở lên và Wi-Fi. Với iOS 17.4–26.x, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
-        <ol>
-          <li><strong>Bước 1: Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback">cấu hình Loopback</a>, mở WireGuard, nhấn dấu + → tạo từ tệp rồi chọn Loopback.conf.</li>
-          <li><strong>Bước 2: Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
-          <li><strong>Bước 3: Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
-            <label class="command-label" for="ipa-command">Lệnh cài siboot:</label>
-            <textarea class="command" id="ipa-command" readonly spellcheck="false" rows="4">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
-            <button class="button primary copy-command" type="button" id="copy-ipa-command">Sao chép câu lệnh</button>
-            <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
-            Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
-          </li>
-          <li><strong>Bước 4: Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
-          <li><strong>Bước 5: Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
-          <li><strong>Bước 6: Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller">GitHub của tác giả</a>.</li>
-          <li><strong>Bước 7: Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút + trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
-        </ol>
-        <p>Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
-      </div>
-    </details>
-
-    </section>
-    <section class="guide" aria-labelledby="contact-title" style="padding: 1rem; margin: 1rem 0;">
-      <h2 id="contact-title">Thông tin liên hệ</h2>
-      <a class="button zalo-contact" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="32" height="32" alt="" decoding="async"><span>Zalo · 0777555821</span></a>
-      <a class="button secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram</a>
-      <a class="button secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">Xem kênh TikTok @gameport_ios</a>
-    </section>
-
-    <section class="cafe-card" aria-labelledby="cafe-title">
-      <div class="cafe-sticker" aria-hidden="true"><span class="cafe-sparkle">✦</span><div class="cafe-cup"><span class="cafe-face">• ᴗ •</span><span class="cafe-cheeks"></span></div><span class="cafe-heart">♥</span></div>
-      <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
-      <p>Ủng hộ một ly cafe để có động lực làm tiếp cho anh em nhiều thứ hay ho hơn</p>
-      <div class="cafe-qr">
-        <img src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
-        <a href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy</a>
-      </div>
-      <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
-    </section>
+    <footer class="site-foot">Port Game iOS · @gameport_ios</footer>
   </main>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Đóng">×</button>
+      <div class="modal-cover" id="modal-cover"></div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modal-badges"></div>
+        <h3 id="modal-title"></h3>
+        <div id="modal-content"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const ITEMS = [
+      // Game iOS Port (9)
+      {
+        id: 'naruto-storm-4-road-to-boruto',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto',
+        img: 'https://image.api.playstation.com/cdn/EP0700/CUSA06210_00/p4461AvBMbNi2S9dsmKloUhD4iMbJbaH.png',
+        alt: 'Ảnh bìa Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto',
+        badges: ['IPA + Data', 'Đối kháng'],
+        summary: 'Game đối kháng hành động trong thế giới Naruto, mở rộng cốt truyện với Boruto và thế hệ ninja mới.',
+        actions: [
+          { label: 'Tải IPA', href: 'https://gofile.io/d/yHzjnt9c', primary: true },
+          { label: 'Tải Data', href: 'https://gofile.io/d/5xnp7Bmb' }
+        ]
+      },
+      {
+        id: 'demon-slayer-hinokami-chronicles',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles',
+        img: 'https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DemonSlayerKimetsuNoYaibaTheHinokamiChronicles_image500w.jpg',
+        alt: 'Ảnh minh họa Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles',
+        badges: ['IPA + Data', 'Hành động'],
+        summary: 'Game hành động đối kháng dựa trên thế giới Kimetsu no Yaiba.',
+        actions: [
+          { label: 'Tải game', href: 'https://gofile.io/d/bSd43mJr', primary: true },
+          { label: 'Tải data', href: 'https://gofile.io/d/ZITkdqAj' }
+        ]
+      },
+      {
+        id: 'db-sparking-zero',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Dragon Ball: Sparking! ZERO',
+        img: 'https://cdn11.bigcommerce.com/s-xs1cevxe43/images/stencil/1280x1280/products/2959/14517/dragon-ball-sparking-zero__75998.1736211508.jpg?c=2',
+        alt: 'Ảnh minh họa Dragon Ball: Sparking! ZERO',
+        badges: ['IPA + Data', 'Save 100%'],
+        summary: 'Game đối kháng Dragon Ball với dàn nhân vật và trận đấu tốc độ cao.',
+        info: '<strong>Hướng dẫn dùng file Save và file Game:</strong><br>Bước 1: Giải nén file Save rồi chép vào thư mục Save.<br>Bước 2: Tạo thư mục Game rồi cho file Game vào (không cần giải nén).',
+        actions: [
+          { label: 'Tải game IPA', href: 'https://gofile.io/d/6eo9Y0YI', primary: true },
+          { label: 'Tải Data', href: 'https://gofile.io/d/4PZU8PIs' },
+          { label: 'Tải File Game', href: 'db-sparking-zero-game.zip', download: true },
+          { label: 'File Save 100%', href: 'db-sparking-zero-save-100.zip', download: true }
+        ]
+      },
+      {
+        id: 'naruto-storm-3',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Naruto Storm 3 Full Burst',
+        img: 'https://media.gamestop.com/i/gamestop/10110542/NARUTO-SHIPPUDEN-Ultimate-Ninja-STORM-3-Full-Burst---PlayStation-3?fmt=auto&h=768&w=768',
+        alt: 'Ảnh bìa Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst',
+        badges: ['~6,85 GB', 'Đối kháng'],
+        summary: 'Đối kháng anime. Theo chân Naruto trong Đại chiến Ninja lần thứ tư, kết hợp nhẫn thuật với đòn hỗ trợ của đồng đội để xoay chuyển trận đấu.',
+        actions: [
+          { label: 'Tải game (khoảng 6,85 GB)', href: 'https://dropdrive.rip/d/GjQlOGpd', primary: true, gcClick: 'button-1', gcTitle: 'Mở link Naruto Storm 3' }
+        ]
+      },
+      {
+        id: 'gta-5',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Grand Theft Auto V (GTA 5)',
+        img: 'https://img.huffingtonpost.com/asset/5d02bf252400005117909416.jpeg?ops=scalefit_1440',
+        alt: 'Ảnh bìa Grand Theft Auto V',
+        badges: ['IPA 76 MB', 'Thế giới mở'],
+        summary: 'Hành động thế giới mở. Khám phá Los Santos qua câu chuyện của Michael, Franklin và Trevor, ba nhân vật có vai trò riêng trong những phi vụ lớn.',
+        actions: [
+          { label: 'Tải game (76 MB)', href: 'https://github.com/fastlick/gameport/releases/download/gta5-ipa/GTAV.ipa', primary: true, gcClick: 'button-2', gcTitle: 'Tải IPA GTA 5' },
+          { label: 'Tải data (chưa rõ dung lượng)', href: 'https://vik1ngf1le.online/f/BEJclLxqiM', gcClick: 'button-3', gcTitle: 'Tải Data GTA 5' }
+        ]
+      },
+      {
+        id: 'lego-star-wars-skywalker-saga',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'LEGO® Star Wars™: The Skywalker Saga',
+        img: 'https://static.gabestore.ru/product/1VsH92kBN6oPyTeY_7BqtGHzEuEIJ1d4.jpg',
+        alt: 'Ảnh bìa LEGO Star Wars: The Skywalker Saga',
+        badges: ['999 MB', 'Data 16,8 GB'],
+        summary: 'Phiêu lưu hành động. Chơi lại câu chuyện của chín phần phim Star Wars qua những màn đấu kiếm ánh sáng, lái phi thuyền và giải đố bằng gạch LEGO.',
+        actions: [
+          { label: 'Tải game (999 MB)', href: 'https://gofile.io/d/9B0qdCp5', primary: true },
+          { label: 'Tải data (16,8 GB)', href: 'https://gofile.io/d/cswdoOwn' }
+        ]
+      },
+      {
+        id: 'lego-2k-drive',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'LEGO 2K Drive',
+        img: 'https://i5.walmartimages.com/seo/LEGO-2K-Drive-PlayStation-4_58beafa6-5333-4313-a0c3-0a01a26dd40e.7f00442c71632482de1b0363832505ee.jpeg',
+        alt: 'Ảnh bìa LEGO 2K Drive',
+        badges: ['866 MB', 'Data 5,2 GB'],
+        summary: 'Đua xe thế giới mở. Tự ráp xe bằng gạch LEGO rồi chuyển giữa xe đường phố, xe địa hình và thuyền khi lao từ đường nhựa xuống mặt nước.',
+        actions: [
+          { label: 'Tải game (866 MB)', href: 'https://gofile.io/d/tpfGJ5yS', primary: true },
+          { label: 'Tải data (5,2 GB)', href: 'https://gofile.io/d/tTyHKHkp' }
+        ]
+      },
+      {
+        id: 'attack-on-titan-2',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'Attack on Titan 2 — iOS Port',
+        img: 'https://www.gamecity.ne.jp/shingeki2/images/package.jpg',
+        alt: 'Ảnh bìa Attack on Titan 2',
+        badges: ['61,2 MB', 'Data 14,2 GB'],
+        summary: 'Hành động. Tham gia Trinh Sát Đoàn, sử dụng bộ cơ động và chiến đấu với các Titan.',
+        actions: [
+          { label: 'Tải game (61,2 MB)', href: 'https://gofile.io/d/tCv8XfZP', primary: true },
+          { label: 'Tải data (14,2 GB)', href: 'https://gofile.io/d/d6DJB4i3' }
+        ]
+      },
+      {
+        id: 'dragon-ball-xenoverse-2',
+        category: 'games',
+        tag: 'Game Port',
+        title: 'DRAGON BALL XENOVERSE 2',
+        img: 'https://playtracker.net/cdn-cgi/image/format%3Dauto/https%3A/playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_8474.jpg',
+        alt: 'Ảnh bìa DRAGON BALL XENOVERSE 2',
+        badges: ['6,61 GB', 'Đối kháng 3D'],
+        summary: 'Đối kháng 3D. Tạo chiến binh của riêng bạn, học chiêu từ các sư phụ và cùng Trunks sửa lại những biến cố trong lịch sử Dragon Ball.',
+        actions: [
+          { label: 'Tải game (6,61 GB)', href: 'https://dropdrive.rip/d/7DPp01Hy', primary: true }
+        ]
+      },
+
+      // Game Online (3)
+      {
+        id: 'vnhax-pubg-mobile',
+        category: 'online',
+        tag: 'Online',
+        title: 'FREE CRACK VNHAX PUBG MOBILE IOS',
+        img: 'https://www.vsi.tv/fileadmin/_processed_/8/0/csm_PUBG_1f6c103988.jpg',
+        alt: 'Ảnh quảng bá PUBG Mobile',
+        badges: ['Menu iOS', 'Bên thứ 3'],
+        summary: 'Menu PUBG Mobile iOS do bên thứ ba cung cấp.',
+        actions: [
+          { label: 'Tải Game', href: 'https://keygiare.online/product/free-crack-vnhax-pubg-mobile-ios', primary: true }
+        ]
+      },
+      {
+        id: 'delta-phot-alpha',
+        category: 'online',
+        tag: 'Online',
+        title: 'DELTA PHỌT ALPHA',
+        img: 'https://i0.wp.com/finalweapon.net/wp-content/uploads/2025/06/Delta-Force-Releasing-on-PlayStation-5-and-Xbox-Series-XS-on-August-19.webp?fit=2500%2C1389&ssl=1',
+        alt: 'Ảnh quảng bá Delta Force',
+        badges: ['IPA + DNS', 'Mod'],
+        list: [
+          'Chức năng như bản cũ.',
+          'Tải thêm DNS bên dưới.',
+          'Chạm 3 ngón tay vào màn hình để bật menu.'
+        ],
+        info: '<strong>Cách chơi:</strong> Tải DNS → vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để cài cấu hình → mở game.',
+        warning: 'Đây là bản chỉnh sửa không chính thức; DNS không đảm bảo tránh khóa tài khoản. Tệp DNS do bên thứ ba cung cấp có thông tin thiết bị, ghi hạn 22/12/2026 và có thể yêu cầu mật khẩu để gỡ.',
+        actions: [
+          { label: 'Tải IPA', href: 'https://www.mediafire.com/file/3eahtfm1y4gilr4/Garena+Delta+Force_1.203.37119_1795607492.ipa/file?action=check', primary: true },
+          { label: 'Tải DNS', href: 'dnsantibandelta.mobileconfig' }
+        ]
+      },
+      {
+        id: 'lien-quan-hack-menu',
+        category: 'online',
+        tag: 'Online',
+        title: 'Liên Quân Hack Menu Antiband',
+        img: 'https://vcdn1-vnexpress.vnecdn.net/2024/03/11/1709806758955-1709806763-1710129737.png?dpr=1&fit=crop&h=408&q=100&s=PNIRCbPFMOmes1AW3tJZ2g&w=680',
+        alt: 'Ảnh quảng bá Liên Quân Mobile',
+        badges: ['440,55 MB', 'MOBA 5v5'],
+        summary: 'Liên Quân Mobile là game MOBA 5v5: chọn tướng, phối hợp cùng đồng đội, tranh mục tiêu và phá nhà chính đối phương. Ảnh và IPA ở đây là bản mod không chính thức do bên thứ ba cung cấp.',
+        warning: '“Antiband” là tuyên bố của bản mod, không bảo đảm tránh bị khóa tài khoản. Bản chỉnh sửa có thể vi phạm điều khoản trò chơi, gây lỗi hoặc ảnh hưởng tài khoản và thiết bị. Hãy cân nhắc kỹ trước khi cài; không dùng tài khoản chính.',
+        actions: [
+          { label: 'Tải game (440,55 MB)', href: 'https://github.com/fastlick/gameport/releases/download/lien-quan-hack-menu-ipa/Lien-Quan-Hack-Menu.ipa', primary: true }
+        ]
+      },
+
+      // Ứng dụng (2)
+      {
+        id: 'get-more-ram',
+        category: 'apps',
+        tag: 'Ứng dụng',
+        title: 'Get More Ram',
+        icon: '🧠',
+        badges: ['IPA · 2,45 MB', 'iPhone/iPad'],
+        summary: 'Tệp cài đặt IPA cho iPhone và iPad.',
+        actions: [
+          { label: 'Tải IPA (2,45 MB)', href: './Get%20More%20Ram.ipa', primary: true, download: true }
+        ]
+      },
+      {
+        id: 'youtube-vip',
+        category: 'apps',
+        tag: 'Ứng dụng',
+        title: 'YouTube VIP',
+        img: 'youtube-vip.webp',
+        alt: 'Ảnh bìa YouTube VIP',
+        badges: ['IPA', 'Không quảng cáo'],
+        list: [
+          'Không quảng cáo',
+          'Tải được video',
+          'Cá nhân hoá',
+          'Nhiều chức năng khác…'
+        ],
+        actions: [
+          { label: 'Tải IPA YouTube VIP', href: 'https://github.com/fastlick/gameport/releases/download/youtube-vip-ipa/YouTube.ipa', primary: true, gcClick: 'button-6', gcTitle: 'Tải IPA YouTube VIP' }
+        ]
+      }
+    ];
+
+    const gridMap = {
+      games: document.getElementById('grid-games'),
+      online: document.getElementById('grid-online'),
+      apps: document.getElementById('grid-apps')
+    };
+    const sectionBlocks = {
+      games: document.querySelector('[data-section="games"]'),
+      online: document.querySelector('[data-section="online"]'),
+      apps: document.querySelector('[data-section="apps"]'),
+      tools: document.querySelector('[data-section="tools"]')
+    };
+
+    function createCard(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card';
+      btn.dataset.id = item.id;
+      btn.dataset.category = item.category;
+
+      const media = document.createElement('div');
+      media.className = 'card-media';
+      if (item.img) {
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.alt || item.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        media.append(img);
+      } else {
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'card-icon-cover';
+        iconDiv.textContent = item.icon || '📦';
+        media.append(iconDiv);
+      }
+      const tag = document.createElement('span');
+      tag.className = 'card-tag ' + (item.category === 'online' ? 'online' : item.category === 'apps' ? 'app' : '');
+      tag.textContent = item.tag;
+      media.append(tag);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = item.title;
+      body.append(title);
+
+      if (item.badges && item.badges.length) {
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        item.badges.slice(0, 2).forEach(b => {
+          const span = document.createElement('span');
+          span.className = 'badge';
+          span.textContent = b;
+          meta.append(span);
+        });
+        body.append(meta);
+      }
+
+      btn.append(media, body);
+      btn.addEventListener('click', () => openModal(item));
+      return btn;
+    }
+
+    // Update counts
+    const counts = {
+      all: ITEMS.length,
+      games: ITEMS.filter(i => i.category === 'games').length,
+      online: ITEMS.filter(i => i.category === 'online').length,
+      apps: ITEMS.filter(i => i.category === 'apps').length
+    };
+    Object.entries(counts).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-count="${k}"]`);
+      if (el) el.textContent = v;
+    });
+
+    // Filtering & Search
+    let activeFilter = 'all';
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const emptyState = document.getElementById('empty-state');
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.hidden = !q;
+
+      let totalVisible = 0;
+      ['games', 'online', 'apps'].forEach(cat => {
+        const grid = gridMap[cat];
+        grid.innerHTML = '';
+        const showCat = activeFilter === 'all' || activeFilter === cat;
+        if (!showCat) {
+          sectionBlocks[cat].hidden = true;
+          return;
+        }
+        const matched = ITEMS.filter(item => {
+          if (item.category !== cat) return false;
+          if (!q) return true;
+          const hay = [item.title, item.summary || '', ...(item.badges || []), ...(item.list || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+        matched.forEach(item => grid.append(createCard(item)));
+        sectionBlocks[cat].hidden = matched.length === 0;
+        totalVisible += matched.length;
+      });
+
+      const showTools = activeFilter === 'all' || activeFilter === 'tools';
+      sectionBlocks.tools.hidden = !showTools;
+      if (q && activeFilter === 'all') {
+        sectionBlocks.tools.hidden = !'hướng dẫn cài ipa siboot sidestore wireguard a-shell'.includes(q);
+      }
+
+      const showEmpty = activeFilter !== 'tools' && totalVisible === 0;
+      emptyState.hidden = !showEmpty;
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          const isAct = p === pill;
+          p.classList.toggle('active', isAct);
+          p.setAttribute('aria-selected', String(isAct));
+        });
+        render();
+        if (activeFilter === 'tools') {
+          sectionBlocks.tools.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      render();
+      searchInput.focus();
+    });
+
+    // Modal
+    const modal = document.getElementById('detail-modal');
+    const modalCover = document.getElementById('modal-cover');
+    const modalBadges = document.getElementById('modal-badges');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const modalActions = document.getElementById('modal-actions');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(item) {
+      modalCover.innerHTML = '';
+      if (item.img) {
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.alt || item.title;
+        modalCover.append(img);
+      } else {
+        const div = document.createElement('div');
+        div.className = 'card-icon-cover';
+        div.textContent = item.icon || '📦';
+        modalCover.append(div);
+      }
+
+      modalBadges.innerHTML = '';
+      [item.tag, ...(item.badges || [])].forEach(label => {
+        const b = document.createElement('span');
+        b.className = 'badge';
+        b.style.color = '#69f0ec';
+        b.style.background = 'rgba(105,240,236,0.1)';
+        b.textContent = label;
+        modalBadges.append(b);
+      });
+
+      modalTitle.textContent = item.title;
+      modalContent.innerHTML = '';
+
+      if (item.summary) {
+        const p = document.createElement('p');
+        p.className = 'modal-desc';
+        p.textContent = item.summary;
+        modalContent.append(p);
+      }
+      if (item.list && item.list.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'modal-list';
+        item.list.forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ul.append(li);
+        });
+        modalContent.append(ul);
+      }
+      if (item.info) {
+        const info = document.createElement('div');
+        info.className = 'modal-info';
+        info.innerHTML = item.info;
+        modalContent.append(info);
+      }
+      if (item.warning) {
+        const warn = document.createElement('div');
+        warn.className = 'modal-note';
+        warn.textContent = '⚠ Lưu ý: ' + item.warning;
+        modalContent.append(warn);
+      }
+
+      modalActions.innerHTML = '';
+      (item.actions || []).forEach(act => {
+        const a = document.createElement('a');
+        a.className = 'btn ' + (act.primary ? 'btn-primary' : 'btn-secondary');
+        a.href = act.href;
+        a.textContent = act.label;
+        if (act.download) {
+          a.setAttribute('download', '');
+        } else {
+          a.rel = 'noopener noreferrer';
+          a.target = '_blank';
+        }
+        if (act.gcClick) {
+          a.dataset.goatcounterClick = act.gcClick;
+          a.dataset.goatcounterTitle = act.gcTitle || act.label;
+          a.dataset.goatcounterNoSession = '1';
+        }
+        modalActions.append(a);
+      });
+
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { modal.hidden = true; }, 220);
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // Notice Banner Dismiss
+    const noticeBanner = document.getElementById('notice-banner');
+    if (sessionStorage.getItem('hidePortNotice') === '1') noticeBanner.hidden = true;
+    document.getElementById('notice-close').addEventListener('click', () => {
+      noticeBanner.hidden = true;
+      sessionStorage.setItem('hidePortNotice', '1');
+    });
+
+    // Copy command
     const commandField = document.getElementById('ipa-command');
     const copyStatus = document.getElementById('copy-ipa-status');
     document.getElementById('copy-ipa-command').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(commandField.value);
-        copyStatus.textContent = 'Đã sao chép. Mở a-Shell để dán câu lệnh.';
+        copyStatus.textContent = '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
       } catch {
         commandField.focus();
         commandField.select();
         copyStatus.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
       }
     });
+
+    // Music Toggle
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    const tracks = ['noel-remix.mp3', 'rum-and-coke.mp3'];
+    let trackIndex = 0;
+
+    function syncMusic() {
+      const playing = !music.paused && !music.ended;
+      musicBtn.classList.toggle('playing', playing);
+      musicBtn.setAttribute('aria-pressed', String(playing));
+      musicBtn.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+      musicBtn.textContent = playing ? '♪' : '♫';
+    }
+    music.addEventListener('play', syncMusic);
+    music.addEventListener('pause', syncMusic);
+    music.addEventListener('ended', () => {
+      trackIndex = (trackIndex + 1) % tracks.length;
+      music.src = tracks[trackIndex];
+      music.play().catch(() => {});
+    });
+    musicBtn.addEventListener('click', () => {
+      if (music.paused) music.play().catch(() => {});
+      else music.pause();
+    });
+
+    render();
   </script>
+
   <script>
     window.goatcounter = {
       path: '/gameport/',
@@ -429,189 +1417,5 @@
     };
   </script>
   <script data-goatcounter="https://gameport-ios-fastlick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-  (() => {
-    const sky = document.querySelector('.winter-sky');
-    for (let i = 0; i < 22; i++) {
-      const flake = document.createElement('span');
-      flake.textContent = i % 4 === 0 ? '❄' : '•';
-      flake.style.left = ((i * 47) % 100) + '%';
-      flake.style.fontSize = (8 + (i * 3) % 10) + 'px';
-      flake.style.setProperty('--speed', (9 + i % 7) + 's');
-      flake.style.setProperty('--delay', -(i * 2.37) + 's');
-      sky.appendChild(flake);
-    }
-    const music = document.getElementById('holiday-music');
-    const tracks = ['noel-remix.mp3', 'rum-and-coke.mp3'];
-    let trackIndex = 0;
-    music.volume = 1;
-    music.muted = false;
-    const hint = document.getElementById('sound-hint');
-    const musicToggle = document.getElementById('music-toggle');
-    const musicToggleLabel = document.getElementById('music-toggle-label');
-    let userPausedMusic = false;
-    function syncMusicToggle() {
-      const playing = !music.paused && !music.ended;
-      musicToggleLabel.textContent = playing ? 'Tắt nhạc' : 'Bật nhạc';
-      musicToggle.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
-      musicToggle.setAttribute('aria-pressed', String(playing));
-    }
-    music.addEventListener('playing', () => { hint.hidden = true; syncMusicToggle(); });
-    music.addEventListener('play', syncMusicToggle);
-    music.addEventListener('pause', syncMusicToggle);
-    music.addEventListener('ended', () => {
-      trackIndex = (trackIndex + 1) % tracks.length;
-      music.src = tracks[trackIndex];
-      syncMusicToggle();
-      playMusic();
-    });
-    musicToggle.addEventListener('click', () => {
-      if (!music.paused) {
-        userPausedMusic = true;
-        music.pause();
-        syncMusicToggle();
-        return;
-      }
-      userPausedMusic = false;
-      playMusic();
-    });
-    function playMusic(event) {
-      if (event?.target?.closest?.('#music-toggle')) return;
-      if (document.hidden || userPausedMusic || !music.paused) return;
-      music.play().catch(error => {
-        if (error.name === 'AbortError' || !music.paused) return;
-        hint.textContent = error.name === 'NotAllowedError'
-          ? '♫ Nhấn nút ở góc phải dưới để bật nhạc nền.'
-          : 'Nhạc chưa phát được. Nhấn nút nhạc ở góc phải dưới để thử lại.';
-        hint.hidden = false;
-      });
-    }
-    syncMusicToggle();
-    document.addEventListener('touchend', playMusic, { passive: true, capture: true });
-    document.addEventListener('pointerup', playMusic, true);
-    document.addEventListener('click', playMusic, true);
-    document.addEventListener('keydown', playMusic);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) music.pause();
-      else playMusic();
-    });
-    playMusic();
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) if (entry.isIntersecting) {
-          entry.target.classList.add('card-enter');
-          observer.unobserve(entry.target);
-        }
-      });
-      document.querySelectorAll('.game').forEach(card => observer.observe(card));
-    }
-  })();
-  </script>
-  <dialog id="port-notice" aria-labelledby="notice-heading" aria-describedby="notice-device notice-feedback">
-    <div class="notice-brand"><img src="avatar.webp" width="48" height="48" alt=""> Port Game iOS <span aria-hidden="true" class="notice-sticker">🔔</span></div>
-    <h2 id="notice-heading">Anh em lưu ý trước khi tải game</h2>
-    <p id="notice-device">Mình chưa test game trên tất cả các dòng iPhone. Để chơi ổn định hơn, mình khuyên anh em dùng <strong>iPhone 12 trở lên</strong> và xem yêu cầu riêng của từng game.</p>
-    <p id="notice-feedback">Các bản port vẫn còn lỗi. Nếu gặp lỗi, anh em gửi giúp mình tên game, dòng iPhone và mô tả lỗi qua Telegram để mình kiểm tra, tối ưu nhé!</p>
-    <form method="dialog" class="notice-actions"><button autofocus>Đã hiểu</button><a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Báo lỗi qua Telegram</a></form>
-  </dialog>
-  <script>document.getElementById('port-notice').showModal();</script>
-
-  <script>
-    (() => {
-      const nav = document.querySelector('.category-nav');
-      const back = document.getElementById('back-categories');
-      const prompt = document.getElementById('category-prompt');
-      const categories = [...document.querySelectorAll('main > .category')];
-      const homeExtras = [...document.querySelectorAll('main > a.button.secondary, main > .cafe-card, main > .recent-updates')];
-      const cards = categories.flatMap(category => [...category.querySelectorAll('.game')]);
-      cards.forEach((card, index) => {
-        const content = card.querySelector('.content');
-        const title = content && content.querySelector('h2');
-        const image = card.querySelector(':scope > img');
-        if (!content || !title) return;
-        if (!card.id) card.id = 'game-item-' + index;
-        const detailId = card.id + '-details';
-        content.id = detailId;
-        content.hidden = true;
-        const preview = document.createElement('button');
-        preview.type = 'button';
-        preview.className = 'game-preview';
-        preview.setAttribute('aria-expanded', 'false');
-        preview.setAttribute('aria-controls', detailId);
-        preview.setAttribute('aria-label', 'Xem thông tin: ' + title.textContent.trim());
-        if (image) preview.append(image);
-        const label = document.createElement('span');
-        label.className = 'game-preview-title';
-        label.textContent = title.textContent.trim();
-        preview.append(label);
-        card.prepend(preview);
-        preview.addEventListener('click', () => {
-          const expanded = preview.getAttribute('aria-expanded') !== 'true';
-          preview.setAttribute('aria-expanded', String(expanded));
-          content.hidden = !expanded;
-          card.classList.toggle('expanded', expanded);
-        });
-      });
-      const homeGrid = document.getElementById('home-game-grid');
-      cards.forEach((card) => {
-        const title = card.querySelector('.content h2');
-        const image = card.querySelector('.game-preview img, :scope > img');
-        const category = card.closest('.category');
-        if (!title || !image || !category) return;
-        const link = document.createElement('a');
-        link.className = 'recent-card';
-        link.href = '#' + category.id;
-        link.dataset.openGame = card.id;
-        const thumb = document.createElement('img');
-        thumb.src = image.getAttribute('src');
-        thumb.alt = image.alt || title.textContent.trim();
-        thumb.loading = 'lazy';
-        link.append(thumb);
-        const name = document.createElement('span');
-        name.textContent = title.textContent.trim();
-        link.append(name);
-        const group = document.createElement('small');
-        group.textContent = category.querySelector('.category-title')?.textContent.trim() || 'Game';
-        link.append(group);
-        homeGrid.append(link);
-      });
-      homeGrid.querySelectorAll('.recent-card[data-open-game]').forEach(card => card.addEventListener('click', () => sessionStorage.setItem('recentGameToOpen', card.dataset.openGame)));
-      nav.querySelectorAll('a').forEach(link => {
-        const category = document.querySelector(link.getAttribute('href'));
-        const count = category ? category.querySelectorAll('.game').length + category.querySelectorAll('.guide').length : 0;
-        if (count) link.setAttribute('aria-label', link.textContent.trim() + ', ' + count + ' mục');
-      });
-      function renderPage() {
-        const active = categories.find(category => category.id === location.hash.slice(1));
-        nav.hidden = Boolean(active);
-        back.hidden = !active;
-        prompt.hidden = Boolean(active);
-        categories.forEach(category => {
-          category.hidden = active ? category !== active : true;
-          category.classList.toggle('page-view', category === active);
-        });
-        homeExtras.forEach(item => { item.hidden = Boolean(active); });
-        if (active) {
-          const pendingGameId = sessionStorage.getItem('recentGameToOpen');
-          const targetGame = pendingGameId ? active.querySelector('#' + CSS.escape(pendingGameId)) : null;
-          if (targetGame) {
-            sessionStorage.removeItem('recentGameToOpen');
-            targetGame.querySelector('.game-preview')?.click();
-            targetGame.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          }
-        }
-        document.title = active ? (active.querySelector('.category-title').textContent.trim() + ' · Port Game iOS') : 'Port Game iOS · @gameport_ios';
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-      back.addEventListener('click', () => {
-        history.pushState(null, '', location.pathname + location.search);
-        renderPage();
-      });
-      window.addEventListener('hashchange', renderPage);
-      window.addEventListener('popstate', renderPage);
-      renderPage();
-    })();
-  </script>
-
 </body>
 </html>
