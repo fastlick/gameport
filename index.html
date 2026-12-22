@@ -51,7 +51,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
     button, input, textarea { font-family: inherit; }
     [hidden] { display: none !important; }
@@ -626,10 +626,20 @@
     }
     .cafe-panel p { margin: 0 0 0.9rem; font-size: 0.88rem; color: #d8cee8; }
     .cafe-qr {
-      width: min(100%, 13rem);
-      margin: 0 auto 0.7rem;
+      display: block;
+      width: min(100%, 16rem);
+      height: auto;
+      aspect-ratio: 707 / 796;
+      object-fit: contain;
+      margin: 0 auto 0.75rem;
+      padding: 0.35rem;
+      background: #ffffff;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    @media (min-width: 720px) {
+      .cafe-qr { width: min(100%, 17.5rem); }
     }
     .cafe-dl {
       color: #ffe4bb;
