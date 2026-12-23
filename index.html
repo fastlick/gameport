@@ -93,7 +93,7 @@
     button, input, textarea { font-family: inherit; }
     [hidden] { display: none !important; }
 
-    /* Thanh Header kiểu App Store (mobile-first, 2 dòng gọn trên màn hình nhỏ) */
+    /* Thanh Header kiểu App Store (mobile-first, có safe-area-inset-top & nút nhạc gọn trên góc phải) */
     .store-header {
       position: sticky;
       top: 0;
@@ -102,6 +102,7 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
     }
     .store-header-inner {
       max-width: 1180px;
@@ -188,18 +189,65 @@
       box-shadow: 0 4px 14px var(--accent-glow);
     }
 
+    /* Music button tích hợp trong header để không đè lên danh sách game trên mobile */
+    .music-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    @media (min-width: 760px) {
+      .music-wrap { order: 4; margin-left: 0; }
+    }
+    .music-label {
+      padding: 0.26rem 0.56rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(18, 24, 39, 0.92);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .music-fab {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: rgba(18, 24, 39, 0.85);
+      color: var(--accent);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .music-fab:active { transform: scale(0.92); }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .eq i { display: block; width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; }
+    .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s ease-in-out infinite; }
+    .music-fab.playing .eq i:nth-child(2) { animation: eq 0.58s ease-in-out infinite 0.16s; }
+    .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s ease-in-out infinite 0.28s; }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 11px; } }
+
     /* Ô tìm kiếm full-width dòng 2 trên Mobile, compact trên Desktop */
     .search-wrap {
       position: relative;
       width: 100%;
       flex-basis: 100%;
+      order: 3;
     }
     @media (min-width: 760px) {
       .search-wrap {
         flex: 1;
         flex-basis: auto;
         width: auto;
-        max-width: 260px;
+        max-width: 250px;
+        order: 3;
       }
     }
     .search-icon {
@@ -213,7 +261,7 @@
     }
     .search-input {
       width: 100%;
-      height: 2.35rem;
+      height: 2.28rem;
       padding: 0 2.1rem 0 2.15rem;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -250,7 +298,7 @@
     .store-main {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 1rem 0.9rem 5.8rem;
+      padding: 1rem 0.9rem calc(5.2rem + env(safe-area-inset-bottom));
     }
     @media (min-width: 760px) { .store-main { padding: 1.65rem 1.8rem 4rem; } }
 
@@ -260,7 +308,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
     .page-kicker {
       font-size: 0.68rem;
@@ -283,31 +331,35 @@
     .notice-pill {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.55rem 0.8rem;
+      gap: 0.65rem;
+      padding: 0.6rem 0.78rem;
       margin-bottom: 1.1rem;
       border-radius: var(--radius-md);
       border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
       background: color-mix(in srgb, var(--accent) 7%, rgba(15, 21, 35, 0.75));
-      font-size: 0.78rem;
-      line-height: 1.4;
+      font-size: 0.79rem;
+      line-height: 1.42;
       color: var(--text-muted);
     }
     .notice-pill strong { color: var(--text); }
     .notice-pill a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .notice-close {
       margin-left: auto;
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 1.65rem;
+      height: 1.65rem;
       border-radius: 50%;
       border: 0;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    /* TODAY HERO CARD (cân đối trên điện thoại) */
+    /* TODAY HERO CARD (gọn hơn trên mobile, lộ rõ ảnh bìa game) */
     .hero-story {
       position: relative;
       border-radius: var(--radius-xl);
@@ -315,9 +367,9 @@
       border: 1px solid var(--border-strong);
       background: #0d1322;
       box-shadow: var(--shadow-lg);
-      height: 255px;
+      height: 235px;
       width: 100%;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.7rem;
       cursor: pointer;
     }
     @media (min-width: 760px) { .hero-story { height: 390px; margin-bottom: 2rem; } }
@@ -332,11 +384,11 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.65) 48%, rgba(5, 7, 13, 0.14) 100%);
+      background: linear-gradient(to top, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.72) 48%, rgba(5, 7, 13, 0.12) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 1rem 1.05rem;
+      padding: 0.95rem 1rem;
     }
     @media (min-width: 760px) { .hero-scrim { padding: 2rem 2.2rem; } }
     .hero-kicker {
@@ -344,20 +396,20 @@
       align-items: center;
       gap: 0.35rem;
       width: fit-content;
-      padding: 0.18rem 0.6rem;
+      padding: 0.18rem 0.58rem;
       border-radius: 999px;
       background: var(--accent);
       color: #05070d;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
     .hero-title {
-      margin: 0 0 0.28rem;
+      margin: 0 0 0.24rem;
       font-family: var(--font-display);
-      font-size: clamp(1.12rem, 4.4vw, 2.05rem);
+      font-size: clamp(1.08rem, 4.2vw, 2.05rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -368,16 +420,16 @@
       overflow: hidden;
     }
     .hero-desc {
-      margin: 0 0 0.75rem;
-      font-size: 0.8rem;
+      margin: 0 0 0.68rem;
+      font-size: 0.78rem;
       color: #cbd5e1;
       max-width: 56ch;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    @media (max-width: 480px) { .hero-desc { -webkit-line-clamp: 1; } }
+    @media (min-width: 760px) { .hero-desc { font-size: 0.85rem; -webkit-line-clamp: 2; margin-bottom: 0.9rem; } }
     .hero-bar {
       display: flex;
       align-items: center;
@@ -386,24 +438,24 @@
     }
     .hero-actions { display: flex; gap: 0.45rem; }
     .hero-btn-get {
-      padding: 0.42rem 1.15rem;
+      padding: 0.4rem 1.1rem;
       border-radius: 999px;
       border: 0;
       background: #fff;
       color: #05070d;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .hero-btn-get:hover { background: var(--accent); transform: scale(1.03); }
     .hero-btn-next {
-      padding: 0.42rem 0.82rem;
+      padding: 0.4rem 0.8rem;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(5, 7, 13, 0.55);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       backdrop-filter: blur(8px);
@@ -786,7 +838,7 @@
     .cafe-thanks { margin: 0.42rem 0 0; font-size: 0.73rem; color: var(--text-dim); }
     .site-foot { margin-top: 1.5rem; text-align: center; font-size: 0.76rem; color: var(--text-dim); }
 
-    /* Bottom Tab Bar kiểu App Store (Mobile) */
+    /* Bottom Tab Bar kiểu App Store (Mobile, căn đều icon) */
     .tab-bar {
       position: fixed;
       left: 0;
@@ -795,7 +847,7 @@
       z-index: 50;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 0.38rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
+      padding: 0.4rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
       background: rgba(8, 11, 20, 0.92);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
@@ -806,16 +858,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.12rem;
+      justify-content: center;
+      gap: 0.16rem;
       border: 0;
       background: transparent;
       color: var(--text-dim);
-      font-size: 0.6rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 0.22rem 0.1rem;
+      padding: 0.2rem 0.1rem;
       cursor: pointer;
     }
-    .tab-btn .ico { font-size: 1.12rem; line-height: 1; }
+    .tab-btn .ico {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
     .tab-btn.active { color: var(--accent); }
 
     /* Modal Sheet kiểu App Store */
@@ -889,7 +949,7 @@
       font-size: 1.65rem;
     }
     .modal-mini-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-body { padding: 1.05rem 1.15rem 1.4rem; }
+    .modal-body { padding: 1.05rem 1.15rem calc(1.4rem + env(safe-area-inset-bottom)); }
     .modal-body h3 { margin: 0 0 0.2rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.22; }
     .modal-sub-tags { font-size: 0.74rem; color: var(--accent); font-weight: 600; }
     .modal-desc { margin: 0 0 0.8rem; color: var(--text-muted); font-size: 0.87rem; }
@@ -914,45 +974,6 @@
     }
     .modal-actions { display: flex; flex-direction: column; gap: 0.5rem; }
 
-    /* Music FAB (nhỏ gọn, tránh che nội dung trên mobile) */
-    .music-wrap {
-      position: fixed;
-      right: 0.85rem;
-      bottom: calc(4.5rem + env(safe-area-inset-bottom));
-      z-index: 44;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    @media (min-width: 960px) { .music-wrap { bottom: 1.25rem; right: 1.25rem; } }
-    .music-label {
-      padding: 0.3rem 0.62rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(11, 15, 25, 0.92);
-      font-size: 0.7rem;
-      font-weight: 600;
-    }
-    .music-fab {
-      width: 2.55rem;
-      height: 2.55rem;
-      border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-      background: rgba(14, 20, 35, 0.92);
-      color: var(--accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-    }
-    .eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 12px; }
-    .eq i { display: block; width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; }
-    .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s ease-in-out infinite; }
-    .music-fab.playing .eq i:nth-child(2) { animation: eq 0.58s ease-in-out infinite 0.16s; }
-    .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s ease-in-out infinite 0.28s; }
-    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
-
     @media (prefers-reduced-motion: reduce) {
       .store-section, .music-fab.playing .eq i { animation: none; }
       .hero-story img, .poster-media img, .modal-backdrop, .modal-sheet { transition: none; }
@@ -964,10 +985,6 @@
   <div class="ambient-grid" aria-hidden="true"></div>
 
   <audio id="bg-music" src="noel-remix.mp3" preload="metadata" playsinline></audio>
-  <div class="music-wrap">
-    <span class="music-label" id="music-label" hidden>Noel Remix</span>
-    <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
-  </div>
 
   <!-- HEADER KIỂU APP STORE -->
   <header class="store-header">
@@ -987,6 +1004,11 @@
         <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="apps">Ứng dụng</button>
         <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="tools">Cài đặt</button>
       </nav>
+
+      <div class="music-wrap">
+        <span class="music-label" id="music-label" hidden>Noel Remix</span>
+        <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
+      </div>
 
       <div class="search-wrap" role="search">
         <span class="search-icon" aria-hidden="true">⌕</span>
