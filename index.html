@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
-  <meta name="description" content="Port Game iOS (@gameport_ios) — Kho game port, game online & ứng dụng iOS theo phong cách App Store.">
+  <meta name="description" content="Port Game iOS (@gameport_ios) — Hướng dẫn & review game port trên iPhone.">
   <link rel="icon" href="avatar.webp" type="image/webp">
   <title>Port Game iOS · @gameport_ios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,23 +14,24 @@
     :root {
       color-scheme: dark;
       --bg: #05070d;
-      --surface: rgba(18, 24, 39, 0.78);
+      --bg-sidebar: rgba(11, 15, 25, 0.86);
+      --surface: rgba(18, 24, 39, 0.72);
+      --surface-2: rgba(25, 33, 52, 0.82);
       --surface-solid: #111726;
-      --surface-hover: rgba(28, 36, 56, 0.9);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f4f7fb;
       --text-muted: #93a1b8;
       --text-dim: #66758f;
 
-      /* Màu thương hiệu GamePort theo từng tab */
-      --accent-today: #00f0b5;
+      /* Accent theo từng nhánh */
+      --accent-all: #00f0b5;
       --accent-games: #ff5c39;
       --accent-online: #3b82f6;
       --accent-apps: #a855f7;
       --accent-tools: #f59e0b;
-      --accent: var(--accent-today);
-      --accent-glow: rgba(0, 240, 181, 0.22);
+      --accent: var(--accent-all);
+      --accent-glow: rgba(0, 240, 181, 0.18);
 
       --warn-bg: rgba(245, 158, 11, 0.1);
       --warn-border: rgba(245, 158, 11, 0.35);
@@ -40,16 +41,17 @@
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.58);
+      --sidebar-w: 256px;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
     }
 
-    body[data-tab="today"]  { --accent: var(--accent-today);  --accent-glow: rgba(0, 240, 181, 0.22); }
-    body[data-tab="games"]  { --accent: var(--accent-games);  --accent-glow: rgba(255, 92, 57, 0.24); }
-    body[data-tab="online"] { --accent: var(--accent-online); --accent-glow: rgba(59, 130, 246, 0.24); }
-    body[data-tab="apps"]   { --accent: var(--accent-apps);   --accent-glow: rgba(168, 85, 247, 0.24); }
-    body[data-tab="tools"]  { --accent: var(--accent-tools);  --accent-glow: rgba(245, 158, 11, 0.22); }
+    body[data-branch="all"]    { --accent: var(--accent-all);    --accent-glow: rgba(0, 240, 181, 0.18); }
+    body[data-branch="games"]  { --accent: var(--accent-games);  --accent-glow: rgba(255, 92, 57, 0.22); }
+    body[data-branch="online"] { --accent: var(--accent-online); --accent-glow: rgba(59, 130, 246, 0.22); }
+    body[data-branch="apps"]   { --accent: var(--accent-apps);   --accent-glow: rgba(168, 85, 247, 0.22); }
+    body[data-branch="tools"]  { --accent: var(--accent-tools);  --accent-glow: rgba(245, 158, 11, 0.20); }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -58,21 +60,22 @@
       min-height: 100svh;
       font-family: var(--font-body);
       color: var(--text);
-      background: var(--bg);
-      line-height: 1.5;
+      background-color: var(--bg);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
+    /* Ambient Aurora Backdrop đổi màu theo nhánh */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 12% 8%, var(--accent-glow), transparent 44%),
-        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 96%, rgba(0, 240, 181, 0.08), transparent 46%);
+        radial-gradient(circle at 12% 10%, var(--accent-glow), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%);
       transition: background 0.6s ease;
     }
     .ambient-grid {
@@ -81,602 +84,692 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, #000 25%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, #000 25%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 15%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 15%, #000 30%, transparent 100%);
     }
 
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
     button, input, textarea { font-family: inherit; }
     [hidden] { display: none !important; }
 
-    /* Thanh Header kiểu App Store (mobile-first, có safe-area-inset-top & nút nhạc gọn trên góc phải) */
-    .store-header {
-      position: sticky;
+    /* Thanh tiến trình cuộn */
+    .scroll-progress {
+      position: fixed;
       top: 0;
-      z-index: 50;
-      background: rgba(5, 7, 13, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top);
-    }
-    .store-header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0.6rem 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.55rem 0.75rem;
-    }
-    @media (min-width: 760px) {
-      .store-header-inner {
-        flex-wrap: nowrap;
-        padding: 0.75rem 1.8rem;
-        gap: 1rem;
-      }
+      left: 0;
+      z-index: 90;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ffffff);
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.08s linear, background 0.4s ease;
     }
 
-    .brand-link {
+    /* Layout chính: Sidebar + Content */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100svh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      padding: 1.5rem 1.1rem;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border);
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 40;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.25rem 0.35rem;
+      text-decoration: none;
+      color: inherit;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .brand-box:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    .brand-avatar {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-handle {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      transition: color 0.4s ease;
+    }
+
+    .nav-label {
+      padding: 0 0.65rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .branch-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(.22,.9,.32,1);
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      transform: translateX(3px);
+    }
+    .nav-item.active {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+      color: #fff;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .nav-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .nav-item[data-filter="all"] .nav-dot    { background: var(--accent-all); opacity: 1; }
+    .nav-item[data-filter="games"] .nav-dot  { background: var(--accent-games); opacity: 1; }
+    .nav-item[data-filter="online"] .nav-dot { background: var(--accent-online); opacity: 1; }
+    .nav-item[data-filter="apps"] .nav-dot   { background: var(--accent-apps); opacity: 1; }
+    .nav-item[data-filter="tools"] .nav-dot  { background: var(--accent-tools); opacity: 1; }
+
+    .nav-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+    .nav-item.active .nav-count {
+      background: var(--accent);
+      color: #05070d;
+      font-weight: 800;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .side-link {
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .brand-link:hover { opacity: 0.9; transform: translateY(-1px); }
-    .brand-avatar {
-      width: 2.1rem;
-      height: 2.1rem;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      transition: border-color 0.4s ease, box-shadow 0.4s ease;
-    }
-    @media (min-width: 760px) { .brand-avatar { width: 2.25rem; height: 2.25rem; border-radius: 11px; } }
-    .brand-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .brand-handle {
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: var(--accent);
-      transition: color 0.4s ease;
-      white-space: nowrap;
-    }
-
-    /* Thanh tab ngang trên Desktop */
-    .top-tabs {
-      display: none;
-      align-items: center;
-      gap: 0.2rem;
-      padding: 0.22rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    @media (min-width: 960px) { .top-tabs { display: flex; } }
-    .top-tab {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
+      padding: 0.52rem 0.7rem;
+      border-radius: var(--radius-sm);
       font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
+      color: var(--text-muted);
+      text-decoration: none;
       transition: all 0.2s ease;
     }
-    .top-tab:hover { color: var(--text); }
-    .top-tab.active {
-      background: var(--accent);
-      color: #05070d;
-      font-weight: 700;
-      box-shadow: 0 4px 14px var(--accent-glow);
+    .side-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
     }
 
-    /* Music button tích hợp trong header để không đè lên danh sách game trên mobile */
-    .music-wrap {
+    /* Main Workspace */
+    .main-area {
+      width: 100%;
+      padding: 1rem 1rem 6rem;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .main-area {
+        margin-left: var(--sidebar-w);
+        padding: 1.5rem 2.2rem 5rem;
+      }
+      .mobile-header, .bottom-dock { display: none !important; }
+    }
+
+    .inner-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-      margin-left: auto;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.25rem 0 0.9rem;
     }
-    @media (min-width: 760px) {
-      .music-wrap { order: 4; margin-left: 0; }
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
     }
-    .music-label {
-      padding: 0.26rem 0.56rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(18, 24, 39, 0.92);
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      max-width: 90px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .mobile-brand img {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
     }
-    .music-fab {
-      width: 2.1rem;
-      height: 2.1rem;
-      border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-      background: rgba(18, 24, 39, 0.85);
+    .mobile-brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .mobile-brand span {
+      font-size: 0.74rem;
       color: var(--accent);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      transition: background 0.2s ease, transform 0.15s ease;
+      font-weight: 600;
     }
-    .music-fab:active { transform: scale(0.92); }
-    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
-    .eq i { display: block; width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; }
-    .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s ease-in-out infinite; }
-    .music-fab.playing .eq i:nth-child(2) { animation: eq 0.58s ease-in-out infinite 0.16s; }
-    .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s ease-in-out infinite 0.28s; }
-    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 11px; } }
 
-    /* Ô tìm kiếm full-width dòng 2 trên Mobile, compact trên Desktop */
-    .search-wrap {
-      position: relative;
-      width: 100%;
-      flex-basis: 100%;
-      order: 3;
+    /* Top Bar (Search + Stats) */
+    .topbar {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.65rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    @media (min-width: 760px) {
-      .search-wrap {
-        flex: 1;
-        flex-basis: auto;
-        width: auto;
-        max-width: 250px;
-        order: 3;
-      }
+    .search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
     }
     .search-icon {
       position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
+      left: 0.9rem;
       color: var(--text-dim);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       pointer-events: none;
     }
     .search-input {
       width: 100%;
-      height: 2.28rem;
-      padding: 0 2.1rem 0 2.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
+      height: 2.6rem;
+      padding: 0 2.3rem 0 2.35rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       outline: none;
       transition: all 0.2s ease;
     }
     .search-input::placeholder { color: var(--text-dim); }
     .search-input:focus {
+      background: rgba(255, 255, 255, 0.07);
       border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.09);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
     .search-clear {
       position: absolute;
-      right: 0.4rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-    }
-
-    /* Main Container */
-    .store-main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1rem 0.9rem calc(5.2rem + env(safe-area-inset-bottom));
-    }
-    @media (min-width: 760px) { .store-main { padding: 1.65rem 1.8rem 4rem; } }
-
-    /* Tiêu đề lớn kiểu App Store */
-    .page-title-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-    .page-kicker {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.1rem;
-    }
-    .page-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 6vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-    }
-
-    /* Thông báo gọn */
-    .notice-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.6rem 0.78rem;
-      margin-bottom: 1.1rem;
-      border-radius: var(--radius-md);
-      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
-      background: color-mix(in srgb, var(--accent) 7%, rgba(15, 21, 35, 0.75));
-      font-size: 0.79rem;
-      line-height: 1.42;
-      color: var(--text-muted);
-    }
-    .notice-pill strong { color: var(--text); }
-    .notice-pill a { color: var(--accent); text-decoration: none; font-weight: 700; }
-    .notice-close {
-      margin-left: auto;
+      right: 0.5rem;
       width: 1.65rem;
       height: 1.65rem;
-      border-radius: 50%;
       border: 0;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.1);
       color: var(--text);
-      font-size: 1rem;
-      line-height: 1;
+      cursor: pointer;
       display: grid;
       place-items: center;
+    }
+    .topbar-stats {
+      display: none;
+      gap: 0.4rem;
+    }
+    @media (min-width: 720px) { .topbar-stats { display: flex; } }
+    .stat-chip {
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .stat-chip strong { color: var(--text); }
+
+    /* Notice Banner */
+    .notice-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.68rem 0.9rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--accent) 6%, rgba(15, 21, 35, 0.7));
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .notice-banner strong { color: var(--text); }
+    .notice-banner a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .notice-icon {
+      flex: 0 0 auto;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+    .notice-text { flex: 1; }
+    .notice-close {
+      flex: 0 0 auto;
+      width: 1.7rem;
+      height: 1.7rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    /* TODAY HERO CARD (gọn hơn trên mobile, lộ rõ ảnh bìa game) */
-    .hero-story {
+    /* Branch Hero Header (hiển thị tên nhánh đang chọn) */
+    .branch-banner {
+      margin-bottom: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(120deg, color-mix(in srgb, var(--accent) 14%, rgba(16, 22, 36, 0.9)), rgba(13, 18, 30, 0.85));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background 0.45s ease, border-color 0.45s ease;
+      animation: branchIn 0.38s cubic-bezier(.22,.9,.32,1);
+    }
+    .branch-banner-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .branch-banner h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .branch-banner p {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Spotlight Hero (chỉ hiện ở nhánh Tất cả) */
+    .spotlight {
       position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 2rem;
       border-radius: var(--radius-xl);
       overflow: hidden;
       border: 1px solid var(--border-strong);
       background: #0d1322;
       box-shadow: var(--shadow-lg);
-      height: 235px;
-      width: 100%;
-      margin-bottom: 1.7rem;
-      cursor: pointer;
+      min-height: 17.5rem;
     }
-    @media (min-width: 760px) { .hero-story { height: 390px; margin-bottom: 2rem; } }
-    .hero-story img {
+    @media (min-width: 760px) {
+      .spotlight { grid-template-columns: 1.25fr 1fr; }
+    }
+    .spotlight-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    @media (min-width: 760px) { .spotlight-media { aspect-ratio: auto; height: 100%; } }
+    .spotlight-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
       transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.35s ease;
     }
-    .hero-story:hover img { transform: scale(1.03); }
-    .hero-scrim {
+    .spotlight:hover .spotlight-media img { transform: scale(1.04); }
+    .spotlight-media::after {
+      content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.72) 48%, rgba(5, 7, 13, 0.12) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0.95rem 1rem;
+      background: linear-gradient(to right, transparent 55%, #0d1322 100%);
+      pointer-events: none;
     }
-    @media (min-width: 760px) { .hero-scrim { padding: 2rem 2.2rem; } }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      width: fit-content;
-      padding: 0.18rem 0.58rem;
+    @media (max-width: 759px) {
+      .spotlight-media::after {
+        background: linear-gradient(to top, #0d1322 0%, transparent 55%);
+      }
+    }
+    .spotlight-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
       background: var(--accent);
       color: #05070d;
-      font-size: 0.64rem;
+      font-size: 0.7rem;
       font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.35rem;
     }
-    .hero-title {
-      margin: 0 0 0.24rem;
-      font-family: var(--font-display);
-      font-size: clamp(1.08rem, 4.2vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      max-width: 28ch;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .hero-desc {
-      margin: 0 0 0.68rem;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      max-width: 56ch;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    @media (min-width: 760px) { .hero-desc { font-size: 0.85rem; -webkit-line-clamp: 2; margin-bottom: 0.9rem; } }
-    .hero-bar {
+    .spotlight-body {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.5rem 1.65rem;
+      gap: 0.7rem;
     }
-    .hero-actions { display: flex; gap: 0.45rem; }
-    .hero-btn-get {
-      padding: 0.4rem 1.1rem;
-      border-radius: 999px;
-      border: 0;
-      background: #fff;
-      color: #05070d;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+    .spotlight-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
-    .hero-btn-get:hover { background: var(--accent); transform: scale(1.03); }
-    .hero-btn-next {
-      padding: 0.4rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(5, 7, 13, 0.55);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
+    .spotlight-body h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
     }
-    .hero-dots { display: flex; gap: 0.3rem; align-items: center; }
-    .hero-dot {
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 999px;
+    .spotlight-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+    .spotlight-actions .btn {
+      width: auto;
+      flex: 1 1 auto;
+      min-height: 2.6rem;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+    }
+    .spotlight-dots {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+    .spotlight-dot {
+      width: 1.4rem;
+      height: 4px;
       border: 0;
       padding: 0;
-      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
       cursor: pointer;
       transition: all 0.25s ease;
     }
-    .hero-dot.active { width: 1.35rem; background: var(--accent); }
+    .spotlight-dot.active { width: 2.4rem; background: var(--accent); }
 
     /* Section Header */
-    .store-section {
-      margin-bottom: 1.9rem;
-      animation: fadeUp 0.32s cubic-bezier(.22,.9,.32,1);
+    .section-block {
+      margin-bottom: 2.4rem;
+      animation: branchIn 0.35s cubic-bezier(.22,.9,.32,1);
     }
-    .section-head {
+    .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
-    .section-head h2 {
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .section-pill-bar {
+      width: 4px;
+      height: 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    [data-section="games"] .section-pill-bar  { background: var(--accent-games); }
+    [data-section="online"] .section-pill-bar { background: var(--accent-online); }
+    [data-section="apps"] .section-pill-bar   { background: var(--accent-apps); }
+    [data-section="tools"] .section-pill-bar  { background: var(--accent-tools); }
+
+    .section-header h2 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.1rem, 3.6vw, 1.38rem);
+      font-size: clamp(1.15rem, 2.8vw, 1.4rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-    .section-seeall {
-      border: 0;
-      background: transparent;
-      color: var(--accent);
-      font-size: 0.8rem;
+    .section-count-btn {
+      font-size: 0.78rem;
       font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .section-seeall:hover { text-decoration: underline; }
-
-    /* Danh sách App Store (ở trang Hôm nay) */
-    .app-shelf {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem 1rem;
-    }
-    @media (min-width: 680px) { .app-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1080px) { .app-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-    .app-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.6rem 0.68rem;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-    }
-    .app-row[data-category="games"]  { --row-accent: var(--accent-games); }
-    .app-row[data-category="online"] { --row-accent: var(--accent-online); }
-    .app-row[data-category="apps"]   { --row-accent: var(--accent-apps); }
-    .app-row:hover {
-      background: var(--surface-hover);
-      border-color: color-mix(in srgb, var(--row-accent) 45%, transparent);
-      transform: translateY(-2px);
-    }
-
-    .app-icon {
-      width: 3.45rem;
-      height: 3.45rem;
-      border-radius: 13px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #0a0f1c;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      place-items: center;
-      font-size: 1.65rem;
-    }
-    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
-
-    .app-info { flex: 1; min-width: 0; }
-    .app-name {
-      margin: 0 0 0.15rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .app-sub {
-      margin: 0;
-      font-size: 0.73rem;
       color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .btn-get {
-      flex-shrink: 0;
-      padding: 0.34rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--row-accent, var(--accent)) 35%, transparent);
-      background: color-mix(in srgb, var(--row-accent, var(--accent)) 16%, transparent);
-      color: var(--row-accent, var(--accent));
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      padding: 0.25rem 0.7rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .app-row:hover .btn-get,
-    .poster-card:hover .btn-get {
-      background: var(--row-accent, var(--accent));
-      color: #05070d;
+    .section-count-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
     }
 
-    /* Poster Grid (ở từng nhánh riêng: Game Port / Game Online / Ứng dụng) */
-    .poster-grid {
+    /* Card Grid & Modern Card Style */
+    .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
-    @media (min-width: 720px) { .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; } }
-    @media (min-width: 1080px) { .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 680px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem; } }
+    @media (min-width: 1120px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; } }
 
-    .poster-card {
+    .card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: left;
       padding: 0;
-      color: var(--text);
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
       cursor: pointer;
-      transition: transform 0.24s cubic-bezier(.22,.9,.32,1), border-color 0.24s ease, box-shadow 0.24s ease;
+      color: var(--text);
+      transition: transform 0.28s cubic-bezier(.22,.9,.32,1), border-color 0.25s ease, box-shadow 0.28s ease;
     }
-    .poster-card[data-category="games"]  { --row-accent: var(--accent-games); }
-    .poster-card[data-category="online"] { --row-accent: var(--accent-online); }
-    .poster-card[data-category="apps"]   { --row-accent: var(--accent-apps); }
-    .poster-card:hover {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--row-accent) 55%, transparent);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    .card[data-category="games"]  { --card-accent: var(--accent-games); }
+    .card[data-category="online"] { --card-accent: var(--accent-online); }
+    .card[data-category="apps"]   { --card-accent: var(--accent-apps); }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--card-accent) 60%, transparent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 24px color-mix(in srgb, var(--card-accent) 20%, transparent);
     }
-    .poster-media {
+    .card:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; }
+
+    .card-media {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #0a0f1c;
       overflow: hidden;
+      background: #0a0f1c;
     }
-    .poster-media img {
+    .card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s cubic-bezier(.22,.9,.32,1);
+      transition: transform 0.45s cubic-bezier(.22,.9,.32,1);
     }
-    .poster-card:hover .poster-media img { transform: scale(1.06); }
-    .poster-body {
-      padding: 0.65rem 0.7rem 0.72rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      flex: 1;
+    .card:hover .card-media img { transform: scale(1.07); }
+    .card-icon-cover {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--card-accent) 30%, #151c30), #0a0e19);
     }
-    @media (min-width: 640px) {
-      .poster-body {
-        flex-direction: row;
-        align-items: center;
-        padding: 0.72rem 0.8rem 0.8rem;
-      }
-    }
-    .poster-text { flex: 1; min-width: 0; }
-    .poster-title {
-      margin: 0;
-      font-size: 0.8rem;
+    .card-tag {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      padding: 0.2rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
       font-weight: 700;
-      line-height: 1.25;
+      letter-spacing: 0.03em;
+      background: rgba(5, 7, 13, 0.78);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 50%, transparent);
+      color: var(--card-accent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 0.85rem 0.9rem 0.95rem;
+      gap: 0.45rem;
+    }
+    .card-title {
+      margin: 0;
+      font-size: clamp(0.86rem, 2vw, 0.95rem);
+      font-weight: 700;
+      line-height: 1.32;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .poster-meta {
-      margin: 0.16rem 0 0;
-      font-size: 0.69rem;
-      color: var(--text-muted);
+    .card-meta {
+      margin-top: auto;
+      padding-top: 0.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
     }
-    .poster-body .btn-get { align-self: flex-start; }
-    @media (min-width: 640px) { .poster-body .btn-get { align-self: center; } }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+    .badge-size {
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent);
+      color: var(--card-accent, var(--accent));
+    }
 
-    @keyframes fadeUp {
+    @keyframes branchIn {
       from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1.25rem;
-      border-radius: var(--radius-xl);
-      border: 1px dashed var(--border-strong);
-      color: var(--text-muted);
-      background: var(--surface);
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card.reveal {
+      animation: cardPop 0.42s cubic-bezier(.22,.9,.32,1) both;
     }
 
-    /* Guide Card */
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.25rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      color: var(--text-muted);
+      background: rgba(15, 21, 35, 0.45);
+    }
+
+    /* Guide / Timeline */
     .guide-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
@@ -687,22 +780,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.95rem 1.1rem;
+      padding: 1.15rem 1.35rem;
       cursor: pointer;
       list-style: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.98rem;
     }
     .guide-card summary::-webkit-details-marker { display: none; }
-    .guide-card summary::after { content: '▾'; color: var(--accent-tools); }
-    .guide-body { padding: 0 1.1rem 1.25rem; border-top: 1px solid var(--border); }
+    .guide-card summary::after { content: '▾'; color: var(--accent-tools); transition: transform 0.25s ease; }
+    .guide-card[open] summary::after { transform: rotate(180deg); }
+    .guide-body {
+      padding: 0 1.35rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
     .guide-note {
-      margin: 0.9rem 0 1rem;
-      padding: 0.78rem 0.9rem;
+      margin: 1rem 0 1.25rem;
+      padding: 0.85rem 1rem;
       border-left: 3px solid var(--accent-tools);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       background: rgba(245, 158, 11, 0.08);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: #fde68a;
     }
     .timeline {
@@ -711,39 +808,40 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.75rem;
       counter-reset: step;
     }
     .timeline li {
       position: relative;
-      padding: 0.78rem 0.9rem 0.78rem 2.8rem;
+      padding: 0.9rem 1rem 0.9rem 3.1rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: rgba(7, 10, 18, 0.55);
       color: var(--text-muted);
-      font-size: 0.83rem;
-      line-height: 1.55;
+      font-size: 0.88rem;
+      line-height: 1.6;
     }
     .timeline li::before {
       counter-increment: step;
       content: counter(step);
       position: absolute;
-      left: 0.75rem;
-      top: 0.8rem;
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 7px;
+      left: 0.85rem;
+      top: 0.92rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 8px;
       display: grid;
       place-items: center;
       background: var(--accent-tools);
       color: #05070d;
-      font-size: 0.73rem;
+      font-size: 0.78rem;
       font-weight: 800;
     }
     .timeline strong { color: var(--text); }
     .timeline a, .guide-body > p a { color: var(--accent-tools); text-decoration: none; font-weight: 600; }
+    .timeline a:hover { text-decoration: underline; }
     .code-wrap {
-      margin: 0.55rem 0;
+      margin: 0.65rem 0;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       background: #04060b;
@@ -753,397 +851,520 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.38rem 0.7rem;
+      padding: 0.42rem 0.75rem;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid var(--border);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
     .copy-btn {
       border: 1px solid rgba(245, 158, 11, 0.4);
       border-radius: 7px;
-      padding: 0.2rem 0.55rem;
+      padding: 0.25rem 0.6rem;
       background: rgba(245, 158, 11, 0.12);
       color: var(--accent-tools);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .copy-btn:hover { background: var(--accent-tools); color: #05070d; }
     .code-area {
       display: block;
       width: 100%;
-      padding: 0.62rem;
+      padding: 0.7rem;
       border: 0;
       background: transparent;
       color: #fef3c7;
-      font: 0.76rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
       resize: none;
     }
-    .copy-status { margin: 0.22rem 0 0; font-size: 0.75rem; color: var(--accent-today); }
+    .copy-status { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--accent-all); }
 
-    /* Footer */
+    /* Footer Grid */
     .footer-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.9rem;
-      margin-top: 1.75rem;
+      gap: 1rem;
+      margin-top: 2.2rem;
     }
-    @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+    @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
     .panel {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--surface);
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 1.35rem;
     }
-    .panel h2 { margin: 0 0 0.8rem; font-family: var(--font-display); font-size: 1.08rem; }
-    .contact-stack { display: flex; flex-direction: column; gap: 0.55rem; }
+    .panel h2 { margin: 0 0 0.9rem; font-family: var(--font-display); font-size: 1.12rem; }
+    .contact-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    /* Buttons */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       width: 100%;
-      min-height: 2.75rem;
-      padding: 0.58rem 0.95rem;
+      min-height: 2.85rem;
+      padding: 0.65rem 1rem;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, filter 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #05070d; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.05); border-color: var(--border); color: var(--text); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .btn-zalo { background: #fff; color: #0057b8; }
-    .btn-zalo img { width: 1.35rem; height: 1.35rem; object-fit: contain; }
-    .cafe-panel { text-align: center; }
-    .cafe-panel p { margin: 0 0 0.7rem; font-size: 0.82rem; color: var(--text-muted); }
+    .btn-primary {
+      background: var(--accent);
+      color: #05070d;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .btn-zalo { background: #ffffff; color: #0057b8; }
+    .btn-zalo img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+
+    .cafe-panel {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 70%), var(--surface);
+    }
+    .cafe-panel p { margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--text-muted); }
     .cafe-qr {
       display: block;
-      width: min(100%, 12.5rem);
+      width: min(100%, 14.5rem);
       aspect-ratio: 707 / 796;
       object-fit: contain;
-      margin: 0 auto 0.55rem;
-      padding: 0.28rem;
+      margin: 0 auto 0.7rem;
+      padding: 0.3rem;
       background: #fff;
       border-radius: var(--radius-md);
     }
-    .cafe-dl { color: #fde68a; font-size: 0.8rem; font-weight: 600; text-decoration: none; }
-    .cafe-thanks { margin: 0.42rem 0 0; font-size: 0.73rem; color: var(--text-dim); }
-    .site-foot { margin-top: 1.5rem; text-align: center; font-size: 0.76rem; color: var(--text-dim); }
+    .cafe-dl { color: #fde68a; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .cafe-thanks { margin: 0.55rem 0 0; font-size: 0.76rem; color: var(--text-dim); }
+    .site-foot { margin-top: 2rem; text-align: center; font-size: 0.78rem; color: var(--text-dim); }
 
-    /* Bottom Tab Bar kiểu App Store (Mobile, căn đều icon) */
-    .tab-bar {
+    /* Mobile Bottom Dock (Phân nhánh nhanh trên điện thoại) */
+    .bottom-dock {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: calc(0.65rem + env(safe-area-inset-bottom));
+      z-index: 45;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 0.4rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
-      background: rgba(8, 11, 20, 0.92);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-top: 1px solid var(--border);
+      gap: 0.2rem;
+      padding: 0.35rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
     }
-    @media (min-width: 960px) { .tab-bar { display: none; } }
-    .tab-btn {
+    .dock-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 0.16rem;
+      padding: 0.42rem 0.2rem;
       border: 0;
+      border-radius: 14px;
       background: transparent;
       color: var(--text-dim);
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      padding: 0.2rem 0.1rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .tab-btn .ico {
-      width: 1.25rem;
-      height: 1.25rem;
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-      line-height: 1;
+    .dock-item .dock-ico { font-size: 1.05rem; line-height: 1; }
+    .dock-item.active {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
     }
-    .tab-btn.active { color: var(--accent); }
 
-    /* Modal Sheet kiểu App Store */
+    /* Modal Detail Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 70;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      background: rgba(3, 5, 11, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(3, 5, 11, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.24s ease;
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-sheet {
       position: relative;
-      width: min(100%, 36rem);
-      max-height: 92svh;
+      width: min(100%, 34rem);
+      max-height: 90svh;
       overflow-y: auto;
       border: 1px solid var(--border-strong);
       border-radius: 26px 26px 0 0;
       background: #0e1423;
       box-shadow: var(--shadow-lg);
       transform: translateY(32px);
-      transition: transform 0.26s cubic-bezier(.22,.9,.32,1);
+      transition: transform 0.28s cubic-bezier(.22,.9,.32,1);
     }
     .modal-backdrop.open .modal-sheet { transform: translateY(0); }
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 1rem; }
-      .modal-sheet { border-radius: 24px; transform: translateY(16px) scale(0.96); }
+      .modal-sheet { border-radius: 24px; transform: translateY(18px) scale(0.96); }
       .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
     }
     .modal-close {
       position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
+      top: 0.85rem;
+      right: 0.85rem;
       z-index: 2;
-      width: 2.1rem;
-      height: 2.1rem;
-      border-radius: 50%;
+      width: 2.25rem;
+      height: 2.25rem;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(5, 7, 13, 0.72);
+      border-radius: 50%;
+      background: rgba(5, 7, 13, 0.75);
       color: #fff;
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       cursor: pointer;
       display: grid;
       place-items: center;
+      backdrop-filter: blur(8px);
     }
     .modal-cover { width: 100%; aspect-ratio: 16 / 9; background: #070a14; overflow: hidden; }
     .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-head-row {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 0.85rem;
-    }
-    .modal-mini-icon {
-      width: 3.35rem;
-      height: 3.35rem;
-      border-radius: 13px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #0a0f1c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      font-size: 1.65rem;
-    }
-    .modal-mini-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-body { padding: 1.05rem 1.15rem calc(1.4rem + env(safe-area-inset-bottom)); }
-    .modal-body h3 { margin: 0 0 0.2rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.22; }
-    .modal-sub-tags { font-size: 0.74rem; color: var(--accent); font-weight: 600; }
-    .modal-desc { margin: 0 0 0.8rem; color: var(--text-muted); font-size: 0.87rem; }
-    .modal-list { margin: 0 0 0.8rem; padding-left: 1.15rem; color: #dbe5f5; font-size: 0.85rem; line-height: 1.6; }
+    .modal-body { padding: 1.25rem 1.35rem 1.55rem; }
+    .modal-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .modal-body h3 { margin: 0 0 0.65rem; font-family: var(--font-display); font-size: 1.32rem; line-height: 1.25; }
+    .modal-desc { margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.9rem; }
+    .modal-list { margin: 0 0 0.9rem; padding-left: 1.2rem; color: #dbe5f5; font-size: 0.88rem; line-height: 1.7; }
     .modal-note {
-      margin: 0 0 0.85rem;
-      padding: 0.7rem 0.85rem;
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
       border: 1px solid var(--warn-border);
       border-radius: var(--radius-sm);
       background: var(--warn-bg);
       color: var(--warn-text);
-      font-size: 0.8rem;
+      font-size: 0.83rem;
     }
     .modal-info {
-      margin: 0 0 0.85rem;
-      padding: 0.7rem 0.85rem;
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
       border-left: 3px solid var(--accent);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       background: color-mix(in srgb, var(--accent) 10%, transparent);
       color: #e2e8f0;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
-    .modal-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.58rem; }
+    .modal-share { font-size: 0.84rem; min-height: 2.55rem; }
+
+    /* Music Floating Pill */
+    .music-wrap {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: calc(5.2rem + env(safe-area-inset-bottom));
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    @media (min-width: 960px) {
+      .music-wrap { bottom: 1.25rem; right: 1.25rem; }
+    }
+    .music-label {
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.9);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .music-fab {
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(14, 20, 35, 0.92);
+      color: var(--accent);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      transition: transform 0.2s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .music-fab:hover { transform: scale(1.07); }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 13px; }
+    .eq i { display: block; width: 3px; height: 5px; border-radius: 2px; background: currentColor; }
+    .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s ease-in-out infinite; }
+    .music-fab.playing .eq i:nth-child(2) { animation: eq 0.58s ease-in-out infinite 0.16s; }
+    .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s ease-in-out infinite 0.28s; }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .store-section, .music-fab.playing .eq i { animation: none; }
-      .hero-story img, .poster-media img, .modal-backdrop, .modal-sheet { transition: none; }
+      .card.reveal, .section-block, .branch-banner, .music-fab.playing .eq i { animation: none; }
+      .card, .card-media img, .spotlight-media img, .modal-backdrop, .modal-sheet { transition: none; }
     }
   </style>
 </head>
-<body data-tab="today">
+<body data-branch="all">
   <div class="ambient-bg" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <audio id="bg-music" src="noel-remix.mp3" preload="metadata" playsinline></audio>
+  <div class="music-wrap">
+    <span class="music-label" id="music-label" hidden>Noel Remix</span>
+    <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
+  </div>
 
-  <!-- HEADER KIỂU APP STORE -->
-  <header class="store-header">
-    <div class="store-header-inner">
-      <a class="brand-link" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer" aria-label="Mở kênh TikTok @gameport_ios">
+  <div class="app-shell">
+    <!-- SIDEBAR PHÂN NHÁNH (DESKTOP) -->
+    <aside class="sidebar" aria-label="Điều hướng danh mục">
+      <a class="brand-box" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer" aria-label="Mở kênh TikTok @gameport_ios">
         <img class="brand-avatar" src="avatar.webp" alt="Port Game iOS">
         <div>
-          <div class="brand-name">Port Game iOS</div>
+          <div class="brand-title">Port Game iOS</div>
           <div class="brand-handle">@gameport_ios</div>
         </div>
       </a>
 
-      <nav class="top-tabs" role="tablist" aria-label="Điều hướng GamePort">
-        <button class="top-tab active" type="button" role="tab" aria-selected="true" data-tab="today">Hôm nay</button>
-        <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="games">Game Port</button>
-        <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="online">Game Online</button>
-        <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="apps">Ứng dụng</button>
-        <button class="top-tab" type="button" role="tab" aria-selected="false" data-tab="tools">Cài đặt</button>
-      </nav>
-
-      <div class="music-wrap">
-        <span class="music-label" id="music-label" hidden>Noel Remix</span>
-        <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
-      </div>
-
-      <div class="search-wrap" role="search">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Tìm game, app…" aria-label="Tìm game hoặc ứng dụng">
-        <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="store-main">
-    <div class="page-title-row">
       <div>
-        <div class="page-kicker" id="page-kicker">GamePort Store</div>
-        <h1 class="page-title" id="page-title">Hôm nay</h1>
+        <div class="nav-label">Nhánh nội dung</div>
+        <nav class="branch-nav" role="tablist" aria-label="Phân nhánh game và ứng dụng">
+          <button class="nav-item active" type="button" role="tab" aria-selected="true" data-filter="all">
+            <span class="nav-dot"></span>
+            <span>Khám phá tất cả</span>
+            <span class="nav-count" data-count="all"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="games">
+            <span class="nav-dot"></span>
+            <span>Game iOS Port</span>
+            <span class="nav-count" data-count="games"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="online">
+            <span class="nav-dot"></span>
+            <span>Game Online</span>
+            <span class="nav-count" data-count="online"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="apps">
+            <span class="nav-dot"></span>
+            <span>Ứng dụng iOS</span>
+            <span class="nav-count" data-count="apps"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="tools">
+            <span class="nav-dot"></span>
+            <span>Hướng dẫn cài</span>
+          </button>
+        </nav>
       </div>
-    </div>
 
-    <div class="notice-pill" id="notice-banner" role="note">
-      <span>ℹ Khuyên dùng <strong>iPhone 12 trở lên</strong>. Cần hỗ trợ gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a>.</span>
-      <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
-    </div>
-
-    <!-- HERO STORY (tự động lướt sau 5 giây) -->
-    <section class="hero-story" id="hero-story" aria-label="Nổi bật hôm nay">
-      <img id="hero-img" src="https://image.api.playstation.com/vulcan/ap/rnd/202504/1707/5838807383baec8d94aaad989ca3f7c654e1efc2a1da66c2.png" alt="Game nổi bật">
-      <div class="hero-scrim">
-        <span class="hero-kicker" id="hero-kicker">★ Nổi bật hôm nay</span>
-        <h2 class="hero-title" id="hero-title">DEMON SLAYER HINOKAMI CHRONICLES 2</h2>
-        <p class="hero-desc" id="hero-desc">Hành động đối kháng anime. Tiếp tục hành trình diệt quỷ của Tanjiro và các Trụ Cột.</p>
-        <div class="hero-bar">
-          <div class="hero-actions">
-            <button class="hero-btn-get" type="button" id="hero-open">NHẬN</button>
-            <button class="hero-btn-next" type="button" id="hero-next">Tiếp →</button>
-          </div>
-          <div class="hero-dots" id="hero-dots"></div>
-        </div>
+      <div class="sidebar-foot">
+        <div class="nav-label" style="margin-bottom:0.2rem">Cộng đồng</div>
+        <a class="side-link" href="https://zalo.me/0777555821" rel="noopener noreferrer">💬 Zalo · 0777555821</a>
+        <a class="side-link" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer">✈ Telegram Hỗ trợ</a>
+        <a class="side-link" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer">🎵 TikTok @gameport_ios</a>
       </div>
-    </section>
+    </aside>
 
-    <!-- NHÁNH 1: GAME PORT -->
-    <section class="store-section" data-section="games" id="sec-games">
-      <div class="section-head">
-        <h2>Game iOS Port</h2>
-        <button class="section-seeall" type="button" data-jump="games" id="seeall-games">Xem tất cả →</button>
-      </div>
-      <div id="list-games"></div>
-    </section>
-
-    <!-- NHÁNH 2: GAME ONLINE -->
-    <section class="store-section" data-section="online" id="sec-online">
-      <div class="section-head">
-        <h2>Game Online</h2>
-        <button class="section-seeall" type="button" data-jump="online" id="seeall-online">Xem tất cả →</button>
-      </div>
-      <div id="list-online"></div>
-    </section>
-
-    <!-- NHÁNH 3: ỨNG DỤNG -->
-    <section class="store-section" data-section="apps" id="sec-apps">
-      <div class="section-head">
-        <h2>Ứng dụng iOS</h2>
-        <button class="section-seeall" type="button" data-jump="apps" id="seeall-apps">Xem tất cả →</button>
-      </div>
-      <div id="list-apps"></div>
-    </section>
-
-    <div class="empty-state" id="empty-state" hidden>
-      Không tìm thấy game hoặc ứng dụng nào khớp với từ khoá của bạn.
-    </div>
-
-    <!-- NHÁNH 4: HƯỚNG DẪN CÀI ĐẶT -->
-    <section class="store-section" data-section="tools" id="sec-tools">
-      <div class="section-head">
-        <h2>Hướng dẫn cài đặt IPA</h2>
-      </div>
-      <details class="guide-card" id="huong-dan-ipa" open>
-        <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS (7 BƯỚC)</summary>
-        <div class="guide-body">
-          <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu <strong>iOS 27 trở lên</strong> và Wi-Fi. Với <strong>iOS 17.4–26.x</strong>, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
-          <ol class="timeline">
-            <li><strong>Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">cấu hình Loopback</a>, mở WireGuard, nhấn dấu <strong>+</strong> → tạo từ tệp rồi chọn <code>Loopback.conf</code>.</li>
-            <li><strong>Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
-            <li><strong>Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
-              <div class="code-wrap">
-                <div class="code-head">
-                  <span>Lệnh cài siboot</span>
-                  <button class="copy-btn" type="button" id="copy-ipa-command">Sao chép</button>
-                </div>
-                <textarea class="code-area" id="ipa-command" readonly spellcheck="false" rows="2">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
-              </div>
-              <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
-              Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
-            </li>
-            <li><strong>Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
-            <li><strong>Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
-            <li><strong>Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/" rel="noopener noreferrer">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub của tác giả</a>.</li>
-            <li><strong>Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút <strong>+</strong> trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
-          </ol>
-          <p style="margin-top: 0.9rem; font-size: 0.82rem; color: var(--text-muted);">Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
-        </div>
-      </details>
-    </section>
-
-    <div class="footer-grid">
-      <section class="panel" aria-labelledby="contact-title">
-        <h2 id="contact-title">Liên hệ &amp; Cộng đồng</h2>
-        <div class="contact-stack">
-          <a class="btn btn-zalo" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="24" height="24" alt="" decoding="async">
-            <span>Zalo · 0777555821</span>
+    <!-- KHU VỰC NỘI DUNG CHÍNH -->
+    <main class="main-area">
+      <div class="inner-wrap">
+        <header class="mobile-header">
+          <a class="mobile-brand" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer" aria-label="Mở kênh TikTok @gameport_ios">
+            <img src="avatar.webp" alt="Port Game iOS">
+            <div>
+              <h1>Port Game iOS</h1>
+              <span>@gameport_ios</span>
+            </div>
           </a>
-          <a class="btn btn-secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram · Báo lỗi &amp; Hỗ trợ</a>
-          <a class="btn btn-secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">TikTok · @gameport_ios</a>
+        </header>
+
+        <div class="topbar" role="search">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" class="search-input" type="search" placeholder="Tìm game port, game online hoặc ứng dụng…" aria-label="Tìm game hoặc ứng dụng">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
+          </div>
+          <div class="topbar-stats">
+            <span class="stat-chip"><strong id="stat-games">12</strong> Port</span>
+            <span class="stat-chip"><strong id="stat-online">3</strong> Online</span>
+            <span class="stat-chip"><strong id="stat-apps">2</strong> App</span>
+          </div>
         </div>
-      </section>
 
-      <section class="panel cafe-panel" aria-labelledby="cafe-title">
-        <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
-        <p>Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
-        <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
-        <div><a class="cafe-dl" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a></div>
-        <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
-      </section>
-    </div>
+        <div class="notice-banner" id="notice-banner" role="note">
+          <div class="notice-icon" aria-hidden="true">ℹ</div>
+          <div class="notice-text">
+            Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.
+          </div>
+          <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
+        </div>
 
-    <footer class="site-foot">Port Game iOS · @gameport_ios</footer>
-  </main>
+        <!-- Banner động đổi theo từng nhánh -->
+        <div class="branch-banner" id="branch-banner" hidden>
+          <div>
+            <div class="branch-banner-kicker" id="branch-kicker">Nhánh</div>
+            <h2 id="branch-title"></h2>
+            <p id="branch-desc"></p>
+          </div>
+        </div>
 
-  <!-- BOTTOM TAB BAR KIỂU APP STORE (MOBILE) -->
-  <nav class="tab-bar" aria-label="Điều hướng chính">
-    <button class="tab-btn active" type="button" data-tab="today"><span class="ico">✦</span><span>Hôm nay</span></button>
-    <button class="tab-btn" type="button" data-tab="games"><span class="ico">🎮</span><span>Game</span></button>
-    <button class="tab-btn" type="button" data-tab="online"><span class="ico">🌐</span><span>Online</span></button>
-    <button class="tab-btn" type="button" data-tab="apps"><span class="ico">📱</span><span>App</span></button>
-    <button class="tab-btn" type="button" data-tab="tools"><span class="ico">🛠</span><span>Cài đặt</span></button>
+        <!-- Spotlight chỉ hiển thị ở nhánh Tất cả -->
+        <section class="spotlight" id="spotlight" aria-label="Game nổi bật">
+          <div class="spotlight-media">
+            <span class="spotlight-badge">★ Nổi bật</span>
+            <img id="spotlight-img" src="https://img.huffingtonpost.com/asset/5d02bf252400005117909416.jpeg?ops=scalefit_1440" alt="Grand Theft Auto V (GTA 5)">
+          </div>
+          <div class="spotlight-body">
+            <span class="spotlight-kicker" id="spotlight-kicker">Game iOS Port</span>
+            <h2 id="spotlight-title">Grand Theft Auto V (GTA 5)</h2>
+            <p id="spotlight-desc">Hành động thế giới mở. Khám phá Los Santos qua câu chuyện của Michael, Franklin và Trevor.</p>
+            <div class="spotlight-actions">
+              <button class="btn btn-primary" type="button" id="spotlight-open">Xem &amp; Tải ngay</button>
+              <button class="btn btn-secondary" type="button" id="spotlight-next">Tiếp theo →</button>
+            </div>
+            <div class="spotlight-dots" id="spotlight-dots" aria-label="Chọn game nổi bật"></div>
+          </div>
+        </section>
+
+        <!-- NHÁNH 1: GAME PORT -->
+        <section class="section-block" data-section="games" id="games">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🎮 Game iOS Port</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="games" id="label-games">12 game →</button>
+          </div>
+          <div class="card-grid" id="grid-games"></div>
+        </section>
+
+        <!-- NHÁNH 2: GAME ONLINE -->
+        <section class="section-block" data-section="online" id="online-games">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🌐 Game Online</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="online" id="label-online">3 game →</button>
+          </div>
+          <div class="card-grid" id="grid-online"></div>
+        </section>
+
+        <!-- NHÁNH 3: ỨNG DỤNG -->
+        <section class="section-block" data-section="apps" id="apps">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>📱 Ứng dụng</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="apps" id="label-apps">2 ứng dụng →</button>
+          </div>
+          <div class="card-grid" id="grid-apps"></div>
+        </section>
+
+        <div class="empty-state" id="empty-state" hidden>
+          Không tìm thấy game hoặc ứng dụng nào khớp với từ khoá của bạn.
+        </div>
+
+        <!-- NHÁNH 4: HƯỚNG DẪN -->
+        <section class="section-block" data-section="tools" id="tools">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🛠 Hướng dẫn cài đặt</h2>
+            </div>
+            <span class="stat-chip">7 bước</span>
+          </div>
+          <details class="guide-card" id="huong-dan-ipa" open>
+            <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
+            <div class="guide-body">
+              <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu <strong>iOS 27 trở lên</strong> và Wi-Fi. Với <strong>iOS 17.4–26.x</strong>, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
+              <ol class="timeline">
+                <li><strong>Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">cấu hình Loopback</a>, mở WireGuard, nhấn dấu <strong>+</strong> → tạo từ tệp rồi chọn <code>Loopback.conf</code>.</li>
+                <li><strong>Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
+                <li><strong>Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
+                  <div class="code-wrap">
+                    <div class="code-head">
+                      <span>Lệnh cài siboot</span>
+                      <button class="copy-btn" type="button" id="copy-ipa-command">Sao chép</button>
+                    </div>
+                    <textarea class="code-area" id="ipa-command" readonly spellcheck="false" rows="2">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
+                  </div>
+                  <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+                  Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
+                </li>
+                <li><strong>Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
+                <li><strong>Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
+                <li><strong>Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/" rel="noopener noreferrer">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub của tác giả</a>.</li>
+                <li><strong>Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút <strong>+</strong> trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
+              </ol>
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- FOOTER -->
+        <div class="footer-grid">
+          <section class="panel" aria-labelledby="contact-title">
+            <h2 id="contact-title">Liên hệ &amp; Cộng đồng</h2>
+            <div class="contact-stack">
+              <a class="btn btn-zalo" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="28" height="28" alt="" decoding="async">
+                <span>Zalo · 0777555821</span>
+              </a>
+              <a class="btn btn-secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram · Báo lỗi &amp; Hỗ trợ</a>
+              <a class="btn btn-secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">TikTok · @gameport_ios</a>
+            </div>
+          </section>
+
+          <section class="panel cafe-panel" aria-labelledby="cafe-title">
+            <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
+            <p>Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
+            <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
+            <div><a class="cafe-dl" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a></div>
+            <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
+          </section>
+        </div>
+
+        <footer class="site-foot">Port Game iOS · @gameport_ios</footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM DOCK PHÂN NHÁNH (MOBILE) -->
+  <nav class="bottom-dock" aria-label="Chuyển nhánh nhanh">
+    <button class="dock-item active" type="button" data-filter="all">
+      <span class="dock-ico">✦</span><span>Tất cả</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="games">
+      <span class="dock-ico">🎮</span><span>Port</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="online">
+      <span class="dock-ico">🌐</span><span>Online</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="apps">
+      <span class="dock-ico">📱</span><span>App</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="tools">
+      <span class="dock-ico">🛠</span><span>Cài đặt</span>
+    </button>
   </nav>
 
   <!-- MODAL CHI TIẾT -->
@@ -1152,13 +1373,8 @@
       <button class="modal-close" id="modal-close" type="button" aria-label="Đóng">×</button>
       <div class="modal-cover" id="modal-cover"></div>
       <div class="modal-body">
-        <div class="modal-head-row">
-          <div class="modal-mini-icon" id="modal-mini-icon"></div>
-          <div>
-            <h3 id="modal-title"></h3>
-            <div class="modal-sub-tags" id="modal-sub-tags"></div>
-          </div>
-        </div>
+        <div class="modal-badges" id="modal-badges"></div>
+        <h3 id="modal-title"></h3>
         <div id="modal-content"></div>
         <div class="modal-actions" id="modal-actions"></div>
       </div>
@@ -1176,7 +1392,9 @@
         alt: 'Ảnh bìa Demon Slayer: The Hinokami Chronicles 2',
         badges: ['IPA 16,5 GB', 'Đối kháng'],
         summary: 'Hành động đối kháng anime. Tiếp tục hành trình diệt quỷ của Tanjiro và các Trụ Cột với hệ thống chiêu thức nâng cấp.',
-        actions: [{ label: 'Tải IPA (16,5 GB)', href: 'https://buzzheavier.com/ng6m1ihow22e', primary: true }]
+        actions: [
+          { label: 'Tải IPA (16,5 GB)', href: 'https://buzzheavier.com/ng6m1ihow22e', primary: true }
+        ]
       },
       {
         id: 'hollow-knight-silksong-sea-of-sorrow',
@@ -1187,7 +1405,9 @@
         alt: 'Ảnh bìa Hollow Knight: Silksong',
         badges: ['IPA 2,2 GB', 'Hành động'],
         summary: 'Hành động phiêu lưu. Khám phá thế giới Pharloom rộng lớn trong vai Hornet cùng bản mở rộng Sea of Sorrow đầy thử thách.',
-        actions: [{ label: 'Tải IPA (2,2 GB)', href: 'https://buzzheavier.com/u2ehnc33vpyb', primary: true }]
+        actions: [
+          { label: 'Tải IPA (2,2 GB)', href: 'https://buzzheavier.com/u2ehnc33vpyb', primary: true }
+        ]
       },
       {
         id: 'fifa-22',
@@ -1257,7 +1477,9 @@
         alt: 'Ảnh bìa Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst',
         badges: ['~6,85 GB', 'Đối kháng'],
         summary: 'Đối kháng anime. Theo chân Naruto trong Đại chiến Ninja lần thứ tư, kết hợp nhẫn thuật với đòn hỗ trợ của đồng đội để xoay chuyển trận đấu.',
-        actions: [{ label: 'Tải game (khoảng 6,85 GB)', href: 'https://dropdrive.rip/d/GjQlOGpd', primary: true, gcClick: 'button-1', gcTitle: 'Mở link Naruto Storm 3' }]
+        actions: [
+          { label: 'Tải game (khoảng 6,85 GB)', href: 'https://dropdrive.rip/d/GjQlOGpd', primary: true, gcClick: 'button-1', gcTitle: 'Mở link Naruto Storm 3' }
+        ]
       },
       {
         id: 'gta-5',
@@ -1324,7 +1546,9 @@
         alt: 'Ảnh bìa DRAGON BALL XENOVERSE 2',
         badges: ['6,61 GB', 'Đối kháng 3D'],
         summary: 'Đối kháng 3D. Tạo chiến binh của riêng bạn, học chiêu từ các sư phụ và cùng Trunks sửa lại những biến cố trong lịch sử Dragon Ball.',
-        actions: [{ label: 'Tải game (6,61 GB)', href: 'https://dropdrive.rip/d/7DPp01Hy', primary: true }]
+        actions: [
+          { label: 'Tải game (6,61 GB)', href: 'https://dropdrive.rip/d/7DPp01Hy', primary: true }
+        ]
       },
       {
         id: 'vnhax-pubg-mobile',
@@ -1335,7 +1559,9 @@
         alt: 'Ảnh quảng bá PUBG Mobile',
         badges: ['Menu iOS', 'Bên thứ 3'],
         summary: 'Menu PUBG Mobile iOS do bên thứ ba cung cấp.',
-        actions: [{ label: 'Tải Game', href: 'https://keygiare.online/product/free-crack-vnhax-pubg-mobile-ios', primary: true }]
+        actions: [
+          { label: 'Tải Game', href: 'https://keygiare.online/product/free-crack-vnhax-pubg-mobile-ios', primary: true }
+        ]
       },
       {
         id: 'delta-phot-alpha',
@@ -1345,7 +1571,11 @@
         img: 'https://i0.wp.com/finalweapon.net/wp-content/uploads/2025/06/Delta-Force-Releasing-on-PlayStation-5-and-Xbox-Series-XS-on-August-19.webp?fit=2500%2C1389&ssl=1',
         alt: 'Ảnh quảng bá Delta Force',
         badges: ['IPA 1,86 GB', 'DNS 2,3 KB'],
-        list: ['Chức năng như bản cũ.', 'Tải thêm DNS bên dưới.', 'Chạm 3 ngón tay vào màn hình để bật menu.'],
+        list: [
+          'Chức năng như bản cũ.',
+          'Tải thêm DNS bên dưới.',
+          'Chạm 3 ngón tay vào màn hình để bật menu.'
+        ],
         info: '<strong>Cách chơi:</strong> Tải DNS → vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để cài cấu hình → mở game.',
         warning: 'Đây là bản chỉnh sửa không chính thức; DNS không đảm bảo tránh khóa tài khoản. Tệp DNS do bên thứ ba cung cấp có thông tin thiết bị, ghi hạn 22/12/2026 và có thể yêu cầu mật khẩu để gỡ.',
         actions: [
@@ -1363,7 +1593,9 @@
         badges: ['440,55 MB', 'MOBA 5v5'],
         summary: 'Liên Quân Mobile là game MOBA 5v5: chọn tướng, phối hợp cùng đồng đội, tranh mục tiêu và phá nhà chính đối phương. Ảnh và IPA ở đây là bản mod không chính thức do bên thứ ba cung cấp.',
         warning: '“Antiband” là tuyên bố của bản mod, không bảo đảm tránh bị khóa tài khoản. Bản chỉnh sửa có thể vi phạm điều khoản trò chơi, gây lỗi hoặc ảnh hưởng tài khoản và thiết bị. Hãy cân nhắc kỹ trước khi cài; không dùng tài khoản chính.',
-        actions: [{ label: 'Tải game (440,55 MB)', href: 'https://github.com/fastlick/gameport/releases/download/lien-quan-hack-menu-ipa/Lien-Quan-Hack-Menu.ipa', primary: true }]
+        actions: [
+          { label: 'Tải game (440,55 MB)', href: 'https://github.com/fastlick/gameport/releases/download/lien-quan-hack-menu-ipa/Lien-Quan-Hack-Menu.ipa', primary: true }
+        ]
       },
       {
         id: 'get-more-ram',
@@ -1373,7 +1605,9 @@
         icon: '🧠',
         badges: ['IPA · 2,45 MB', 'iPhone/iPad'],
         summary: 'Tệp cài đặt IPA cho iPhone và iPad.',
-        actions: [{ label: 'Tải IPA (2,45 MB)', href: './Get%20More%20Ram.ipa', primary: true, download: true }]
+        actions: [
+          { label: 'Tải IPA (2,45 MB)', href: './Get%20More%20Ram.ipa', primary: true, download: true }
+        ]
       },
       {
         id: 'youtube-plus',
@@ -1385,279 +1619,250 @@
         fit: 'contain',
         badges: ['IPA', 'iPhone/iPad'],
         summary: 'Ứng dụng YouTube Plus cài qua tệp IPA cho iPhone và iPad.',
-        actions: [{ label: 'Tải IPA', href: 'https://drive.google.com/file/d/1KNr2GHAWQnXlf2fWj7HOSVtVHfNGTRZo/view', primary: true }]
+        actions: [
+          { label: 'Tải IPA', href: 'https://drive.google.com/file/d/1KNr2GHAWQnXlf2fWj7HOSVtVHfNGTRZo/view', primary: true }
+        ]
       }
     ];
 
-    const TAB_META = {
-      today:  { kicker: 'GamePort Store', title: 'Hôm nay' },
-      games:  { kicker: 'Kho Game Port',  title: 'Game Port' },
-      online: { kicker: 'Chế độ Online',  title: 'Game Online' },
-      apps:   { kicker: 'Tiện ích iOS',   title: 'Ứng dụng' },
-      tools:  { kicker: 'Hỗ trợ cài IPA', title: 'Hướng dẫn cài đặt' }
+    const BRANCH_META = {
+      games:  { kicker: 'Nhánh · Game Port', title: '🎮 Game iOS Port', desc: 'Tổng hợp các tựa game console/PC được port sang iPhone & iPad.' },
+      online: { kicker: 'Nhánh · Online',    title: '🌐 Game Online',    desc: 'Các phiên bản game online và cấu hình hỗ trợ đi kèm.' },
+      apps:   { kicker: 'Nhánh · Ứng dụng',  title: '📱 Ứng dụng iOS',   desc: 'Công cụ và ứng dụng tiện ích cài qua tệp IPA.' },
+      tools:  { kicker: 'Nhánh · Cài đặt',   title: '🛠 Hướng dẫn cài đặt', desc: 'Các bước chi tiết để cài IPA, SideStore và siboot trên iOS.' }
     };
 
-    let activeTab = 'today';
-    const searchInput = document.getElementById('search-input');
-    const searchClear = document.getElementById('search-clear');
-    const heroStory = document.getElementById('hero-story');
-    const emptyState = document.getElementById('empty-state');
-
-    const lists = {
-      games: document.getElementById('list-games'),
-      online: document.getElementById('list-online'),
-      apps: document.getElementById('list-apps')
+    const gridMap = {
+      games: document.getElementById('grid-games'),
+      online: document.getElementById('grid-online'),
+      apps: document.getElementById('grid-apps')
     };
-    const sections = {
-      games: document.getElementById('sec-games'),
-      online: document.getElementById('sec-online'),
-      apps: document.getElementById('sec-apps'),
-      tools: document.getElementById('sec-tools')
+    const sectionBlocks = {
+      games: document.querySelector('[data-section="games"]'),
+      online: document.querySelector('[data-section="online"]'),
+      apps: document.querySelector('[data-section="apps"]'),
+      tools: document.querySelector('[data-section="tools"]')
     };
 
-    function createAppRow(item) {
-      const row = document.createElement('div');
-      row.className = 'app-row';
-      row.dataset.category = item.category;
-      row.setAttribute('role', 'button');
-      row.tabIndex = 0;
-
-      const icon = document.createElement('div');
-      icon.className = 'app-icon';
-      if (item.img) {
-        const img = document.createElement('img');
-        img.src = item.img;
-        img.alt = item.alt || item.title;
-        img.loading = 'lazy';
-        if (item.fit === 'contain') { img.style.objectFit = 'contain'; img.style.padding = '0.5rem'; icon.style.background = '#241016'; }
-        icon.append(img);
-      } else {
-        icon.textContent = item.icon || '📦';
-      }
-
-      const info = document.createElement('div');
-      info.className = 'app-info';
-      const name = document.createElement('h3');
-      name.className = 'app-name';
-      name.textContent = item.title;
-      const sub = document.createElement('p');
-      sub.className = 'app-sub';
-      sub.textContent = (item.badges || []).join(' · ') || item.tag;
-      info.append(name, sub);
-
+    function createCard(item) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-get';
-      btn.textContent = 'NHẬN';
-      btn.addEventListener('click', e => { e.stopPropagation(); openModal(item); });
-
-      row.append(icon, info, btn);
-      row.addEventListener('click', () => openModal(item));
-      row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(item); } });
-      return row;
-    }
-
-    function createPosterCard(item) {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'poster-card';
-      card.dataset.category = item.category;
+      btn.className = 'card';
+      btn.dataset.id = item.id;
+      btn.dataset.category = item.category;
 
       const media = document.createElement('div');
-      media.className = 'poster-media';
+      media.className = 'card-media';
       if (item.img) {
         const img = document.createElement('img');
         img.src = item.img;
         img.alt = item.alt || item.title;
         img.loading = 'lazy';
-        if (item.fit === 'contain') { img.style.objectFit = 'contain'; img.style.padding = '1.2rem'; media.style.background = '#241016'; }
+        img.decoding = 'async';
+        if (item.fit === 'contain') {
+          img.style.objectFit = 'contain';
+          img.style.padding = '1.6rem';
+          media.style.background = 'radial-gradient(circle at 50% 45%, #3a1218 0, #16101e 65%, #0c0d18 100%)';
+        }
         media.append(img);
       } else {
-        media.style.display = 'grid';
-        media.style.placeItems = 'center';
-        media.style.fontSize = '2.5rem';
-        media.textContent = item.icon || '📦';
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'card-icon-cover';
+        iconDiv.textContent = item.icon || '📦';
+        media.append(iconDiv);
       }
+      const tag = document.createElement('span');
+      tag.className = 'card-tag';
+      tag.textContent = item.tag;
+      media.append(tag);
 
       const body = document.createElement('div');
-      body.className = 'poster-body';
-      const text = document.createElement('div');
-      text.className = 'poster-text';
+      body.className = 'card-body';
       const title = document.createElement('h3');
-      title.className = 'poster-title';
+      title.className = 'card-title';
       title.textContent = item.title;
-      const meta = document.createElement('p');
-      meta.className = 'poster-meta';
-      meta.textContent = (item.badges || [])[0] || item.tag;
-      text.append(title, meta);
+      body.append(title);
 
-      const get = document.createElement('span');
-      get.className = 'btn-get';
-      get.textContent = 'NHẬN';
+      if (item.badges && item.badges.length) {
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        item.badges.slice(0, 2).forEach((b, i) => {
+          const span = document.createElement('span');
+          span.className = 'badge' + (i === 0 ? ' badge-size' : '');
+          span.textContent = b;
+          meta.append(span);
+        });
+        body.append(meta);
+      }
 
-      body.append(text, get);
-      card.append(media, body);
-      card.addEventListener('click', () => openModal(item));
-      return card;
+      btn.append(media, body);
+      btn.addEventListener('click', () => openModal(item));
+      return btn;
     }
 
-    function setTab(tab) {
-      activeTab = tab;
-      document.body.dataset.tab = tab;
-      const meta = TAB_META[tab] || TAB_META.today;
-      document.getElementById('page-kicker').textContent = meta.kicker;
-      document.getElementById('page-title').textContent = meta.title;
+    const counts = {
+      all: ITEMS.length,
+      games: ITEMS.filter(i => i.category === 'games').length,
+      online: ITEMS.filter(i => i.category === 'online').length,
+      apps: ITEMS.filter(i => i.category === 'apps').length
+    };
+    Object.entries(counts).forEach(([k, v]) => {
+      document.querySelectorAll(`[data-count="${k}"]`).forEach(el => { el.textContent = v; });
+    });
 
-      document.querySelectorAll('[data-tab]').forEach(el => {
-        if (el.tagName === 'BODY') return;
-        const active = el.dataset.tab === tab;
-        el.classList.toggle('active', active);
-        if (el.getAttribute('role') === 'tab') el.setAttribute('aria-selected', String(active));
+    let activeFilter = 'all';
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const emptyState = document.getElementById('empty-state');
+    const spotEl = document.getElementById('spotlight');
+    const branchBanner = document.getElementById('branch-banner');
+
+    function setBranch(filter, shouldScroll = true) {
+      activeFilter = filter;
+      document.body.dataset.branch = filter;
+
+      document.querySelectorAll('[data-filter]').forEach(el => {
+        const isAct = el.dataset.filter === filter;
+        el.classList.toggle('active', isAct);
+        if (el.getAttribute('role') === 'tab') {
+          el.setAttribute('aria-selected', String(isAct));
+        }
       });
 
       render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
 
-      heroStory.hidden = activeTab !== 'today' || Boolean(q);
+      if (activeFilter !== 'all' && BRANCH_META[activeFilter]) {
+        const m = BRANCH_META[activeFilter];
+        document.getElementById('branch-kicker').textContent = m.kicker;
+        document.getElementById('branch-title').textContent = m.title;
+        document.getElementById('branch-desc').textContent = m.desc;
+        branchBanner.hidden = false;
+      } else {
+        branchBanner.hidden = true;
+      }
 
       let totalVisible = 0;
       ['games', 'online', 'apps'].forEach(cat => {
-        const container = lists[cat];
-        container.innerHTML = '';
-        const show = activeTab === 'today' || activeTab === cat || Boolean(q);
-        if (!show) { sections[cat].hidden = true; return; }
-
+        const grid = gridMap[cat];
+        grid.innerHTML = '';
+        const showCat = activeFilter === 'all' || activeFilter === cat;
+        if (!showCat) {
+          sectionBlocks[cat].hidden = true;
+          return;
+        }
         const matched = ITEMS.filter(item => {
           if (item.category !== cat) return false;
           if (!q) return true;
           const hay = [item.title, item.summary || '', ...(item.badges || []), ...(item.list || [])].join(' ').toLowerCase();
           return hay.includes(q);
         });
-
-        const usePoster = activeTab === cat && !q;
-        container.className = usePoster ? 'poster-grid' : 'app-shelf';
-        matched.forEach(item => container.append(usePoster ? createPosterCard(item) : createAppRow(item)));
-
-        const seeAll = document.getElementById('seeall-' + cat);
-        if (seeAll) seeAll.hidden = activeTab !== 'today' || Boolean(q);
-
-        sections[cat].hidden = matched.length === 0;
+        matched.forEach(item => grid.append(createCard(item)));
+        sectionBlocks[cat].hidden = matched.length === 0;
         totalVisible += matched.length;
       });
 
-      const showTools = activeTab === 'today' || activeTab === 'tools';
-      sections.tools.hidden = !showTools;
-      if (q && activeTab !== 'tools') {
-        sections.tools.hidden = !'hướng dẫn cài ipa siboot sidestore wireguard a-shell'.includes(q);
+      const showTools = activeFilter === 'all' || activeFilter === 'tools';
+      sectionBlocks.tools.hidden = !showTools;
+      if (q && activeFilter === 'all') {
+        sectionBlocks.tools.hidden = !'hướng dẫn cài ipa siboot sidestore wireguard a-shell'.includes(q);
       }
 
-      emptyState.hidden = !(activeTab !== 'tools' && totalVisible === 0);
+      emptyState.hidden = !(activeFilter !== 'tools' && totalVisible === 0);
+      spotEl.hidden = activeFilter !== 'all' || Boolean(q);
+
+      document.querySelectorAll('.card').forEach((c, idx) => {
+        c.classList.add('reveal');
+        c.style.animationDelay = Math.min(idx * 32, 260) + 'ms';
+      });
     }
 
-    document.querySelectorAll('.top-tab, .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => setBranch(btn.dataset.filter, true));
     });
     document.querySelectorAll('[data-jump]').forEach(btn => {
-      btn.addEventListener('click', () => setTab(btn.dataset.jump));
+      btn.addEventListener('click', () => setBranch(btn.dataset.jump, true));
     });
 
     searchInput.addEventListener('input', render);
-    searchClear.addEventListener('click', () => { searchInput.value = ''; render(); searchInput.focus(); });
-
-    // Hero Auto-slide 5s
-    const featuredIds = ['demon-slayer-hinokami-chronicles-2', 'gta-5', 'db-sparking-zero', 'lego-star-wars-skywalker-saga'];
-    const featuredItems = featuredIds.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
-    let heroIdx = 0;
-    let heroTimer = null;
-    const heroImg = document.getElementById('hero-img');
-    const heroKicker = document.getElementById('hero-kicker');
-    const heroTitle = document.getElementById('hero-title');
-    const heroDesc = document.getElementById('hero-desc');
-    const heroDots = document.getElementById('hero-dots');
-
-    function renderHero() {
-      const item = featuredItems[heroIdx];
-      if (!item) return;
-      heroImg.style.opacity = '0.45';
-      setTimeout(() => { heroImg.src = item.img; heroImg.alt = item.alt || item.title; heroImg.style.opacity = '1'; }, 120);
-      heroKicker.textContent = '★ ' + item.tag + (item.badges?.[0] ? ' · ' + item.badges[0] : '');
-      heroTitle.textContent = item.title;
-      heroDesc.textContent = item.summary || '';
-      heroDots.innerHTML = '';
-      featuredItems.forEach((f, i) => {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'hero-dot' + (i === heroIdx ? ' active' : '');
-        d.setAttribute('aria-label', 'Xem ' + f.title);
-        d.addEventListener('click', e => { e.stopPropagation(); heroIdx = i; renderHero(); resetHeroTimer(); });
-        heroDots.append(d);
-      });
-    }
-    function nextHero() { heroIdx = (heroIdx + 1) % featuredItems.length; renderHero(); }
-    function resetHeroTimer() {
-      if (heroTimer) clearInterval(heroTimer);
-      heroTimer = setInterval(() => {
-        if (!heroStory.hidden && !modal.classList.contains('open')) nextHero();
-      }, 5000);
-    }
-    heroStory.addEventListener('click', () => openModal(featuredItems[heroIdx]));
-    heroStory.addEventListener('mouseenter', () => { if (heroTimer) clearInterval(heroTimer); });
-    heroStory.addEventListener('mouseleave', resetHeroTimer);
-    document.getElementById('hero-open').addEventListener('click', e => { e.stopPropagation(); openModal(featuredItems[heroIdx]); });
-    document.getElementById('hero-next').addEventListener('click', e => { e.stopPropagation(); nextHero(); resetHeroTimer(); });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      render();
+      searchInput.focus();
+    });
 
     // Modal
     const modal = document.getElementById('detail-modal');
     const modalCover = document.getElementById('modal-cover');
-    const modalMiniIcon = document.getElementById('modal-mini-icon');
+    const modalBadges = document.getElementById('modal-badges');
     const modalTitle = document.getElementById('modal-title');
-    const modalSubTags = document.getElementById('modal-sub-tags');
     const modalContent = document.getElementById('modal-content');
     const modalActions = document.getElementById('modal-actions');
     const modalClose = document.getElementById('modal-close');
 
     function openModal(item) {
       modalCover.innerHTML = '';
-      modalMiniIcon.innerHTML = '';
+      modalCover.style.background = '#070a14';
       if (item.img) {
         const img = document.createElement('img');
         img.src = item.img;
         img.alt = item.alt || item.title;
-        if (item.fit === 'contain') { img.style.objectFit = 'contain'; img.style.padding = '1.8rem'; modalCover.style.background = '#241016'; }
-        else modalCover.style.background = '#070a14';
+        if (item.fit === 'contain') {
+          img.style.objectFit = 'contain';
+          img.style.padding = '2rem';
+          modalCover.style.background = 'radial-gradient(circle at 50% 45%, #3a1218 0, #16101e 65%, #0c0d18 100%)';
+        }
         modalCover.append(img);
-        const mi = img.cloneNode();
-        mi.style.padding = item.fit === 'contain' ? '0.5rem' : '0';
-        modalMiniIcon.append(mi);
       } else {
-        modalCover.style.display = 'grid';
-        modalCover.style.placeItems = 'center';
-        modalCover.style.fontSize = '3.5rem';
-        modalCover.textContent = item.icon || '📦';
-        modalMiniIcon.textContent = item.icon || '📦';
+        const div = document.createElement('div');
+        div.className = 'card-icon-cover';
+        div.textContent = item.icon || '📦';
+        modalCover.append(div);
       }
 
+      modalBadges.innerHTML = '';
+      [item.tag, ...(item.badges || [])].forEach(label => {
+        const b = document.createElement('span');
+        b.className = 'badge badge-size';
+        b.textContent = label;
+        modalBadges.append(b);
+      });
+
       modalTitle.textContent = item.title;
-      modalSubTags.textContent = [item.tag, ...(item.badges || [])].join(' · ');
       modalContent.innerHTML = '';
+
       if (item.summary) {
-        const p = document.createElement('p'); p.className = 'modal-desc'; p.textContent = item.summary; modalContent.append(p);
+        const p = document.createElement('p');
+        p.className = 'modal-desc';
+        p.textContent = item.summary;
+        modalContent.append(p);
       }
-      if (item.list?.length) {
-        const ul = document.createElement('ul'); ul.className = 'modal-list';
-        item.list.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+      if (item.list && item.list.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'modal-list';
+        item.list.forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ul.append(li);
+        });
         modalContent.append(ul);
       }
       if (item.info) {
-        const info = document.createElement('div'); info.className = 'modal-info'; info.innerHTML = item.info; modalContent.append(info);
+        const info = document.createElement('div');
+        info.className = 'modal-info';
+        info.innerHTML = item.info;
+        modalContent.append(info);
       }
       if (item.warning) {
-        const warn = document.createElement('div'); warn.className = 'modal-note'; warn.textContent = '⚠ Lưu ý: ' + item.warning; modalContent.append(warn);
+        const warn = document.createElement('div');
+        warn.className = 'modal-note';
+        warn.textContent = '⚠ Lưu ý: ' + item.warning;
+        modalContent.append(warn);
       }
 
       modalActions.innerHTML = '';
@@ -1666,8 +1871,12 @@
         a.className = 'btn ' + (act.primary ? 'btn-primary' : 'btn-secondary');
         a.href = act.href;
         a.textContent = act.label;
-        if (act.download) a.setAttribute('download', '');
-        else { a.rel = 'noopener noreferrer'; a.target = '_blank'; }
+        if (act.download) {
+          a.setAttribute('download', '');
+        } else {
+          a.rel = 'noopener noreferrer';
+          a.target = '_blank';
+        }
         if (act.gcClick) {
           a.dataset.goatcounterClick = act.gcClick;
           a.dataset.goatcounterTitle = act.gcTitle || act.label;
@@ -1678,12 +1887,16 @@
 
       const shareBtn = document.createElement('button');
       shareBtn.type = 'button';
-      shareBtn.className = 'btn btn-secondary';
+      shareBtn.className = 'btn btn-secondary modal-share';
       shareBtn.textContent = 'Sao chép link game này';
       shareBtn.addEventListener('click', async () => {
         const url = location.origin + location.pathname + '#' + item.id;
-        try { await navigator.clipboard.writeText(url); shareBtn.textContent = '✓ Đã sao chép link!'; }
-        catch { shareBtn.textContent = url; }
+        try {
+          await navigator.clipboard.writeText(url);
+          shareBtn.textContent = '✓ Đã sao chép link!';
+        } catch {
+          shareBtn.textContent = url;
+        }
         setTimeout(() => { shareBtn.textContent = 'Sao chép link game này'; }, 2200);
       });
       modalActions.append(shareBtn);
@@ -1703,23 +1916,103 @@
         history.replaceState(null, '', location.pathname + location.search);
       }
     }
+
     modalClose.addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-    // Notice & Copy
+    // Notice Banner
     const noticeBanner = document.getElementById('notice-banner');
     if (sessionStorage.getItem('hidePortNotice') === '1') noticeBanner.hidden = true;
     document.getElementById('notice-close').addEventListener('click', () => {
       noticeBanner.hidden = true;
       sessionStorage.setItem('hidePortNotice', '1');
     });
+
+    // Copy command
+    const commandField = document.getElementById('ipa-command');
+    const copyStatus = document.getElementById('copy-ipa-status');
     document.getElementById('copy-ipa-command').addEventListener('click', async () => {
-      const f = document.getElementById('ipa-command');
-      const s = document.getElementById('copy-ipa-status');
-      try { await navigator.clipboard.writeText(f.value); s.textContent = '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.'; }
-      catch { f.focus(); f.select(); s.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.'; }
+      try {
+        await navigator.clipboard.writeText(commandField.value);
+        copyStatus.textContent = '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
+      } catch {
+        commandField.focus();
+        commandField.select();
+        copyStatus.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
+      }
     });
+
+    // Scroll Progress
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = h.scrollHeight - h.clientHeight > 0 ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    // Spotlight Carousel (tự động lướt sau mỗi 5 giây)
+    const featuredIds = ['demon-slayer-hinokami-chronicles-2', 'gta-5', 'db-sparking-zero', 'lego-star-wars-skywalker-saga'];
+    const featuredItems = featuredIds.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
+    let spotIdx = 0;
+    let spotTimer = null;
+    const spotImg = document.getElementById('spotlight-img');
+    const spotKicker = document.getElementById('spotlight-kicker');
+    const spotTitle = document.getElementById('spotlight-title');
+    const spotDesc = document.getElementById('spotlight-desc');
+    const spotDots = document.getElementById('spotlight-dots');
+
+    function renderSpotlight() {
+      const item = featuredItems[spotIdx];
+      if (!item) return;
+      spotImg.style.opacity = '0.4';
+      setTimeout(() => {
+        spotImg.src = item.img;
+        spotImg.alt = item.alt || item.title;
+        spotImg.style.opacity = '1';
+      }, 120);
+      spotKicker.textContent = item.tag + (item.badges?.[0] ? ' · ' + item.badges[0] : '');
+      spotTitle.textContent = item.title;
+      spotDesc.textContent = item.summary || '';
+      spotDots.innerHTML = '';
+      featuredItems.forEach((f, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'spotlight-dot' + (i === spotIdx ? ' active' : '');
+        d.setAttribute('aria-label', 'Xem ' + f.title);
+        d.addEventListener('click', () => {
+          spotIdx = i;
+          renderSpotlight();
+          resetSpotTimer();
+        });
+        spotDots.append(d);
+      });
+    }
+
+    function nextSpotlight() {
+      spotIdx = (spotIdx + 1) % featuredItems.length;
+      renderSpotlight();
+    }
+
+    function resetSpotTimer() {
+      if (spotTimer) clearInterval(spotTimer);
+      spotTimer = setInterval(() => {
+        if (!spotEl.hidden && !modal.classList.contains('open')) {
+          nextSpotlight();
+        }
+      }, 5000);
+    }
+
+    spotEl.addEventListener('mouseenter', () => { if (spotTimer) clearInterval(spotTimer); });
+    spotEl.addEventListener('mouseleave', resetSpotTimer);
+
+    document.getElementById('spotlight-open').addEventListener('click', () => openModal(featuredItems[spotIdx]));
+    document.getElementById('spotlight-next').addEventListener('click', () => {
+      nextSpotlight();
+      resetSpotTimer();
+    });
+    renderSpotlight();
+    resetSpotTimer();
 
     // Music
     const music = document.getElementById('bg-music');
@@ -1728,6 +2021,7 @@
     const tracks = ['noel-remix.mp3', 'rum-and-coke.mp3'];
     const trackNames = ['Noel Remix', 'Rum & Coke'];
     let trackIndex = 0;
+
     function syncMusic() {
       const playing = !music.paused && !music.ended;
       musicBtn.classList.toggle('playing', playing);
@@ -1739,11 +2033,16 @@
     }
     music.addEventListener('play', syncMusic);
     music.addEventListener('pause', syncMusic);
-    music.addEventListener('ended', () => { trackIndex = (trackIndex + 1) % tracks.length; music.src = tracks[trackIndex]; music.play().catch(() => {}); });
-    musicBtn.addEventListener('click', () => { if (music.paused) music.play().catch(() => {}); else music.pause(); });
+    music.addEventListener('ended', () => {
+      trackIndex = (trackIndex + 1) % tracks.length;
+      music.src = tracks[trackIndex];
+      music.play().catch(() => {});
+    });
+    musicBtn.addEventListener('click', () => {
+      if (music.paused) music.play().catch(() => {});
+      else music.pause();
+    });
 
-    renderHero();
-    resetHeroTimer();
     render();
     const hashItem = ITEMS.find(i => i.id === location.hash.slice(1));
     if (hashItem) openModal(hashItem);
