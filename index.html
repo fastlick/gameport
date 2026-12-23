@@ -3,164 +3,1361 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080c18">
+  <meta name="theme-color" content="#05070d">
   <meta name="description" content="Port Game iOS (@gameport_ios) — Hướng dẫn & review game port trên iPhone.">
   <link rel="icon" href="avatar.webp" type="image/webp">
   <title>Port Game iOS · @gameport_ios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>:root{color-scheme:dark;--bg:#080c18;--bg-elevated:rgba(17,25,44,0.72);--surface:rgba(20,29,52,0.78);--surface-solid:#11182c;--surface-hover:rgba(30,43,74,0.88);--border:rgba(132,168,224,0.16);--border-strong:rgba(117,241,238,0.48);--text:#f3f7ff;--text-muted:#9eb0ce;--accent:#69f0ec;--accent-dark:#072230;--accent-2:#8f7bff;--warn-bg:rgba(245,179,66,0.1);--warn-border:rgba(245,179,66,0.35);--warn-text:#ffd68c;--radius-lg:22px;--radius-md:16px;--radius-sm:12px;--shadow:0 18px 48px rgba(2,5,16,0.55);font-family:'Be Vietnam Pro',system-ui,-apple-system,BlinkMacSystemFont,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100svh;color:var(--text);background-color:var(--bg);background-image:radial-gradient(ellipse 80% 50% at 10% -5%,rgba(25,120,150,0.28),transparent 60%),radial-gradient(ellipse 70% 45% at 95% 12%,rgba(92,62,180,0.24),transparent 58%),radial-gradient(ellipse 80% 55% at 50% 100%,rgba(24,62,108,0.22),transparent 62%);background-attachment:fixed;line-height:1.55;-webkit-font-smoothing:antialiased}img{max-width:100%;height:auto;display:block}a{color:inherit}button,input,textarea{font-family:inherit}[hidden]{display:none !important}.container{width:min(100% - 1.5rem,1140px);margin-inline:auto;padding:clamp(1.25rem,4vw,2.5rem) 0 5.5rem}.notice-banner{display:flex;align-items:center;gap:0.75rem;padding:0.72rem 0.9rem;margin-bottom:1.25rem;border:1px solid var(--border);border-radius:var(--radius-md);background:rgba(16,28,50,0.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:0.84rem;color:var(--text-muted)}.notice-banner strong{color:var(--text)}.notice-banner a{color:var(--accent);text-decoration:none;font-weight:600}.notice-banner a:hover{text-decoration:underline}.notice-icon{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:rgba(105,240,236,0.14);font-size:0.95rem}.notice-text{flex:1;min-width:0}.notice-close{flex:0 0 auto;width:1.85rem;height:1.85rem;border:0;border-radius:50%;background:rgba(255,255,255,0.06);color:var(--text-muted);cursor:pointer;font-size:1rem;display:grid;place-items:center}.notice-close:hover{background:rgba(255,255,255,0.14);color:var(--text)}.hero{text-align:center;padding:clamp(1rem,3vw,2rem) 1rem 1.5rem}.avatar-wrap{position:relative;width:clamp(5.5rem,16vw,7rem);aspect-ratio:1;margin:0 auto 1rem}.avatar-wrap::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));opacity:0.85;filter:blur(8px);z-index:0}.avatar{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgba(105,240,236,0.75);background:#0d1526}.hero-badge{display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;margin-bottom:0.65rem;border-radius:999px;border:1px solid rgba(105,240,236,0.3);background:rgba(105,240,236,0.08);color:var(--accent);font-size:0.82rem;font-weight:600;letter-spacing:0.01em}.hero h1{margin:0;font-size:clamp(2rem,7vw,3.35rem);font-weight:800;letter-spacing:-0.04em;line-height:1.08;background:linear-gradient(120deg,#ffffff 15%,#b8f7f5 55%,#b4a6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-sub{margin:0.55rem auto 0;max-width:30rem;color:var(--text-muted);font-size:clamp(0.92rem,2.5vw,1.05rem)}.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:0.55rem;margin-top:1.1rem}.stat-pill{padding:0.35rem 0.8rem;border-radius:999px;border:1px solid var(--border);background:rgba(17,25,44,0.6);font-size:0.8rem;color:var(--text-muted)}.stat-pill strong{color:var(--text);font-weight:700}.toolbar{position:sticky;top:0.6rem;z-index:30;display:flex;flex-direction:column;gap:0.65rem;padding:0.7rem;margin:0.6rem 0 1.5rem;border:1px solid var(--border);border-radius:var(--radius-lg);background:rgba(10,15,29,0.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(3,6,16,0.5)}.search-box{position:relative;display:flex;align-items:center}.search-icon{position:absolute;left:0.9rem;color:var(--text-muted);pointer-events:none;font-size:0.95rem}.search-input{width:100%;min-height:2.75rem;padding:0.6rem 2.4rem 0.6rem 2.4rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(7,11,22,0.75);color:var(--text);font-size:0.92rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s}.search-input::placeholder{color:#7183a3}.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(105,240,236,0.16)}.search-clear{position:absolute;right:0.55rem;width:1.75rem;height:1.75rem;border:0;border-radius:50%;background:rgba(255,255,255,0.08);color:var(--text-muted);cursor:pointer;display:grid;place-items:center;font-size:0.9rem}.search-clear:hover{color:var(--text);background:rgba(255,255,255,0.16)}.filter-tabs{display:flex;gap:0.45rem;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.filter-tabs::-webkit-scrollbar{display:none}.filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:0.4rem;min-height:2.35rem;padding:0.4rem 0.85rem;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,0.03);color:var(--text-muted);font-size:0.84rem;font-weight:600;cursor:pointer;transition:all 0.18s ease}.filter-pill:hover{border-color:rgba(105,240,236,0.4);color:var(--text)}.filter-pill.active{background:var(--accent);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.pill-count{font-size:0.72rem;padding:0.08rem 0.42rem;border-radius:999px;background:rgba(255,255,255,0.1);color:inherit}.filter-pill.active .pill-count{background:rgba(7,34,48,0.16)}.section-block{margin-bottom:2.2rem}.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.55rem;border-bottom:1px solid var(--border)}.section-header h2{margin:0;font-size:clamp(1.15rem,3.2vw,1.45rem);font-weight:700;letter-spacing:-0.02em;color:var(--text)}.section-header span{font-size:0.82rem;color:var(--accent);font-weight:600;white-space:nowrap}.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.85rem}@media (min-width:720px){.toolbar{flex-direction:row;align-items:center}.search-box{flex:0 0 18rem}.filter-tabs{flex:1;justify-content:flex-end}.card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}}@media (min-width:1024px){.card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}}.card{display:flex;flex-direction:column;padding:0;text-align:left;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);overflow:hidden;cursor:pointer;color:var(--text);transition:transform 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease}.card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 14px 30px rgba(2,6,18,0.55)}.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.card-media{position:relative;width:100%;aspect-ratio:16 / 10;overflow:hidden;background:#0a1020}.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 0.35s ease}.card:hover .card-media img{transform:scale(1.04)}.card-icon-cover{width:100%;height:100%;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 50% 45%,#274a65 0,#14243a 48%,#0e1527 100%)}.card-tag{position:absolute;top:0.55rem;left:0.55rem;padding:0.18rem 0.52rem;border-radius:999px;font-size:0.68rem;font-weight:700;letter-spacing:0.02em;background:rgba(8,12,24,0.78);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--accent)}.card-tag.online{color:#9ec5ff}.card-tag.app{color:#d5b8ff}.card-body{display:flex;flex:1;flex-direction:column;padding:0.8rem 0.85rem 0.85rem;gap:0.38rem}.card-title{margin:0;font-size:clamp(0.86rem,2.2vw,0.96rem);font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card-meta{margin-top:auto;padding-top:0.25rem;display:flex;flex-wrap:wrap;gap:0.32rem}.badge{display:inline-flex;align-items:center;padding:0.14rem 0.48rem;border-radius:6px;background:rgba(255,255,255,0.06);color:var(--text-muted);font-size:0.7rem;font-weight:600}.empty-state{text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border);border-radius:var(--radius-lg);color:var(--text-muted);background:rgba(17,25,44,0.35)}.guide-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elevated);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}.guide-card summary{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:1.1rem 1.25rem;cursor:pointer;list-style:none;font-weight:700;color:var(--text);font-size:1rem}.guide-card summary::-webkit-details-marker{display:none}.guide-card summary::after{content:'▾';color:var(--accent);font-size:1.1rem;transition:transform 0.2s ease}.guide-card[open] summary::after{transform:rotate(180deg)}.guide-body{padding:0 1.25rem 1.35rem;border-top:1px solid var(--border)}.guide-note{margin:1rem 0 1.25rem;padding:0.85rem 1rem;border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;background:rgba(105,240,236,0.08);font-size:0.88rem;color:#d6e4f7}.timeline{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.85rem;counter-reset:step}.timeline li{position:relative;padding:0.9rem 1rem 0.9rem 3.1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:rgba(8,13,26,0.55);color:var(--text-muted);font-size:0.9rem;line-height:1.6}.timeline li::before{counter-increment:step;content:counter(step);position:absolute;left:0.85rem;top:0.95rem;width:1.65rem;height:1.65rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-dark);font-size:0.78rem;font-weight:800}.timeline strong{color:var(--text)}.timeline a,.guide-body > p a{color:var(--accent);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.timeline a:hover,.guide-body > p a:hover{text-decoration:underline}.code-wrap{margin:0.65rem 0;border:1px solid var(--border);border-radius:var(--radius-sm);background:#060a14;overflow:hidden}.code-head{display:flex;align-items:center;justify-content:space-between;padding:0.45rem 0.75rem;background:rgba(255,255,255,0.04);border-bottom:1px solid var(--border);font-size:0.76rem;color:var(--text-muted)}.copy-btn{border:1px solid rgba(105,240,236,0.35);border-radius:8px;padding:0.28rem 0.65rem;background:rgba(105,240,236,0.12);color:var(--accent);font-size:0.76rem;font-weight:700;cursor:pointer}.copy-btn:hover{background:var(--accent);color:var(--accent-dark)}.code-area{display:block;width:100%;padding:0.75rem;border:0;background:transparent;color:#dff8ff;font:0.84rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:none;overflow-wrap:anywhere}.copy-status{margin:0.35rem 0 0;font-size:0.8rem;color:var(--accent);min-height:1.1rem}.footer-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.2rem}@media (min-width:720px){.footer-grid{grid-template-columns:1fr 1fr}}.panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elevated);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:1.35rem}.panel h2{margin:0 0 0.9rem;font-size:1.15rem;font-weight:700}.contact-stack{display:flex;flex-direction:column;gap:0.7rem}.btn{display:flex;align-items:center;justify-content:center;gap:0.55rem;width:100%;min-height:2.9rem;padding:0.7rem 1rem;border-radius:var(--radius-sm);border:1px solid transparent;font-size:0.92rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform 0.15s ease,background 0.18s ease,border-color 0.18s ease}.btn:active{transform:scale(0.985)}.btn-primary{background:linear-gradient(135deg,#69f0ec,#4fd2df);color:var(--accent-dark)}.btn-primary:hover{filter:brightness(1.08)}.btn-secondary{background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)}.btn-secondary:hover{border-color:var(--accent);background:rgba(105,240,236,0.08)}.btn-zalo{background:#ffffff;color:#0057b8;border-color:#dce9fa}.btn-zalo:hover{background:#edf5ff}.btn-zalo img{width:1.55rem;height:1.55rem;object-fit:contain}.cafe-panel{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(143,123,255,0.2),transparent 72%),var(--bg-elevated);border-color:rgba(183,160,235,0.28)}.cafe-panel p{margin:0 0 0.9rem;font-size:0.88rem;color:#d8cee8}.cafe-qr{display:block;width:min(100%,16rem);height:auto;aspect-ratio:707 / 796;object-fit:contain;margin:0 auto 0.75rem;padding:0.35rem;background:#ffffff;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.22);box-shadow:0 10px 26px rgba(0,0,0,0.35)}@media (min-width:720px){.cafe-qr{width:min(100%,17.5rem)}}.cafe-dl{color:#ffe4bb;font-size:0.84rem;font-weight:600;text-decoration:none}.cafe-dl:hover{text-decoration:underline}.cafe-thanks{margin:0.7rem 0 0;font-size:0.78rem;color:#b7aacb}.site-foot{margin-top:2rem;text-align:center;font-size:0.8rem;color:#6c7e9c}.modal-backdrop{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(3,6,15,0.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity 0.22s ease}.modal-backdrop.open{opacity:1;pointer-events:auto}.modal-sheet{position:relative;width:min(100%,34rem);max-height:90svh;overflow-y:auto;border:1px solid var(--border);border-radius:24px 24px 0 0;background:#10172b;box-shadow:var(--shadow);transform:translateY(28px);transition:transform 0.25s ease}.modal-backdrop.open .modal-sheet{transform:translateY(0)}@media (min-width:640px){.modal-backdrop{align-items:center;padding:1rem}.modal-sheet{border-radius:22px;transform:translateY(14px) scale(0.98)}.modal-backdrop.open .modal-sheet{transform:translateY(0) scale(1)}}.modal-close{position:absolute;top:0.8rem;right:0.8rem;z-index:2;width:2.2rem;height:2.2rem;border:1px solid rgba(255,255,255,0.2);border-radius:50%;background:rgba(8,12,24,0.75);color:var(--text);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px)}.modal-close:hover{background:rgba(255,255,255,0.18)}.modal-cover{width:100%;aspect-ratio:16 / 9;background:#080d1a;overflow:hidden}.modal-cover img{width:100%;height:100%;object-fit:cover}.modal-body{padding:1.2rem 1.25rem 1.5rem}.modal-badges{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem}.modal-body h3{margin:0 0 0.65rem;font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;line-height:1.25}.modal-desc{margin:0 0 0.85rem;color:var(--text-muted);font-size:0.92rem;line-height:1.6}.modal-list{margin:0 0 0.9rem;padding-left:1.2rem;color:#d3e0f4;font-size:0.9rem;line-height:1.7}.modal-note{margin:0 0 0.95rem;padding:0.75rem 0.9rem;border:1px solid var(--warn-border);border-radius:var(--radius-sm);background:var(--warn-bg);color:var(--warn-text);font-size:0.84rem;line-height:1.55}.modal-info{margin:0 0 0.95rem;padding:0.75rem 0.9rem;border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;background:rgba(105,240,236,0.08);color:#d6e4f7;font-size:0.85rem;line-height:1.55}.modal-actions{display:flex;flex-direction:column;gap:0.6rem}.music-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid rgba(105,240,236,0.55);background:rgba(14,22,42,0.88);color:var(--accent);box-shadow:0 10px 28px rgba(2,6,18,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center;font-size:1.2rem;transition:transform 0.18s ease,background 0.18s ease}.music-fab:hover{transform:scale(1.06);background:rgba(24,38,68,0.95)}.music-fab.playing{animation:pulse-ring 2.2s ease-out infinite}@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(105,240,236,0.45),0 10px 28px rgba(2,6,18,0.65)}70%{box-shadow:0 0 0 12px rgba(105,240,236,0),0 10px 28px rgba(2,6,18,0.65)}100%{box-shadow:0 0 0 0 rgba(105,240,236,0),0 10px 28px rgba(2,6,18,0.65)}}@media (prefers-reduced-motion:reduce){.music-fab.playing{animation:none}.card,.card-media img,.modal-backdrop,.modal-sheet{transition:none}}.scroll-progress{position:fixed;top:0;left:0;z-index:80;height:2.5px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2),#ff7bd5);box-shadow:0 0 10px rgba(105,240,236,0.7);pointer-events:none}body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(120,165,230,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,165,230,0.045) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 85% 70% at 50% 20%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 20%,#000 35%,transparent 100%)}.spotlight{position:relative;display:grid;grid-template-columns:1fr;margin:0 0 2rem;border:1px solid rgba(105,240,236,0.28);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,rgba(19,32,58,0.92),rgba(28,19,54,0.88));box-shadow:0 20px 50px rgba(2,6,18,0.55),0 0 40px rgba(105,240,236,0.08)}@media (min-width:760px){.spotlight{grid-template-columns:1.15fr 1fr;min-height:15.5rem}}.spotlight-media{position:relative;aspect-ratio:16 / 9;overflow:hidden;background:#070c18}@media (min-width:760px){.spotlight-media{aspect-ratio:auto;height:100%}}.spotlight-media img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}.spotlight:hover .spotlight-media img{transform:scale(1.04)}.spotlight-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,18,34,0.65),transparent 55%);pointer-events:none}.spotlight-badge{position:absolute;top:0.85rem;left:0.85rem;z-index:2;display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.7rem;border-radius:999px;background:linear-gradient(135deg,#69f0ec,#8f7bff);color:#071b27;font-size:0.72rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,0.4)}.spotlight-body{display:flex;flex-direction:column;justify-content:center;padding:1.25rem 1.35rem 1.35rem;gap:0.65rem}.spotlight-kicker{font-size:0.76rem;font-weight:700;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase}.spotlight-body h2{margin:0;font-size:clamp(1.25rem,3.2vw,1.65rem);font-weight:800;letter-spacing:-0.025em;line-height:1.2}.spotlight-body p{margin:0;font-size:0.89rem;color:var(--text-muted);line-height:1.55}.spotlight-actions{display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.3rem}.spotlight-actions .btn{width:auto;flex:1 1 auto;min-height:2.6rem;padding:0.55rem 1.05rem;font-size:0.86rem}.spotlight-dots{display:flex;gap:0.38rem;margin-top:0.15rem}.spotlight-dot{width:1.4rem;height:4px;border:0;padding:0;border-radius:999px;background:rgba(255,255,255,0.18);cursor:pointer;transition:all 0.2s ease}.spotlight-dot.active{width:2.2rem;background:var(--accent)}@keyframes cardUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.card.reveal{animation:cardUp 0.42s cubic-bezier(.22,.9,.32,1) both}.card:hover{box-shadow:0 16px 34px rgba(2,6,18,0.6),0 0 22px rgba(105,240,236,0.16)}.modal-share{margin-top:0.2rem;font-size:0.84rem;min-height:2.5rem}.music-wrap{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:0.5rem}.music-label{padding:0.38rem 0.72rem;border-radius:999px;border:1px solid var(--border);background:rgba(12,19,36,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:0.75rem;font-weight:600;color:var(--text);white-space:nowrap;box-shadow:0 8px 22px rgba(2,6,18,0.55)}.music-wrap .music-fab{position:static}.eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}.eq i{display:block;width:3px;height:6px;border-radius:2px;background:currentColor}.music-fab.playing .eq i:nth-child(1){animation:eq 0.75s ease-in-out infinite}.music-fab.playing .eq i:nth-child(2){animation:eq 0.6s ease-in-out infinite 0.18s}.music-fab.playing .eq i:nth-child(3){animation:eq 0.85s ease-in-out infinite 0.3s}@keyframes eq{0%,100%{height:4px}50%{height:14px}}@media (prefers-reduced-motion:reduce){.card.reveal,.music-fab.playing .eq i{animation:none}}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070d;
+      --bg-sidebar: rgba(11, 15, 25, 0.86);
+      --surface: rgba(18, 24, 39, 0.72);
+      --surface-2: rgba(25, 33, 52, 0.82);
+      --surface-solid: #111726;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f7fb;
+      --text-muted: #93a1b8;
+      --text-dim: #66758f;
+
+      /* Accent theo từng nhánh */
+      --accent-all: #00f0b5;
+      --accent-games: #ff5c39;
+      --accent-online: #3b82f6;
+      --accent-apps: #a855f7;
+      --accent-tools: #f59e0b;
+      --accent: var(--accent-all);
+      --accent-glow: rgba(0, 240, 181, 0.18);
+
+      --warn-bg: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fde68a;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --sidebar-w: 256px;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+    }
+
+    body[data-branch="all"]    { --accent: var(--accent-all);    --accent-glow: rgba(0, 240, 181, 0.18); }
+    body[data-branch="games"]  { --accent: var(--accent-games);  --accent-glow: rgba(255, 92, 57, 0.22); }
+    body[data-branch="online"] { --accent: var(--accent-online); --accent-glow: rgba(59, 130, 246, 0.22); }
+    body[data-branch="apps"]   { --accent: var(--accent-apps);   --accent-glow: rgba(168, 85, 247, 0.22); }
+    body[data-branch="tools"]  { --accent: var(--accent-tools);  --accent-glow: rgba(245, 158, 11, 0.20); }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Aurora Backdrop đổi màu theo nhánh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, var(--accent-glow), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%);
+      transition: background 0.6s ease;
+    }
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 15%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 15%, #000 30%, transparent 100%);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    button, input, textarea { font-family: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Thanh tiến trình cuộn */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 90;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ffffff);
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.08s linear, background 0.4s ease;
+    }
+
+    /* Layout chính: Sidebar + Content */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100svh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      padding: 1.5rem 1.1rem;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border);
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 40;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.25rem 0.35rem;
+    }
+    .brand-avatar {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-handle {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      transition: color 0.4s ease;
+    }
+
+    .nav-label {
+      padding: 0 0.65rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .branch-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(.22,.9,.32,1);
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      transform: translateX(3px);
+    }
+    .nav-item.active {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+      color: #fff;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .nav-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .nav-item[data-filter="all"] .nav-dot    { background: var(--accent-all); opacity: 1; }
+    .nav-item[data-filter="games"] .nav-dot  { background: var(--accent-games); opacity: 1; }
+    .nav-item[data-filter="online"] .nav-dot { background: var(--accent-online); opacity: 1; }
+    .nav-item[data-filter="apps"] .nav-dot   { background: var(--accent-apps); opacity: 1; }
+    .nav-item[data-filter="tools"] .nav-dot  { background: var(--accent-tools); opacity: 1; }
+
+    .nav-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+    .nav-item.active .nav-count {
+      background: var(--accent);
+      color: #05070d;
+      font-weight: 800;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.52rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .side-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    /* Main Workspace */
+    .main-area {
+      width: 100%;
+      padding: 1rem 1rem 6rem;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .main-area {
+        margin-left: var(--sidebar-w);
+        padding: 1.5rem 2.2rem 5rem;
+      }
+      .mobile-header, .bottom-dock { display: none !important; }
+    }
+
+    .inner-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.25rem 0 0.9rem;
+    }
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .mobile-brand img {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+    }
+    .mobile-brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .mobile-brand span {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Top Bar (Search + Stats) */
+    .topbar {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.65rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 2.6rem;
+      padding: 0 2.3rem 0 2.35rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .topbar-stats {
+      display: none;
+      gap: 0.4rem;
+    }
+    @media (min-width: 720px) { .topbar-stats { display: flex; } }
+    .stat-chip {
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .stat-chip strong { color: var(--text); }
+
+    /* Notice Banner */
+    .notice-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.68rem 0.9rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--accent) 6%, rgba(15, 21, 35, 0.7));
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .notice-banner strong { color: var(--text); }
+    .notice-banner a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .notice-icon {
+      flex: 0 0 auto;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+    .notice-text { flex: 1; }
+    .notice-close {
+      flex: 0 0 auto;
+      width: 1.7rem;
+      height: 1.7rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Branch Hero Header (hiển thị tên nhánh đang chọn) */
+    .branch-banner {
+      margin-bottom: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(120deg, color-mix(in srgb, var(--accent) 14%, rgba(16, 22, 36, 0.9)), rgba(13, 18, 30, 0.85));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background 0.45s ease, border-color 0.45s ease;
+      animation: branchIn 0.38s cubic-bezier(.22,.9,.32,1);
+    }
+    .branch-banner-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .branch-banner h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .branch-banner p {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Spotlight Hero (chỉ hiện ở nhánh Tất cả) */
+    .spotlight {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 2rem;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0d1322;
+      box-shadow: var(--shadow-lg);
+      min-height: 17.5rem;
+    }
+    @media (min-width: 760px) {
+      .spotlight { grid-template-columns: 1.25fr 1fr; }
+    }
+    .spotlight-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    @media (min-width: 760px) { .spotlight-media { aspect-ratio: auto; height: 100%; } }
+    .spotlight-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.35s ease;
+    }
+    .spotlight:hover .spotlight-media img { transform: scale(1.04); }
+    .spotlight-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 55%, #0d1322 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 759px) {
+      .spotlight-media::after {
+        background: linear-gradient(to top, #0d1322 0%, transparent 55%);
+      }
+    }
+    .spotlight-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #05070d;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .spotlight-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.5rem 1.65rem;
+      gap: 0.7rem;
+    }
+    .spotlight-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .spotlight-body h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .spotlight-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+    .spotlight-actions .btn {
+      width: auto;
+      flex: 1 1 auto;
+      min-height: 2.6rem;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+    }
+    .spotlight-dots {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+    .spotlight-dot {
+      width: 1.4rem;
+      height: 4px;
+      border: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .spotlight-dot.active { width: 2.4rem; background: var(--accent); }
+
+    /* Section Header */
+    .section-block {
+      margin-bottom: 2.4rem;
+      animation: branchIn 0.35s cubic-bezier(.22,.9,.32,1);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .section-pill-bar {
+      width: 4px;
+      height: 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    [data-section="games"] .section-pill-bar  { background: var(--accent-games); }
+    [data-section="online"] .section-pill-bar { background: var(--accent-online); }
+    [data-section="apps"] .section-pill-bar   { background: var(--accent-apps); }
+    [data-section="tools"] .section-pill-bar  { background: var(--accent-tools); }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-count-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .section-count-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Card Grid & Modern Card Style */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    @media (min-width: 680px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem; } }
+    @media (min-width: 1120px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; } }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.28s cubic-bezier(.22,.9,.32,1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .card[data-category="games"]  { --card-accent: var(--accent-games); }
+    .card[data-category="online"] { --card-accent: var(--accent-online); }
+    .card[data-category="apps"]   { --card-accent: var(--accent-apps); }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--card-accent) 60%, transparent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 24px color-mix(in srgb, var(--card-accent) 20%, transparent);
+    }
+    .card:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0a0f1c;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(.22,.9,.32,1);
+    }
+    .card:hover .card-media img { transform: scale(1.07); }
+    .card-icon-cover {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--card-accent) 30%, #151c30), #0a0e19);
+    }
+    .card-tag {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      padding: 0.2rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(5, 7, 13, 0.78);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 50%, transparent);
+      color: var(--card-accent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 0.85rem 0.9rem 0.95rem;
+      gap: 0.45rem;
+    }
+    .card-title {
+      margin: 0;
+      font-size: clamp(0.86rem, 2vw, 0.95rem);
+      font-weight: 700;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      margin-top: auto;
+      padding-top: 0.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+    .badge-size {
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent);
+      color: var(--card-accent, var(--accent));
+    }
+
+    @keyframes branchIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card.reveal {
+      animation: cardPop 0.42s cubic-bezier(.22,.9,.32,1) both;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.25rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      color: var(--text-muted);
+      background: rgba(15, 21, 35, 0.45);
+    }
+
+    /* Guide / Timeline */
+    .guide-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .guide-card summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.35rem;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .guide-card summary::-webkit-details-marker { display: none; }
+    .guide-card summary::after { content: '▾'; color: var(--accent-tools); transition: transform 0.25s ease; }
+    .guide-card[open] summary::after { transform: rotate(180deg); }
+    .guide-body {
+      padding: 0 1.35rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .guide-note {
+      margin: 1rem 0 1.25rem;
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--accent-tools);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      counter-reset: step;
+    }
+    .timeline li {
+      position: relative;
+      padding: 0.9rem 1rem 0.9rem 3.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(7, 10, 18, 0.55);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .timeline li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0.85rem;
+      top: 0.92rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-tools);
+      color: #05070d;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .timeline strong { color: var(--text); }
+    .timeline a, .guide-body > p a { color: var(--accent-tools); text-decoration: none; font-weight: 600; }
+    .timeline a:hover { text-decoration: underline; }
+    .code-wrap {
+      margin: 0.65rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #04060b;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.42rem 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 7px;
+      padding: 0.25rem 0.6rem;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-tools);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-tools); color: #05070d; }
+    .code-area {
+      display: block;
+      width: 100%;
+      padding: 0.7rem;
+      border: 0;
+      background: transparent;
+      color: #fef3c7;
+      font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: none;
+    }
+    .copy-status { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--accent-all); }
+
+    /* Footer Grid */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+    @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      padding: 1.35rem;
+    }
+    .panel h2 { margin: 0 0 0.9rem; font-family: var(--font-display); font-size: 1.12rem; }
+    .contact-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      min-height: 2.85rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #05070d;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .btn-zalo { background: #ffffff; color: #0057b8; }
+    .btn-zalo img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+
+    .cafe-panel {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 70%), var(--surface);
+    }
+    .cafe-panel p { margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--text-muted); }
+    .cafe-qr {
+      display: block;
+      width: min(100%, 14.5rem);
+      aspect-ratio: 707 / 796;
+      object-fit: contain;
+      margin: 0 auto 0.7rem;
+      padding: 0.3rem;
+      background: #fff;
+      border-radius: var(--radius-md);
+    }
+    .cafe-dl { color: #fde68a; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .cafe-thanks { margin: 0.55rem 0 0; font-size: 0.76rem; color: var(--text-dim); }
+    .site-foot { margin-top: 2rem; text-align: center; font-size: 0.78rem; color: var(--text-dim); }
+
+    /* Mobile Bottom Dock (Phân nhánh nhanh trên điện thoại) */
+    .bottom-dock {
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: calc(0.65rem + env(safe-area-inset-bottom));
+      z-index: 45;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.2rem;
+      padding: 0.35rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.16rem;
+      padding: 0.42rem 0.2rem;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dock-item .dock-ico { font-size: 1.05rem; line-height: 1; }
+    .dock-item.active {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+    }
+
+    /* Modal Detail Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(3, 5, 11, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      position: relative;
+      width: min(100%, 34rem);
+      max-height: 90svh;
+      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      background: #0e1423;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(32px);
+      transition: transform 0.28s cubic-bezier(.22,.9,.32,1);
+    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 1rem; }
+      .modal-sheet { border-radius: 24px; transform: translateY(18px) scale(0.96); }
+      .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 2;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      background: rgba(5, 7, 13, 0.75);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .modal-cover { width: 100%; aspect-ratio: 16 / 9; background: #070a14; overflow: hidden; }
+    .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 1.25rem 1.35rem 1.55rem; }
+    .modal-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .modal-body h3 { margin: 0 0 0.65rem; font-family: var(--font-display); font-size: 1.32rem; line-height: 1.25; }
+    .modal-desc { margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.9rem; }
+    .modal-list { margin: 0 0 0.9rem; padding-left: 1.2rem; color: #dbe5f5; font-size: 0.88rem; line-height: 1.7; }
+    .modal-note {
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.83rem;
+    }
+    .modal-info {
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.58rem; }
+    .modal-share { font-size: 0.84rem; min-height: 2.55rem; }
+
+    /* Music Floating Pill */
+    .music-wrap {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: calc(5.2rem + env(safe-area-inset-bottom));
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    @media (min-width: 960px) {
+      .music-wrap { bottom: 1.25rem; right: 1.25rem; }
+    }
+    .music-label {
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.9);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .music-fab {
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(14, 20, 35, 0.92);
+      color: var(--accent);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      transition: transform 0.2s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .music-fab:hover { transform: scale(1.07); }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 13px; }
+    .eq i { display: block; width: 3px; height: 5px; border-radius: 2px; background: currentColor; }
+    .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s ease-in-out infinite; }
+    .music-fab.playing .eq i:nth-child(2) { animation: eq 0.58s ease-in-out infinite 0.16s; }
+    .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s ease-in-out infinite 0.28s; }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card.reveal, .section-block, .branch-banner, .music-fab.playing .eq i { animation: none; }
+      .card, .card-media img, .spotlight-media img, .modal-backdrop, .modal-sheet { transition: none; }
+    }
+  </style>
 </head>
-<body>
+<body data-branch="all">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <audio id="bg-music" src="noel-remix.mp3" preload="metadata" playsinline></audio>
   <div class="music-wrap">
     <span class="music-label" id="music-label" hidden>Noel Remix</span>
     <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
   </div>
 
-  <main class="container">
-    <div class="notice-banner" id="notice-banner" role="note">
-      <div class="notice-icon" aria-hidden="true">ℹ</div>
-      <div class="notice-text">
-        Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.
-      </div>
-      <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
-    </div>
-
-    <header class="hero">
-      <div class="avatar-wrap">
-        <img class="avatar" src="avatar.webp" width="320" height="320" alt="Port Game iOS">
-      </div>
-      <div class="hero-badge">@gameport_ios</div>
-      <h1>Port Game iOS</h1>
-      <p class="hero-sub">Hướng dẫn, review &amp; tổng hợp game port, ứng dụng cho iPhone.</p>
-      <div class="hero-stats" id="hero-stats">
-        <span class="stat-pill"><strong id="stat-games">12</strong> Game Port</span>
-        <span class="stat-pill"><strong id="stat-online">3</strong> Game Online</span>
-        <span class="stat-pill"><strong id="stat-apps">2</strong> Ứng dụng</span>
-      </div>
-    </header>
-
-    <div class="toolbar" role="search">
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Tìm game hoặc ứng dụng…" aria-label="Tìm game hoặc ứng dụng">
-        <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
-      </div>
-      <div class="filter-tabs" role="tablist" aria-label="Lọc danh mục">
-        <button class="filter-pill active" type="button" role="tab" aria-selected="true" data-filter="all">Tất cả <span class="pill-count" data-count="all"></span></button>
-        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="games">Game Port <span class="pill-count" data-count="games"></span></button>
-        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="online">Online <span class="pill-count" data-count="online"></span></button>
-        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="apps">Ứng dụng <span class="pill-count" data-count="apps"></span></button>
-        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="tools">Hướng dẫn</button>
-      </div>
-    </div>
-
-    <section class="spotlight" id="spotlight" aria-label="Game nổi bật">
-      <div class="spotlight-media">
-        <span class="spotlight-badge">★ Nổi bật</span>
-        <img id="spotlight-img" src="https://img.huffingtonpost.com/asset/5d02bf252400005117909416.jpeg?ops=scalefit_1440" alt="Grand Theft Auto V (GTA 5)">
-      </div>
-      <div class="spotlight-body">
-        <span class="spotlight-kicker" id="spotlight-kicker">Game iOS Port</span>
-        <h2 id="spotlight-title">Grand Theft Auto V (GTA 5)</h2>
-        <p id="spotlight-desc">Hành động thế giới mở. Khám phá Los Santos qua câu chuyện của Michael, Franklin và Trevor.</p>
-        <div class="spotlight-actions">
-          <button class="btn btn-primary" type="button" id="spotlight-open">Xem &amp; Tải ngay</button>
-          <button class="btn btn-secondary" type="button" id="spotlight-next">Tiếp theo →</button>
+  <div class="app-shell">
+    <!-- SIDEBAR PHÂN NHÁNH (DESKTOP) -->
+    <aside class="sidebar" aria-label="Điều hướng danh mục">
+      <div class="brand-box">
+        <img class="brand-avatar" src="avatar.webp" alt="Port Game iOS">
+        <div>
+          <div class="brand-title">Port Game iOS</div>
+          <div class="brand-handle">@gameport_ios</div>
         </div>
-        <div class="spotlight-dots" id="spotlight-dots" aria-label="Chọn game nổi bật"></div>
       </div>
-    </section>
 
-    <section class="section-block" data-section="games" id="games">
-      <div class="section-header">
-        <h2>🎮 Game iOS Port</h2>
-        <span id="label-games">12 game</span>
+      <div>
+        <div class="nav-label">Nhánh nội dung</div>
+        <nav class="branch-nav" role="tablist" aria-label="Phân nhánh game và ứng dụng">
+          <button class="nav-item active" type="button" role="tab" aria-selected="true" data-filter="all">
+            <span class="nav-dot"></span>
+            <span>Khám phá tất cả</span>
+            <span class="nav-count" data-count="all"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="games">
+            <span class="nav-dot"></span>
+            <span>Game iOS Port</span>
+            <span class="nav-count" data-count="games"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="online">
+            <span class="nav-dot"></span>
+            <span>Game Online</span>
+            <span class="nav-count" data-count="online"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="apps">
+            <span class="nav-dot"></span>
+            <span>Ứng dụng iOS</span>
+            <span class="nav-count" data-count="apps"></span>
+          </button>
+          <button class="nav-item" type="button" role="tab" aria-selected="false" data-filter="tools">
+            <span class="nav-dot"></span>
+            <span>Hướng dẫn cài</span>
+          </button>
+        </nav>
       </div>
-      <div class="card-grid" id="grid-games"></div>
-    </section>
 
-    <section class="section-block" data-section="online" id="online-games">
-      <div class="section-header">
-        <h2>🌐 Game Online</h2>
-        <span id="label-online">3 game</span>
+      <div class="sidebar-foot">
+        <div class="nav-label" style="margin-bottom:0.2rem">Cộng đồng</div>
+        <a class="side-link" href="https://zalo.me/0777555821" rel="noopener noreferrer">💬 Zalo · 0777555821</a>
+        <a class="side-link" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer">✈ Telegram Hỗ trợ</a>
+        <a class="side-link" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer">🎵 TikTok @gameport_ios</a>
       </div>
-      <div class="card-grid" id="grid-online"></div>
-    </section>
+    </aside>
 
-    <section class="section-block" data-section="apps" id="apps">
-      <div class="section-header">
-        <h2>📱 Ứng dụng</h2>
-        <span id="label-apps">2 ứng dụng</span>
-      </div>
-      <div class="card-grid" id="grid-apps"></div>
-    </section>
+    <!-- KHU VỰC NỘI DUNG CHÍNH -->
+    <main class="main-area">
+      <div class="inner-wrap">
+        <header class="mobile-header">
+          <div class="mobile-brand">
+            <img src="avatar.webp" alt="Port Game iOS">
+            <div>
+              <h1>Port Game iOS</h1>
+              <span>@gameport_ios</span>
+            </div>
+          </div>
+        </header>
 
-    <div class="empty-state" id="empty-state" hidden>
-      Không tìm thấy game hoặc ứng dụng nào khớp với từ khoá của bạn.
-    </div>
-
-    <section class="section-block" data-section="tools" id="tools">
-      <div class="section-header">
-        <h2>🛠 Hướng dẫn cài đặt</h2>
-        <span>7 bước</span>
-      </div>
-      <details class="guide-card" id="huong-dan-ipa" open>
-        <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
-        <div class="guide-body">
-          <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu <strong>iOS 27 trở lên</strong> và Wi-Fi. Với <strong>iOS 17.4–26.x</strong>, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
-          <ol class="timeline">
-            <li><strong>Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">cấu hình Loopback</a>, mở WireGuard, nhấn dấu <strong>+</strong> → tạo từ tệp rồi chọn <code>Loopback.conf</code>.</li>
-            <li><strong>Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
-            <li><strong>Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
-              <div class="code-wrap">
-                <div class="code-head">
-                  <span>Lệnh cài siboot</span>
-                  <button class="copy-btn" type="button" id="copy-ipa-command">Sao chép</button>
-                </div>
-                <textarea class="code-area" id="ipa-command" readonly spellcheck="false" rows="2">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
-              </div>
-              <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
-              Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
-            </li>
-            <li><strong>Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
-            <li><strong>Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
-            <li><strong>Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/" rel="noopener noreferrer">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub của tác giả</a>.</li>
-            <li><strong>Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút <strong>+</strong> trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
-          </ol>
-          <p style="margin-top: 1rem; font-size: 0.86rem; color: var(--text-muted);">Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
+        <div class="topbar" role="search">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" class="search-input" type="search" placeholder="Tìm game port, game online hoặc ứng dụng…" aria-label="Tìm game hoặc ứng dụng">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
+          </div>
+          <div class="topbar-stats">
+            <span class="stat-chip"><strong id="stat-games">12</strong> Port</span>
+            <span class="stat-chip"><strong id="stat-online">3</strong> Online</span>
+            <span class="stat-chip"><strong id="stat-apps">2</strong> App</span>
+          </div>
         </div>
-      </details>
-    </section>
 
-    <div class="footer-grid">
-      <section class="panel" aria-labelledby="contact-title">
-        <h2 id="contact-title">Liên hệ &amp; Cộng đồng</h2>
-        <div class="contact-stack">
-          <a class="btn btn-zalo" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="28" height="28" alt="" decoding="async">
-            <span>Zalo · 0777555821</span>
-          </a>
-          <a class="btn btn-secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram · Báo lỗi &amp; Hỗ trợ</a>
-          <a class="btn btn-secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">TikTok · @gameport_ios</a>
+        <div class="notice-banner" id="notice-banner" role="note">
+          <div class="notice-icon" aria-hidden="true">ℹ</div>
+          <div class="notice-text">
+            Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.
+          </div>
+          <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
         </div>
-      </section>
 
-      <section class="panel cafe-panel" aria-labelledby="cafe-title">
-        <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
-        <p>Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
-        <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
-        <div><a class="cafe-dl" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a></div>
-        <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
-      </section>
-    </div>
+        <!-- Banner động đổi theo từng nhánh -->
+        <div class="branch-banner" id="branch-banner" hidden>
+          <div>
+            <div class="branch-banner-kicker" id="branch-kicker">Nhánh</div>
+            <h2 id="branch-title"></h2>
+            <p id="branch-desc"></p>
+          </div>
+        </div>
 
-    <footer class="site-foot">Port Game iOS · @gameport_ios</footer>
-  </main>
+        <!-- Spotlight chỉ hiển thị ở nhánh Tất cả -->
+        <section class="spotlight" id="spotlight" aria-label="Game nổi bật">
+          <div class="spotlight-media">
+            <span class="spotlight-badge">★ Nổi bật</span>
+            <img id="spotlight-img" src="https://img.huffingtonpost.com/asset/5d02bf252400005117909416.jpeg?ops=scalefit_1440" alt="Grand Theft Auto V (GTA 5)">
+          </div>
+          <div class="spotlight-body">
+            <span class="spotlight-kicker" id="spotlight-kicker">Game iOS Port</span>
+            <h2 id="spotlight-title">Grand Theft Auto V (GTA 5)</h2>
+            <p id="spotlight-desc">Hành động thế giới mở. Khám phá Los Santos qua câu chuyện của Michael, Franklin và Trevor.</p>
+            <div class="spotlight-actions">
+              <button class="btn btn-primary" type="button" id="spotlight-open">Xem &amp; Tải ngay</button>
+              <button class="btn btn-secondary" type="button" id="spotlight-next">Tiếp theo →</button>
+            </div>
+            <div class="spotlight-dots" id="spotlight-dots" aria-label="Chọn game nổi bật"></div>
+          </div>
+        </section>
 
+        <!-- NHÁNH 1: GAME PORT -->
+        <section class="section-block" data-section="games" id="games">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🎮 Game iOS Port</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="games" id="label-games">12 game →</button>
+          </div>
+          <div class="card-grid" id="grid-games"></div>
+        </section>
+
+        <!-- NHÁNH 2: GAME ONLINE -->
+        <section class="section-block" data-section="online" id="online-games">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🌐 Game Online</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="online" id="label-online">3 game →</button>
+          </div>
+          <div class="card-grid" id="grid-online"></div>
+        </section>
+
+        <!-- NHÁNH 3: ỨNG DỤNG -->
+        <section class="section-block" data-section="apps" id="apps">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>📱 Ứng dụng</h2>
+            </div>
+            <button class="section-count-btn" type="button" data-jump="apps" id="label-apps">2 ứng dụng →</button>
+          </div>
+          <div class="card-grid" id="grid-apps"></div>
+        </section>
+
+        <div class="empty-state" id="empty-state" hidden>
+          Không tìm thấy game hoặc ứng dụng nào khớp với từ khoá của bạn.
+        </div>
+
+        <!-- NHÁNH 4: HƯỚNG DẪN -->
+        <section class="section-block" data-section="tools" id="tools">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-pill-bar"></span>
+              <h2>🛠 Hướng dẫn cài đặt</h2>
+            </div>
+            <span class="stat-chip">7 bước</span>
+          </div>
+          <details class="guide-card" id="huong-dan-ipa" open>
+            <summary>HƯỚNG DẪN CÀI IPA GAME CHO IOS</summary>
+            <div class="guide-body">
+              <p class="guide-note">Cách cài trực tiếp không cần máy tính dưới đây yêu cầu <strong>iOS 27 trở lên</strong> và Wi-Fi. Với <strong>iOS 17.4–26.x</strong>, xem mục tương thích trong hướng dẫn gốc vì cần tệp ghép nối và máy tính.</p>
+              <ol class="timeline">
+                <li><strong>Chuẩn bị</strong><br>Cài <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (hoặc a-Shell) và WireGuard từ App Store. Tải <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">cấu hình Loopback</a>, mở WireGuard, nhấn dấu <strong>+</strong> → tạo từ tệp rồi chọn <code>Loopback.conf</code>.</li>
+                <li><strong>Bật Chế độ Nhà phát triển</strong><br>Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển, bật và khởi động lại. Nếu chưa thấy tùy chọn này, đợi đến khi siboot yêu cầu ghép nối.</li>
+                <li><strong>Cài SideInstaller</strong><br>Bật Loopback trong WireGuard, mở a-Shell mini, dán lệnh và nhấn Return:
+                  <div class="code-wrap">
+                    <div class="code-head">
+                      <span>Lệnh cài siboot</span>
+                      <button class="copy-btn" type="button" id="copy-ipa-command">Sao chép</button>
+                    </div>
+                    <textarea class="code-area" id="ipa-command" readonly spellcheck="false" rows="2">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</textarea>
+                  </div>
+                  <p class="copy-status" id="copy-ipa-status" role="status" aria-live="polite"></p>
+                  Cho phép truy cập mạng cục bộ khi được hỏi. Trong tab Install, chọn SideInstaller → Install.
+                </li>
+                <li><strong>Ghép nối một lần</strong><br>Nhấn Start pairing. Cửa sổ hình trong hình sẽ hiện mã. Vào Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ Nhà phát triển → Pair with siboot; nhập mật mã thiết bị và mã 6 chữ số. Quay lại a-Shell sau khi ghép nối.</li>
+                <li><strong>Đăng nhập và tin cậy</strong><br>Nhập email, mật khẩu và mã xác minh tài khoản Apple. Vào Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị để tin cậy tài khoản. Giữ a-Shell mở trong lúc siboot hoạt động.</li>
+                <li><strong>Cài SideStore</strong><br>Giữ Loopback bật, mở SideInstaller, đăng nhập tài khoản Apple và chọn Install SideStore hoặc Install SideStore + LiveContainer. Chỉ tải SideInstaller từ <a href="https://sideinstaller.net/" rel="noopener noreferrer">trang chính thức</a> hoặc <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub của tác giả</a>.</li>
+                <li><strong>Cài game</strong><br>Tải tệp IPA của game về ứng dụng Tệp. Mở SideStore và dùng nút <strong>+</strong> trong My Apps để chọn tệp IPA và cài. Đối với game có data riêng, tải data và làm theo hướng dẫn riêng của game. Kiểm tra hạn trong My Apps và gia hạn trước khi hết hạn.</li>
+              </ol>
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">Với iOS 26.4–26.x, tác giả yêu cầu tệp remote pairing; iOS 17.4–26.3 cần tệp pairing tạo bằng máy tính. Xem <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">hướng dẫn gốc và tương thích</a> để biết chi tiết.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- FOOTER -->
+        <div class="footer-grid">
+          <section class="panel" aria-labelledby="contact-title">
+            <h2 id="contact-title">Liên hệ &amp; Cộng đồng</h2>
+            <div class="contact-stack">
+              <a class="btn btn-zalo" href="https://zalo.me/0777555821" rel="noopener noreferrer" data-goatcounter-click="button-10" data-goatcounter-title="Liên hệ Zalo 0777555821" data-goatcounter-no-session="1">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" width="28" height="28" alt="" decoding="async">
+                <span>Zalo · 0777555821</span>
+              </a>
+              <a class="btn btn-secondary" href="https://t.me/Duc_Nguyen82" rel="noopener noreferrer" data-goatcounter-click="button-8" data-goatcounter-title="Telegram" data-goatcounter-no-session="1">Telegram · Báo lỗi &amp; Hỗ trợ</a>
+              <a class="btn btn-secondary" href="https://www.tiktok.com/@gameport_ios" rel="noopener noreferrer" data-goatcounter-click="button-9" data-goatcounter-title="Xem kênh TikTok @gameport_ios" data-goatcounter-no-session="1">TikTok · @gameport_ios</a>
+            </div>
+          </section>
+
+          <section class="panel cafe-panel" aria-labelledby="cafe-title">
+            <h2 id="cafe-title">Một ly cafe, thêm động lực ☕</h2>
+            <p>Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
+            <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
+            <div><a class="cafe-dl" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a></div>
+            <p class="cafe-thanks">Cảm ơn anh em đã đồng hành ♡</p>
+          </section>
+        </div>
+
+        <footer class="site-foot">Port Game iOS · @gameport_ios</footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM DOCK PHÂN NHÁNH (MOBILE) -->
+  <nav class="bottom-dock" aria-label="Chuyển nhánh nhanh">
+    <button class="dock-item active" type="button" data-filter="all">
+      <span class="dock-ico">✦</span><span>Tất cả</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="games">
+      <span class="dock-ico">🎮</span><span>Port</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="online">
+      <span class="dock-ico">🌐</span><span>Online</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="apps">
+      <span class="dock-ico">📱</span><span>App</span>
+    </button>
+    <button class="dock-item" type="button" data-filter="tools">
+      <span class="dock-ico">🛠</span><span>Cài đặt</span>
+    </button>
+  </nav>
+
+  <!-- MODAL CHI TIẾT -->
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-sheet">
       <button class="modal-close" id="modal-close" type="button" aria-label="Đóng">×</button>
@@ -418,6 +1615,13 @@
       }
     ];
 
+    const BRANCH_META = {
+      games:  { kicker: 'Nhánh · Game Port', title: '🎮 Game iOS Port', desc: 'Tổng hợp các tựa game console/PC được port sang iPhone & iPad.' },
+      online: { kicker: 'Nhánh · Online',    title: '🌐 Game Online',    desc: 'Các phiên bản game online và cấu hình hỗ trợ đi kèm.' },
+      apps:   { kicker: 'Nhánh · Ứng dụng',  title: '📱 Ứng dụng iOS',   desc: 'Công cụ và ứng dụng tiện ích cài qua tệp IPA.' },
+      tools:  { kicker: 'Nhánh · Cài đặt',   title: '🛠 Hướng dẫn cài đặt', desc: 'Các bước chi tiết để cài IPA, SideStore và siboot trên iOS.' }
+    };
+
     const gridMap = {
       games: document.getElementById('grid-games'),
       online: document.getElementById('grid-online'),
@@ -458,7 +1662,7 @@
         media.append(iconDiv);
       }
       const tag = document.createElement('span');
-      tag.className = 'card-tag ' + (item.category === 'online' ? 'online' : item.category === 'apps' ? 'app' : '');
+      tag.className = 'card-tag';
       tag.textContent = item.tag;
       media.append(tag);
 
@@ -472,9 +1676,9 @@
       if (item.badges && item.badges.length) {
         const meta = document.createElement('div');
         meta.className = 'card-meta';
-        item.badges.slice(0, 2).forEach(b => {
+        item.badges.slice(0, 2).forEach((b, i) => {
           const span = document.createElement('span');
-          span.className = 'badge';
+          span.className = 'badge' + (i === 0 ? ' badge-size' : '');
           span.textContent = b;
           meta.append(span);
         });
@@ -493,8 +1697,7 @@
       apps: ITEMS.filter(i => i.category === 'apps').length
     };
     Object.entries(counts).forEach(([k, v]) => {
-      const el = document.querySelector(`[data-count="${k}"]`);
-      if (el) el.textContent = v;
+      document.querySelectorAll(`[data-count="${k}"]`).forEach(el => { el.textContent = v; });
     });
 
     let activeFilter = 'all';
@@ -502,10 +1705,38 @@
     const searchClear = document.getElementById('search-clear');
     const emptyState = document.getElementById('empty-state');
     const spotEl = document.getElementById('spotlight');
+    const branchBanner = document.getElementById('branch-banner');
+
+    function setBranch(filter, shouldScroll = true) {
+      activeFilter = filter;
+      document.body.dataset.branch = filter;
+
+      document.querySelectorAll('[data-filter]').forEach(el => {
+        const isAct = el.dataset.filter === filter;
+        el.classList.toggle('active', isAct);
+        if (el.getAttribute('role') === 'tab') {
+          el.setAttribute('aria-selected', String(isAct));
+        }
+      });
+
+      render();
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
+
+      // Branch banner
+      if (activeFilter !== 'all' && BRANCH_META[activeFilter]) {
+        const m = BRANCH_META[activeFilter];
+        document.getElementById('branch-kicker').textContent = m.kicker;
+        document.getElementById('branch-title').textContent = m.title;
+        document.getElementById('branch-desc').textContent = m.desc;
+        branchBanner.hidden = false;
+      } else {
+        branchBanner.hidden = true;
+      }
 
       let totalVisible = 0;
       ['games', 'online', 'apps'].forEach(cat => {
@@ -535,25 +1766,18 @@
 
       emptyState.hidden = !(activeFilter !== 'tools' && totalVisible === 0);
       spotEl.hidden = activeFilter !== 'all' || Boolean(q);
+
       document.querySelectorAll('.card').forEach((c, idx) => {
         c.classList.add('reveal');
-        c.style.animationDelay = Math.min(idx * 35, 280) + 'ms';
+        c.style.animationDelay = Math.min(idx * 32, 260) + 'ms';
       });
     }
 
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        activeFilter = pill.dataset.filter;
-        document.querySelectorAll('.filter-pill').forEach(p => {
-          const isAct = p === pill;
-          p.classList.toggle('active', isAct);
-          p.setAttribute('aria-selected', String(isAct));
-        });
-        render();
-        if (activeFilter === 'tools') {
-          sectionBlocks.tools.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => setBranch(btn.dataset.filter, true));
+    });
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => setBranch(btn.dataset.jump, true));
     });
 
     searchInput.addEventListener('input', render);
@@ -563,6 +1787,7 @@
       searchInput.focus();
     });
 
+    // Modal
     const modal = document.getElementById('detail-modal');
     const modalCover = document.getElementById('modal-cover');
     const modalBadges = document.getElementById('modal-badges');
@@ -573,7 +1798,7 @@
 
     function openModal(item) {
       modalCover.innerHTML = '';
-      modalCover.style.background = '#080d1a';
+      modalCover.style.background = '#070a14';
       if (item.img) {
         const img = document.createElement('img');
         img.src = item.img;
@@ -594,9 +1819,7 @@
       modalBadges.innerHTML = '';
       [item.tag, ...(item.badges || [])].forEach(label => {
         const b = document.createElement('span');
-        b.className = 'badge';
-        b.style.color = '#69f0ec';
-        b.style.background = 'rgba(105,240,236,0.1)';
+        b.className = 'badge badge-size';
         b.textContent = label;
         modalBadges.append(b);
       });
@@ -689,6 +1912,7 @@
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
+    // Notice Banner
     const noticeBanner = document.getElementById('notice-banner');
     if (sessionStorage.getItem('hidePortNotice') === '1') noticeBanner.hidden = true;
     document.getElementById('notice-close').addEventListener('click', () => {
@@ -696,6 +1920,7 @@
       sessionStorage.setItem('hidePortNotice', '1');
     });
 
+    // Copy command
     const commandField = document.getElementById('ipa-command');
     const copyStatus = document.getElementById('copy-ipa-status');
     document.getElementById('copy-ipa-command').addEventListener('click', async () => {
@@ -709,6 +1934,7 @@
       }
     });
 
+    // Scroll Progress
     const progressBar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
@@ -716,7 +1942,8 @@
       progressBar.style.width = pct.toFixed(1) + '%';
     }, { passive: true });
 
-    const featuredIds = ['gta-5', 'db-sparking-zero', 'lego-star-wars-skywalker-saga', 'naruto-storm-4-road-to-boruto'];
+    // Spotlight Carousel
+    const featuredIds = ['demon-slayer-hinokami-chronicles-2', 'gta-5', 'db-sparking-zero', 'lego-star-wars-skywalker-saga'];
     const featuredItems = featuredIds.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
     let spotIdx = 0;
     const spotImg = document.getElementById('spotlight-img');
@@ -727,8 +1954,12 @@
     function renderSpotlight() {
       const item = featuredItems[spotIdx];
       if (!item) return;
-      spotImg.src = item.img;
-      spotImg.alt = item.alt || item.title;
+      spotImg.style.opacity = '0.4';
+      setTimeout(() => {
+        spotImg.src = item.img;
+        spotImg.alt = item.alt || item.title;
+        spotImg.style.opacity = '1';
+      }, 120);
       spotKicker.textContent = item.tag + (item.badges?.[0] ? ' · ' + item.badges[0] : '');
       spotTitle.textContent = item.title;
       spotDesc.textContent = item.summary || '';
@@ -746,6 +1977,7 @@
     document.getElementById('spotlight-next').addEventListener('click', () => { spotIdx = (spotIdx + 1) % featuredItems.length; renderSpotlight(); });
     renderSpotlight();
 
+    // Music
     const music = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
     const musicLabel = document.getElementById('music-label');
