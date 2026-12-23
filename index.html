@@ -139,6 +139,14 @@
       align-items: center;
       gap: 0.85rem;
       padding: 0.25rem 0.35rem;
+      text-decoration: none;
+      color: inherit;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .brand-box:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
     .brand-avatar {
       width: 3rem;
@@ -289,6 +297,8 @@
       display: flex;
       align-items: center;
       gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
     }
     .mobile-brand img {
       width: 2.5rem;
@@ -1126,13 +1136,13 @@
   <div class="app-shell">
     <!-- SIDEBAR PHÂN NHÁNH (DESKTOP) -->
     <aside class="sidebar" aria-label="Điều hướng danh mục">
-      <div class="brand-box">
+      <a class="brand-box" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer" aria-label="Mở kênh TikTok @gameport_ios">
         <img class="brand-avatar" src="avatar.webp" alt="Port Game iOS">
         <div>
           <div class="brand-title">Port Game iOS</div>
           <div class="brand-handle">@gameport_ios</div>
         </div>
-      </div>
+      </a>
 
       <div>
         <div class="nav-label">Nhánh nội dung</div>
@@ -1176,13 +1186,13 @@
     <main class="main-area">
       <div class="inner-wrap">
         <header class="mobile-header">
-          <div class="mobile-brand">
+          <a class="mobile-brand" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer" aria-label="Mở kênh TikTok @gameport_ios">
             <img src="avatar.webp" alt="Port Game iOS">
             <div>
               <h1>Port Game iOS</h1>
               <span>@gameport_ios</span>
             </div>
-          </div>
+          </a>
         </header>
 
         <div class="topbar" role="search">
@@ -1727,7 +1737,6 @@
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
 
-      // Branch banner
       if (activeFilter !== 'all' && BRANCH_META[activeFilter]) {
         const m = BRANCH_META[activeFilter];
         document.getElementById('branch-kicker').textContent = m.kicker;
@@ -1942,15 +1951,17 @@
       progressBar.style.width = pct.toFixed(1) + '%';
     }, { passive: true });
 
-    // Spotlight Carousel
+    // Spotlight Carousel (tự động lướt sau mỗi 5 giây)
     const featuredIds = ['demon-slayer-hinokami-chronicles-2', 'gta-5', 'db-sparking-zero', 'lego-star-wars-skywalker-saga'];
     const featuredItems = featuredIds.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
     let spotIdx = 0;
+    let spotTimer = null;
     const spotImg = document.getElementById('spotlight-img');
     const spotKicker = document.getElementById('spotlight-kicker');
     const spotTitle = document.getElementById('spotlight-title');
     const spotDesc = document.getElementById('spotlight-desc');
     const spotDots = document.getElementById('spotlight-dots');
+
     function renderSpotlight() {
       const item = featuredItems[spotIdx];
       if (!item) return;
@@ -1969,13 +1980,39 @@
         d.type = 'button';
         d.className = 'spotlight-dot' + (i === spotIdx ? ' active' : '');
         d.setAttribute('aria-label', 'Xem ' + f.title);
-        d.addEventListener('click', () => { spotIdx = i; renderSpotlight(); });
+        d.addEventListener('click', () => {
+          spotIdx = i;
+          renderSpotlight();
+          resetSpotTimer();
+        });
         spotDots.append(d);
       });
     }
+
+    function nextSpotlight() {
+      spotIdx = (spotIdx + 1) % featuredItems.length;
+      renderSpotlight();
+    }
+
+    function resetSpotTimer() {
+      if (spotTimer) clearInterval(spotTimer);
+      spotTimer = setInterval(() => {
+        if (!spotEl.hidden && !modal.classList.contains('open')) {
+          nextSpotlight();
+        }
+      }, 5000);
+    }
+
+    spotEl.addEventListener('mouseenter', () => { if (spotTimer) clearInterval(spotTimer); });
+    spotEl.addEventListener('mouseleave', resetSpotTimer);
+
     document.getElementById('spotlight-open').addEventListener('click', () => openModal(featuredItems[spotIdx]));
-    document.getElementById('spotlight-next').addEventListener('click', () => { spotIdx = (spotIdx + 1) % featuredItems.length; renderSpotlight(); });
+    document.getElementById('spotlight-next').addEventListener('click', () => {
+      nextSpotlight();
+      resetSpotTimer();
+    });
     renderSpotlight();
+    resetSpotTimer();
 
     // Music
     const music = document.getElementById('bg-music');
