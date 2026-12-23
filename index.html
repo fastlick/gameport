@@ -377,21 +377,17 @@
         ]
       },
       {
-        id: 'youtube-vip',
+        id: 'youtube-plus',
         category: 'apps',
         tag: 'Ứng dụng',
-        title: 'YouTube VIP',
-        img: 'youtube-vip.webp',
-        alt: 'Ảnh bìa YouTube VIP',
-        badges: ['IPA', 'Không quảng cáo'],
-        list: [
-          'Không quảng cáo',
-          'Tải được video',
-          'Cá nhân hoá',
-          'Nhiều chức năng khác…'
-        ],
+        title: 'YouTube Plus',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg',
+        alt: 'Biểu tượng YouTube Plus',
+        fit: 'contain',
+        badges: ['IPA', 'iPhone/iPad'],
+        summary: 'Ứng dụng YouTube Plus cài qua tệp IPA cho iPhone và iPad.',
         actions: [
-          { label: 'Tải IPA YouTube VIP', href: 'https://github.com/fastlick/gameport/releases/download/youtube-vip-ipa/YouTube.ipa', primary: true, gcClick: 'button-6', gcTitle: 'Tải IPA YouTube VIP' }
+          { label: 'Tải IPA', href: 'https://drive.google.com/file/d/1KNr2GHAWQnXlf2fWj7HOSVtVHfNGTRZo/view', primary: true }
         ]
       }
     ];
@@ -423,6 +419,11 @@
         img.alt = item.alt || item.title;
         img.loading = 'lazy';
         img.decoding = 'async';
+        if (item.fit === 'contain') {
+          img.style.objectFit = 'contain';
+          img.style.padding = '1.6rem';
+          media.style.background = 'radial-gradient(circle at 50% 45%, #3a1218 0, #16101e 65%, #0c0d18 100%)';
+        }
         media.append(img);
       } else {
         const iconDiv = document.createElement('div');
@@ -546,10 +547,16 @@
 
     function openModal(item) {
       modalCover.innerHTML = '';
+      modalCover.style.background = '#080d1a';
       if (item.img) {
         const img = document.createElement('img');
         img.src = item.img;
         img.alt = item.alt || item.title;
+        if (item.fit === 'contain') {
+          img.style.objectFit = 'contain';
+          img.style.padding = '2rem';
+          modalCover.style.background = 'radial-gradient(circle at 50% 45%, #3a1218 0, #16101e 65%, #0c0d18 100%)';
+        }
         modalCover.append(img);
       } else {
         const div = document.createElement('div');
