@@ -1175,7 +1175,7 @@
             </section>
           </section>
           <aside class="detail-information">
-            <h2>THÔNG TIN</h2>
+            <h2>THÔNG TIN GAME</h2>
             <div id="modal-info"></div>
           </aside>
         </div>
@@ -1947,6 +1947,7 @@
     const modalActions = document.getElementById('modal-actions');
     const modalPrimaryAction = document.getElementById('modal-primary-action');
     const modalClose = document.getElementById('modal-close');
+    const detailDownloadsTab = document.getElementById('detail-downloads-tab');
     const detailTabs = [...modal.querySelectorAll('[data-detail-tab]')];
     const detailPanels = {
       overview: document.getElementById('detail-overview'),
@@ -2045,9 +2046,14 @@
         modalContent.append(empty);
       }
 
+      const actions = item.actions || [];
+      const sizeFromBadges = (item.badges || []).filter(badge => /\\b\\d+(?:[.,]\\d+)?\\s*(?:KB|MB|GB|TB)\\b/i.test(badge)).join(' · ');
+      const size = item.size && item.size.trim() ? item.size.trim() : (sizeFromBadges || 'Chưa cập nhật');
       const facts = [];
       if (item.tag) facts.push(['Danh mục', item.tag]);
       if (item.genre) facts.push(['Thể loại', item.genre]);
+      facts.push(['Dung lượng', size]);
+      facts.push(['Số lượng file tải', String(actions.length)]);
       if (item.badges && item.badges.length) facts.push(['Chi tiết', item.badges.join(' · ')]);
       const details = document.createElement('dl');
       facts.forEach(([label, value]) => {
@@ -2062,14 +2068,29 @@
       modalInfo.prepend(details);
 
       modalActions.innerHTML = '';
-      const actions = item.actions || [];
       actions.forEach(act => modalActions.append(createDownloadLink(act)));
+      detailDownloadsTab.textContent = 'Tải xuống (' + actions.length + ')';
       if (actions.length) {
-        const primary = actions.find(act => act.primary) || actions[0];
-        modalPrimaryAction.href = primary.href;
-        modalPrimaryAction.textContent = primary.label;
-        modalPrimaryAction.rel = 'noopener noreferrer';
-        modalPrimaryAction.target = '_blank';
+        const hasIpa = actions.some(act => /ipa/i.test(act.label));
+        const hasData = actions.some(act => /data/i.test(act.label));
+        if (hasIpa && hasData) {
+          modalPrimaryAction.href = '#detail-downloads';
+          modalPrimaryAction.textContent = 'Xem các file tải';
+          modalPrimaryAction.rel = '';
+          modalPrimaryAction.removeAttribute('target');
+          modalPrimaryAction.onclick = event => {
+            event.preventDefault();
+            selectDetailTab('downloads');
+            document.getElementById('detail-downloads').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+        } else {
+          const primary = actions.find(act => act.primary) || actions[0];
+          modalPrimaryAction.href = primary.href;
+          modalPrimaryAction.textContent = primary.label;
+          modalPrimaryAction.rel = 'noopener noreferrer';
+          modalPrimaryAction.target = '_blank';
+          modalPrimaryAction.onclick = null;
+        }
         modalPrimaryAction.hidden = false;
       } else {
         modalPrimaryAction.hidden = true;
