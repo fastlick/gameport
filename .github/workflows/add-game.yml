@@ -30,6 +30,7 @@ jobs:
             const image = fields["URL ảnh bìa"]?.trim();
             const ipa = fields["URL tải IPA"]?.trim();
             const data = fields["URL tải Data (không bắt buộc)"]?.trim();
+            const extra = fields["Thông tin bổ sung (không bắt buộc)"]?.trim();
             const webUrl = (value, protocols) => {
               try { return protocols.includes(new URL(value).protocol); } catch { return false; }
             };
@@ -59,7 +60,8 @@ jobs:
               id: slug, category: "games", tag: "Game Port", genre: "Hành động", title, img: image,
               alt: "Ảnh bìa " + title, icon: "🎮",
               badges: data && data !== "_No response_" ? ["IPA", "Data", "Hành động"] : ["IPA", "Hành động"],
-              summary: "Game iOS thuộc thư viện Game Port.", actions
+              summary: "Game iOS thuộc thư viện Game Port.", actions,
+              supplemental: extra && extra !== "_No response_" ? extra : ""
             };
             const insertAt = start + "const ITEMS = [".length;
             const entry = "\n      " + JSON.stringify(game, null, 2).replace(/\n/g, "\n      ") + ",";
