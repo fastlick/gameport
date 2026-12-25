@@ -17,79 +17,56 @@ jobs:
     if: contains(github.event.issue.labels.*.name, 'add-game') && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
-      - name: Validate and add game
+      - name: Validate and add game to website
         uses: actions/github-script@v7
         with:
           script: |
             const issue = context.payload.issue;
-            const blocks = issue.body.split(/^### /m).slice(1);
-            const fields = Object.fromEntries(blocks.map(block => {
+            const fields = Object.fromEntries(issue.body.split(/^### /m).slice(1).map(block => {
               const [label, ...lines] = block.split("\n");
               return [label.trim(), lines.join("\n").trim()];
             }));
-            const required = ["Tên game", "Hệ máy", "URL ảnh bìa", "URL tải game", "Dung lượng"];
-            const missing = required.filter(name => !fields[name] || fields[name] === "_No response_");
-            if (missing.length) {
-              await github.rest.issues.createComment({
-                ...context.repo,
-                issue_number: issue.number,
-                body: "Chưa thêm game: vui lòng điền đủ các mục bắt buộc (" + missing.join(", ") + ") rồi mở issue mới bằng form Thêm game."
-              });
-              return;
-            }
-
-            const isWebUrl = value => {
-              try { return new URL(value).protocol === "https:"; } catch { return false; }
+            const title = fields["Tên game"]?.trim();
+            const image = fields["URL ảnh bìa"]?.trim();
+            const ipa = fields["URL tải IPA"]?.trim();
+            const data = fields["URL tải Data (không bắt buộc)"]?.trim();
+            const webUrl = (value, protocols) => {
+              try { return protocols.includes(new URL(value).protocol); } catch { return false; }
             };
-            if (!isWebUrl(fields["URL ảnh bìa"]) || !isWebUrl(fields["URL tải game"])) {
-              await github.rest.issues.createComment({
-                ...context.repo,
-                issue_number: issue.number,
-                body: "Chưa thêm game: URL ảnh bìa và URL tải game phải bắt đầu bằng HTTPS."
-              });
+            const errors = [];
+            if (!title) errors.push("Tên game");
+            if (!webUrl(image, ["https:"])) errors.push("URL ảnh bìa HTTPS");
+            if (!webUrl(ipa, ["http:", "https:"])) errors.push("URL tải IPA");
+            if (data && data !== "_No response_" && !webUrl(data, ["http:", "https:"])) errors.push("URL tải Data");
+            if (errors.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: "Chưa thêm game. Vui lòng kiểm tra: " + errors.join(", ") + "." });
               return;
             }
-
+            const response = await github.rest.repos.getContent({ ...context.repo, path: "index.html", ref: context.payload.repository.default_branch });
+            const html = Buffer.from(response.data.content, "base64").toString("utf8");
+            const start = html.indexOf("const ITEMS = [");
+            const end = html.indexOf("\n    ];", start);
+            if (start < 0 || end < 0) throw new Error("Could not find the ITEMS array in index.html");
+            const old = html.slice(start, end);
+            if (new RegExp("title:\\s*['\\\"]" + title.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "['\\\"]", "i").test(old)) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: "Game này đã có trong danh sách website; mình không thêm bản trùng." });
+              return;
+            }
+            const slug = title.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const actions = [{ label: "Tải IPA", href: ipa, primary: true }];
+            if (data && data !== "_No response_") actions.push({ label: "Tải Data", href: data });
             const game = {
-              title: fields["Tên game"],
-              category: fields["Hệ máy"],
-              image: fields["URL ảnh bìa"],
-              downloadUrl: fields["URL tải game"],
-              size: fields["Dung lượng"],
-              note: fields["Ghi chú"] && fields["Ghi chú"] !== "_No response_" ? fields["Ghi chú"] : ""
+              id: slug, category: "games", tag: "Game Port", genre: "Hành động", title, img: image,
+              alt: "Ảnh bìa " + title, icon: "🎮",
+              badges: data && data !== "_No response_" ? ["IPA", "Data", "Hành động"] : ["IPA", "Hành động"],
+              summary: "Game iOS thuộc thư viện Game Port.", actions
             };
-            const response = await github.rest.repos.getContent({
-              ...context.repo,
-              path: "games.json",
-              ref: context.payload.repository.default_branch
-            });
-            const current = JSON.parse(Buffer.from(response.data.content, "base64").toString("utf8"));
-            if (!Array.isArray(current)) throw new Error("games.json must contain a JSON array");
-            if (current.some(item => item.title?.trim().toLowerCase() === game.title.trim().toLowerCase())) {
-              await github.rest.issues.createComment({
-                ...context.repo,
-                issue_number: issue.number,
-                body: "Game này đã có trong games.json; mình không thêm bản trùng."
-              });
-              return;
-            }
-
-            current.push(game);
+            const entry = ",\n      " + JSON.stringify(game, null, 2).replace(/\n/g, "\n      ");
+            const updated = html.slice(0, end) + entry + html.slice(end);
             await github.rest.repos.createOrUpdateFileContents({
-              ...context.repo,
-              path: "games.json",
-              message: "Add " + game.title + " to game catalog",
-              content: Buffer.from(JSON.stringify(current, null, 2) + "\n").toString("base64"),
-              sha: response.data.sha,
+              ...context.repo, path: "index.html", message: "Add " + title + " to game list",
+              content: Buffer.from(updated).toString("base64"), sha: response.data.sha,
               branch: context.payload.repository.default_branch
             });
-            await github.rest.issues.createComment({
-              ...context.repo,
-              issue_number: issue.number,
-              body: "Đã thêm **" + game.title + "** vào games.json. GitHub Pages sẽ cập nhật sau khi deploy hoàn tất."
-            });
-            await github.rest.issues.update({
-              ...context.repo,
-              issue_number: issue.number,
-              state: "closed"
-            });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: "Đã thêm **" + title + "** vào danh sách trên website." });
+            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: "closed" });
