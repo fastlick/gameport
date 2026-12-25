@@ -31,3 +31,11 @@ body:
       placeholder: https://...
     validations:
       required: false
+  - type: textarea
+    id: supplemental
+    attributes:
+      label: Thông tin bổ sung (không bắt buộc)
+      description: Mô tả, phiên bản, dung lượng hoặc yêu cầu thiết bị.
+      placeholder: Nhập thông tin thêm về game...
+    validations:
+      required: false
