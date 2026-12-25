@@ -894,6 +894,15 @@
       letter-spacing: 0.045em;
     }
     .detail-content-stack { display: grid; gap: 0.9rem; }
+    .detail-supplemental {
+      margin-top: 1.15rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+    .detail-supplemental h2 { margin-bottom: 0.55rem; color: var(--accent); font-size: 0.78rem; }
+    .detail-supplemental p { margin: 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
     .detail-information dl { margin: 0; display: grid; gap: 0.65rem; }
     .detail-information dl div {
       display: flex;
@@ -1160,6 +1169,10 @@
           <section class="detail-section">
             <h2>GIỚI THIỆU</h2>
             <div class="detail-content-stack" id="modal-content"></div>
+            <section class="detail-supplemental" id="detail-supplemental" hidden>
+              <h2>THÔNG TIN BỔ SUNG</h2>
+              <p id="modal-supplemental"></p>
+            </section>
           </section>
           <aside class="detail-information">
             <h2>THÔNG TIN</h2>
@@ -1929,6 +1942,8 @@
     const modalSummary = document.getElementById('modal-summary');
     const modalContent = document.getElementById('modal-content');
     const modalInfo = document.getElementById('modal-info');
+    const modalSupplemental = document.getElementById('modal-supplemental');
+    const detailSupplemental = document.getElementById('detail-supplemental');
     const modalActions = document.getElementById('modal-actions');
     const modalPrimaryAction = document.getElementById('modal-primary-action');
     const modalClose = document.getElementById('modal-close');
@@ -1997,6 +2012,9 @@
       modalSummary.hidden = !item.summary;
       modalContent.innerHTML = '';
       modalInfo.innerHTML = '';
+      const supplemental = item.supplemental && item.supplemental.trim() ? item.supplemental.trim() : '';
+      modalSupplemental.textContent = supplemental;
+      detailSupplemental.hidden = !supplemental;
 
       if (item.list && item.list.length) {
         const ul = document.createElement('ul');
