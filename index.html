@@ -691,6 +691,22 @@
       transition: transform 0.24s ease;
     }
     .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(5, 7, 13, 0.75);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 1.15rem 1.25rem 1.35rem; }
+    .modal-body h3 { margin: 0 0 0.55rem; font-family: var(--font-display); font-size: 1.25rem; }
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 1rem; }
       .modal-sheet { border-radius: 18px; }
