@@ -839,7 +839,7 @@
           <button class="seg-tab" type="button" data-type="online">Online</button>
           <button class="seg-tab" type="button" data-type="apps">Ứng dụng</button>
         </div>
-        <span class="count-title" id="count-title">17 mục</span>
+        <span class="count-title" id="count-title">35 mục</span>
         <div class="sort-wrap">
           <select id="sort-select" class="sort-select" aria-label="Sắp xếp">
             <option value="default">Sắp xếp: Mặc định</option>
@@ -959,17 +959,29 @@
   <script>
     const ITEMS = [
       {
-        id: 'demon-slayer-hinokami-chronicles-2',
+        id: 'jujutsu-kaisen-cursed-clash',
         category: 'games',
         tag: 'Game Port',
         genre: 'Đối kháng',
-        title: 'DEMON SLAYER HINOKAMI CHRONICLES 2',
-        img: 'https://image.api.playstation.com/vulcan/ap/rnd/202504/1707/5838807383baec8d94aaad989ca3f7c654e1efc2a1da66c2.png',
-        alt: 'Ảnh bìa Demon Slayer: The Hinokami Chronicles 2',
-        badges: ['IPA 16,5 GB', 'Đối kháng'],
-        summary: 'Hành động đối kháng anime. Tiếp tục hành trình diệt quỷ của Tanjiro và các Trụ Cột với hệ thống chiêu thức nâng cấp.',
+        title: 'JUJUTSU KAISEN CURSED CLASH',
+        icon: '⚔️',
+        badges: ['IPA', 'Đối kháng'],
+        summary: 'Game đối kháng 2v2 dựa trên anime Jujutsu Kaisen.',
         actions: [
-          { label: 'Tải IPA (16,5 GB)', href: 'https://buzzheavier.com/ng6m1ihow22e', primary: true }
+          { label: 'Tải Game (DropDrive)', href: 'https://dropdrive.rip/d/kFCl5hBU', primary: true }
+        ]
+      },
+      {
+        id: 'super-mario-odyssey',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Phiêu lưu',
+        title: 'SUPER MARIO ODYSSEY',
+        icon: '🍄',
+        badges: ['IPA', 'Phiêu lưu'],
+        summary: 'Hành trình phiêu lưu 3D cùng Mario và Cappy qua nhiều vương quốc.',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/HMR7cCUz', primary: true }
         ]
       },
       {
@@ -984,6 +996,231 @@
         summary: 'Hành động phiêu lưu. Khám phá thế giới Pharloom rộng lớn trong vai Hornet cùng bản mở rộng Sea of Sorrow đầy thử thách.',
         actions: [
           { label: 'Tải IPA (2,2 GB)', href: 'https://buzzheavier.com/u2ehnc33vpyb', primary: true }
+        ]
+      },
+      {
+        id: 'ori-and-the-blind-forest-definitive-edition',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Phiêu lưu',
+        title: 'ORI AND THE BLIND FOREST: DEFINITIVE EDITION',
+        icon: '🌿',
+        badges: ['IPA', 'Phiêu lưu'],
+        summary: 'Game phiêu lưu đi cảnh với đồ họa nghệ thuật và cốt truyện cảm động.',
+        actions: [
+          { label: 'Tải Game (DropDrive)', href: 'https://dropdrive.rip/d/umLyMG5u', primary: true }
+        ]
+      },
+      {
+        id: 'pokemon-legends-arceus',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Nhập vai',
+        title: 'POKEMON LEGENDS: ARCEUS',
+        icon: '⚡',
+        badges: ['IPA', 'Nhập vai'],
+        summary: 'Nhập vai hành động thế giới mở trong vùng đất Hisui thời cổ đại.',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/gmxYLxN5', primary: true }
+        ]
+      },
+      {
+        id: 'ao-tennis-2',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Thể thao',
+        title: 'AO TENNIS 2',
+        icon: '🎾',
+        badges: ['IPA + Data', 'Thể thao'],
+        summary: 'Game mô phỏng quần vợt với chế độ sự nghiệp và giải đấu Australian Open.',
+        actions: [
+          { label: 'Tải IPA (Buzzheavier)', href: 'https://buzzheavier.com/hhzk3swfvnk5', primary: true },
+          { label: 'Tải Data (Buzzheavier)', href: 'https://buzzheavier.com/2nh8d5ofr4dx' }
+        ]
+      },
+      {
+        id: 'red-dead-redemption-appstore',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Thế giới mở',
+        title: 'RED DEAD REDEMPTION (APPSTORE)',
+        icon: '🤠',
+        badges: ['IPA', 'Thế giới mở'],
+        summary: 'Hành động phiêu lưu viễn Tây thế giới mở (bản App Store).',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/cfd2d09f-737f-41c5-9fee-1d70265ef2eb', primary: true }
+        ]
+      },
+      {
+        id: 'batman-arkham-city',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Hành động',
+        title: 'BATMAN ARKHAM CITY',
+        icon: '🦇',
+        badges: ['IPA', 'Hành động'],
+        summary: 'Hành động lén lút và chiến đấu trong vai Người Dơi tại thành phố Arkham.',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/xqPm2Rm9', primary: true }
+        ]
+      },
+      {
+        id: 'persona-4-golden',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Nhập vai',
+        title: 'PERSONA 4 GOLDEN',
+        icon: '🃏',
+        badges: ['IPA', 'Nhập vai'],
+        summary: 'JRPG kinh điển kết hợp đời sống học đường và khám phá bí ẩn Inaba.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/0vhynm7182ad', primary: true }
+        ]
+      },
+      {
+        id: 'little-nightmares-ii',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Kinh dị',
+        title: 'LITTLE NIGHTMARES II',
+        icon: '📺',
+        badges: ['IPA', 'Kinh dị'],
+        summary: 'Phiêu lưu giải đố kinh dị cùng Mono và Six trong thế giới u ám.',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/dJCmn4oB', primary: true }
+        ]
+      },
+      {
+        id: 'stray',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Phiêu lưu',
+        title: 'STRAY',
+        icon: '🐈',
+        badges: ['IPA', 'Phiêu lưu'],
+        summary: 'Nhập vai chú mèo đi lạc khám phá thành phố cyberpunk đầy robot.',
+        actions: [
+          { label: 'Tải Game (GoFile)', href: 'https://gofile.io/d/oHe2Yj0o', primary: true }
+        ]
+      },
+      {
+        id: 'dead-cells',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Hành động',
+        title: 'DEAD CELLS',
+        icon: '💀',
+        badges: ['IPA', 'Hành động'],
+        summary: 'Hành động roguelite tốc độ cao với hệ thống vũ khí đa dạng.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/1lupxarr8km6', primary: true }
+        ]
+      },
+      {
+        id: 'assassins-creed-4',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Hành động',
+        title: 'ASSASSINS CREED 4',
+        icon: '🏴‍☠️',
+        badges: ['IPA + Data + Keys', 'Hành động'],
+        summary: 'Hành động phiêu lưu hải tặc vùng biển Caribbean trong vai Edward Kenway.',
+        actions: [
+          { label: 'Tải IPA (Buzzheavier)', href: 'https://buzzheavier.com/mus3qepcnktd', primary: true },
+          { label: 'Tải Data (Buzzheavier)', href: 'https://buzzheavier.com/c5myablgposg' },
+          { label: 'Tải Prodkeys (Buzzheavier)', href: 'https://buzzheavier.com/os0wt47hb7po' }
+        ]
+      },
+      {
+        id: 'crysis-remastered',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Bắn súng',
+        title: 'CRYSIS REMASTERED',
+        icon: '🎯',
+        badges: ['IPA', 'Bắn súng'],
+        summary: 'Bắn súng góc nhìn thứ nhất khoa học viễn tưởng với bộ giáp Nanosuit.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/1c2lhw7gvsbm', primary: true }
+        ]
+      },
+      {
+        id: 'dragon-ball-z-kakarot',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Nhập vai',
+        title: 'DRAGON BALL Z KAKAROT',
+        icon: '🐉',
+        badges: ['IPA', 'Nhập vai'],
+        summary: 'Hành động nhập vai theo sát cốt truyện Dragon Ball Z của Goku.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/2z9ecqquci1n', primary: true }
+        ]
+      },
+      {
+        id: 'super-mario-galaxy',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Phiêu lưu',
+        title: 'SUPER MARIO GALAXY',
+        icon: '⭐',
+        badges: ['IPA', 'Phiêu lưu'],
+        summary: 'Phiêu lưu ngoài không gian qua các hành tinh đầy sáng tạo cùng Mario.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/p8qq5cl0l30m', primary: true }
+        ]
+      },
+      {
+        id: 'my-hero-academia',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Đối kháng',
+        title: 'MY HERO ACADEMIA',
+        icon: '💥',
+        badges: ['IPA', 'Đối kháng'],
+        summary: 'Game hành động đối kháng dựa trên bộ anime My Hero Academia.',
+        actions: [
+          { label: 'Tải Game (Buzzheavier)', href: 'https://buzzheavier.com/mxbuzjeam47q', primary: true }
+        ]
+      },
+      {
+        id: 'prince-of-persia-lost-crown',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Hành động',
+        title: 'PRINCE OF PERSIA LOST CROWN',
+        icon: '👑',
+        badges: ['IPA', 'Hành động'],
+        summary: 'Hành động phiêu lưu đi cảnh với cơ chế chiến đấu và điều khiển thời gian.',
+        actions: [
+          { label: 'Tải Game (Google Drive)', href: 'https://drive.google.com/file/d/1svB70d162oevnj1yWmTjBRsymzEw0iOi/view?usp=drivesdk', primary: true }
+        ]
+      },
+      {
+        id: 'mirrors-edge',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Hành động',
+        title: "MIRROR'S EDGE",
+        icon: '🏃',
+        badges: ['IPA', 'Hành động'],
+        summary: 'Hành động parkour góc nhìn thứ nhất tốc độ cao.',
+        actions: [
+          { label: 'Tải Game (DropDrive)', href: 'https://dropdrive.rip/d/Mr7OKv79', primary: true }
+        ]
+      },
+      {
+        id: 'demon-slayer-hinokami-chronicles-2',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Đối kháng',
+        title: 'DEMON SLAYER HINOKAMI CHRONICLES 2',
+        img: 'https://image.api.playstation.com/vulcan/ap/rnd/202504/1707/5838807383baec8d94aaad989ca3f7c654e1efc2a1da66c2.png',
+        alt: 'Ảnh bìa Demon Slayer: The Hinokami Chronicles 2',
+        badges: ['IPA 16,5 GB', 'Đối kháng'],
+        summary: 'Hành động đối kháng anime. Tiếp tục hành trình diệt quỷ của Tanjiro và các Trụ Cột với hệ thống chiêu thức nâng cấp.',
+        actions: [
+          { label: 'Tải IPA (16,5 GB)', href: 'https://buzzheavier.com/ng6m1ihow22e', primary: true }
         ]
       },
       {
