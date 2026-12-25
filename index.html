@@ -834,6 +834,14 @@
     .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
     .modal-cover .card-icon-cover { width: 100%; height: 100%; font-size: 4rem; }
     .detail-hero-copy { min-width: 0; }
+    .detail-intro-label {
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     .modal-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
     .detail-hero h1 {
       margin: 0 0 0.75rem;
@@ -1156,6 +1164,7 @@
         <div class="detail-hero-copy">
           <div class="modal-badges" id="modal-badges"></div>
           <h1 id="modal-title"></h1>
+          <p class="detail-intro-label" id="modal-summary-label"></p>
           <p class="modal-desc detail-summary" id="modal-summary"></p>
           <a class="btn btn-primary detail-primary" id="modal-primary-action" hidden></a>
         </div>
@@ -1941,6 +1950,7 @@
     const modalBadges = document.getElementById('modal-badges');
     const modalTitle = document.getElementById('modal-title');
     const modalSummary = document.getElementById('modal-summary');
+    const modalSummaryLabel = document.getElementById('modal-summary-label');
     const modalContent = document.getElementById('modal-content');
     const modalInfo = document.getElementById('modal-info');
     const modalSupplemental = document.getElementById('modal-supplemental');
@@ -2012,6 +2022,8 @@
       modalTitle.textContent = item.title;
       modalSummary.textContent = item.summary || '';
       modalSummary.hidden = !item.summary;
+      modalSummaryLabel.textContent = item.category === 'apps' ? 'Giới thiệu ứng dụng' : 'Giới thiệu game';
+      modalSummaryLabel.hidden = !item.summary;
       modalContent.innerHTML = '';
       modalInfo.innerHTML = '';
       const supplemental = item.supplemental && item.supplemental.trim() ? item.supplemental.trim() : '';
