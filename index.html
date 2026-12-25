@@ -1415,7 +1415,7 @@
         tag: 'Game Port',
         genre: 'Đối kháng',
         title: 'DRAGON BALL XENOVERSE 2',
-        img: 'https://playtracker.net/cdn-cgi/image/format%3Dauto/https%3A/playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_8474.jpg',
+        img: 'https://static.bandainamcoent.eu/high/dragon-ball/dragonball-xenoverse-2/00-page-setup/dbxv2_game-thumbnail.jpg',
         alt: 'Ảnh bìa DRAGON BALL XENOVERSE 2',
         badges: ['6,61 GB', 'Đối kháng 3D'],
         summary: 'Đối kháng 3D. Tạo chiến binh của riêng bạn, học chiêu từ các sư phụ và cùng Trunks sửa lại những biến cố trong lịch sử Dragon Ball.',
@@ -1542,6 +1542,7 @@
         img.alt = item.alt || item.title;
         img.loading = 'lazy';
         img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
         if (item.fit === 'contain') {
           img.style.objectFit = 'contain';
           img.style.padding = '1.2rem';
@@ -1672,6 +1673,7 @@
         const img = document.createElement('img');
         img.src = item.img;
         img.alt = item.alt || item.title;
+        img.referrerPolicy = 'no-referrer';
         if (item.fit === 'contain') {
           img.style.objectFit = 'contain';
           img.style.padding = '1.8rem';
