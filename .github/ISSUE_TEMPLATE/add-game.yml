@@ -39,3 +39,18 @@ body:
       placeholder: Nhập thông tin thêm về game...
     validations:
       required: false
+  - type: input
+    id: size
+    attributes:
+      label: Dung lượng (không bắt buộc)
+      placeholder: Ví dụ: IPA 80 MB · Data 4.2 GB
+    validations:
+      required: false
+  - type: textarea
+    id: gameInfo
+    attributes:
+      label: Thông tin game (không bắt buộc)
+      description: Mô tả ngắn, phiên bản hoặc yêu cầu thiết bị.
+      placeholder: Nhập thông tin về game...
+    validations:
+      required: false
