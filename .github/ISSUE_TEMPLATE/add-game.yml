@@ -1,5 +1,5 @@
 name: Thêm game
-description: Gửi thông tin game để tự động thêm vào danh sách trên website.
+description: Gửi tên, ảnh bìa và link IPA/Data để tự động đưa game lên website.
 title: "[Game] "
 labels: ["add-game"]
 body:
@@ -7,46 +7,27 @@ body:
     id: title
     attributes:
       label: Tên game
-      placeholder: Ví dụ: Game XYZ
-    validations:
-      required: true
-  - type: dropdown
-    id: category
-    attributes:
-      label: Hệ máy
-      options:
-        - iOS
-        - Switch
-        - PC
-        - Android
-        - Khác
     validations:
       required: true
   - type: input
     id: image
     attributes:
       label: URL ảnh bìa
+      description: Dán link ảnh HTTPS trực tiếp.
       placeholder: https://...
     validations:
       required: true
   - type: input
-    id: downloadUrl
+    id: ipa
     attributes:
-      label: URL tải game
+      label: URL tải IPA
       placeholder: https://...
     validations:
       required: true
   - type: input
-    id: size
+    id: data
     attributes:
-      label: Dung lượng
-      placeholder: Ví dụ: 4.2 GB
-    validations:
-      required: true
-  - type: textarea
-    id: note
-    attributes:
-      label: Ghi chú
-      placeholder: Việt hóa, DLC, yêu cầu thiết bị...
+      label: URL tải Data (không bắt buộc)
+      placeholder: https://...
     validations:
       required: false
