@@ -48,11 +48,11 @@ jobs:
             const end = html.indexOf("\n    ];", start);
             if (start < 0 || end < 0) throw new Error("Could not find the ITEMS array in index.html");
             const old = html.slice(start, end);
-            if (new RegExp("title:\\s*['\\\"]" + title.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "['\\\"]", "i").test(old)) {
+            if (old.toLowerCase().includes(title.toLowerCase())) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: "Game này đã có trong danh sách website; mình không thêm bản trùng." });
               return;
             }
-            const slug = title.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const slug = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
             const actions = [{ label: "Tải IPA", href: ipa, primary: true }];
             if (data && data !== "_No response_") actions.push({ label: "Tải Data", href: data });
             const game = {
