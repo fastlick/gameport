@@ -1,0 +1,52 @@
+name: Thêm game
+description: Gửi thông tin game để tự động thêm vào danh sách trên website.
+title: "[Game] "
+labels: ["add-game"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Tên game
+      placeholder: Ví dụ: Game XYZ
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Hệ máy
+      options:
+        - iOS
+        - Switch
+        - PC
+        - Android
+        - Khác
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: URL ảnh bìa
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: downloadUrl
+    attributes:
+      label: URL tải game
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Dung lượng
+      placeholder: Ví dụ: 4.2 GB
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Ghi chú
+      placeholder: Việt hóa, DLC, yêu cầu thiết bị...
+    validations:
+      required: false
