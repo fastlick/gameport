@@ -265,6 +265,45 @@
       padding: 1.25rem 1rem 4rem;
     }
 
+    .site-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, var(--surface), var(--bg-elev));
+    }
+    .site-intro-mark {
+      flex: 0 0 2.7rem;
+      width: 2.7rem;
+      height: 2.7rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+    .site-intro h1 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+    }
+    .site-intro p {
+      max-width: 78ch;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    @media (max-width: 520px) {
+      .site-intro { gap: 0.75rem; }
+      .site-intro-mark { flex-basis: 2.3rem; width: 2.3rem; height: 2.3rem; }
+    }
+
     /* Notice Banner */
     .notice-banner {
       display: flex;
@@ -1039,6 +1078,13 @@
   </header>
 
   <main class="container" id="library">
+    <section class="site-intro" aria-labelledby="site-intro-title">
+      <div class="site-intro-mark" aria-hidden="true">🎮</div>
+      <div>
+        <h1 id="site-intro-title">Chào mừng đến với GamePort</h1>
+        <p>GamePort là thư viện game port và ứng dụng dành cho iPhone, iPad. Tìm kiếm hoặc lọc theo thể loại, xem phần giới thiệu, dung lượng và số tệp tải; mở trang chi tiết để chọn IPA hoặc Data khi có.</p>
+      </div>
+    </section>
     <div class="notice-banner" id="notice-banner" role="note">
       <span>ℹ</span>
       <span>Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.</span>
