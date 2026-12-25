@@ -928,39 +928,7 @@
       </div>
     </footer>
   </main>
-  <script>
-  const SUPPORTERS = [
-    { name: "Đặng Gia Phát", amount: "50.000đ", note: "Ủng hộ web!" },
-    { name: "Việt Linh", amount: "20.000đ", note: "Ủng hộ ly cafe" },
-    { name: "Ẩn danh", amount: "100.000đ", note: "Chúc kênh phát triển" }
-  ];
-
-  function renderSupporters() {
-    const listEl = document.getElementById("supporters-list");
-    const countEl = document.getElementById("supporter-count");
-    if (!listEl) return;
-
-    if (countEl) countEl.textContent = `${SUPPORTERS.length} lượt`;
-
-    if (SUPPORTERS.length === 0) {
-      listEl.innerHTML = `<div style="text-align:center;opacity:0.6;font-size:13px;padding:12px 0;">Chưa có lượt ủng hộ nào. Hãy là người đầu tiên!</div>`;
-      return;
-    }
-
-    listEl.innerHTML = SUPPORTERS.map(item => `
-      <div class="supporter-item">
-        <div class="supporter-info">
-          <strong>${item.name}</strong>
-          ${item.note ? `<small>${item.note}</small>` : ""}
-        </div>
-        <span class="supporter-amount">${item.amount}</span>
-      </div>
-    `).join("");
-  }
-
-  document.addEventListener("DOMContentLoaded", renderSupporters);
-</script>
-
+  
   <!-- MODAL CHI TIẾT -->
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-sheet">
