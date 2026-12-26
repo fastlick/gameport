@@ -2178,6 +2178,48 @@
     }
     detailTabs.forEach(tab => tab.addEventListener('click', () => selectDetailTab(tab.dataset.detailTab)));
 
+    const GOATCOUNTER_SITE = 'https://gameport-ios-fastlick.goatcounter.com';
+
+    function downloadEventPath(item, act, index) {
+      const kind = /ipa/i.test(act.label) ? 'ipa' : /data/i.test(act.label) ? 'data' : 'file-' + (index + 1);
+      return 'download-' + item.id + '-' + kind;
+    }
+
+    function recordDownloadClick(path, title) {
+      let attempts = 0;
+      const send = () => {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path, title, event: true, no_session: true });
+          return true;
+        }
+        return false;
+      };
+      if (send()) return;
+      const timer = setInterval(() => {
+        attempts += 1;
+        if (send() || attempts >= 30) clearInterval(timer);
+      }, 100);
+    }
+
+    async function readDownloadClickCount(path) {
+      const response = await fetch(GOATCOUNTER_SITE + '/counter/' + encodeURIComponent(path) + '.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Visitor counter unavailable');
+      const data = await response.json();
+      return Number(String(data.count || '0').replace(/[^0-9]/g, '')) || 0;
+    }
+
+    async function showDownloadClickCount(item, target) {
+      const actions = item.actions || [];
+      if (!actions.length) return;
+      target.textContent = 'Đang tải số liệu…';
+      try {
+        const counts = await Promise.all(actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
+        if (target.isConnected) target.textContent = counts.reduce((sum, count) => sum + count, 0).toLocaleString('vi-VN');
+      } catch {
+        if (target.isConnected) target.textContent = 'Cần bật bộ đếm công khai';
+      }
+    }
+
     function createDownloadLink(act) {
       const a = document.createElement('a');
       a.className = 'btn ' + (act.primary ? 'btn-primary' : 'btn-secondary');
@@ -2185,7 +2227,9 @@
       a.textContent = act.label;
       if (act.download) a.setAttribute('download', '');
       else { a.rel = 'noopener noreferrer'; a.target = '_blank'; }
-      if (act.gcClick) {
+      if (act.downloadEvent) {
+        a.addEventListener('click', () => recordDownloadClick(act.downloadEvent, act.downloadEventTitle || act.label));
+      } else if (act.gcClick) {
         a.dataset.goatcounterClick = act.gcClick;
         a.dataset.goatcounterTitle = act.gcTitle || act.label;
         a.dataset.goatcounterNoSession = '1';
@@ -2302,7 +2346,20 @@
         row.append(dt, dd);
         details.append(row);
       });
+      let downloadCountTarget = null;
+      if (actions.length) {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = 'Lượt bấm tải';
+        dd.textContent = 'Đang tải số liệu…';
+        dd.title = 'Tổng lượt nhấn nút tải IPA và Data; không xác nhận tệp đã tải hoàn tất.';
+        row.append(dt, dd);
+        details.append(row);
+        downloadCountTarget = dd;
+      }
       modalInfo.prepend(details);
+      if (downloadCountTarget) showDownloadClickCount(item, downloadCountTarget);
       const compatibilityTitle = document.createElement('h3');
       compatibilityTitle.className = 'detail-subhead';
       compatibilityTitle.textContent = 'TƯƠNG THÍCH & TRẢI NGHIỆM';
@@ -2339,7 +2396,15 @@
       });
 
       modalActions.innerHTML = '';
-      actions.forEach(act => modalActions.append(createDownloadLink(act)));
+      actions.forEach((act, index) => {
+        const downloadEvent = downloadEventPath(item, act, index);
+        modalActions.append(createDownloadLink({
+          ...act,
+          gcClick: '',
+          downloadEvent,
+          downloadEventTitle: 'Lượt bấm tải · ' + item.title + ' · ' + act.label
+        }));
+      });
       detailDownloadsTab.textContent = 'Tải xuống (' + actions.length + ')';
       if (actions.length) {
         const hasIpa = actions.some(act => /ipa/i.test(act.label));
