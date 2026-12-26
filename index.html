@@ -958,6 +958,34 @@
       #detail-modal .modal-sheet, .detail-hero, .detail-downloads, .detail-back { transition: none; animation: none; }
     }
 
+    .supporter-list {
+      margin: 1.2rem auto 0;
+      max-width: 27rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      text-align: left;
+    }
+    .supporter-list h4 {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+    }
+    .supporter-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+    .supporter-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 0.82rem;
+    }
+    .supporter-list strong { color: var(--text); }
+    .supporter-list span { color: var(--accent); font-weight: 700; white-space: nowrap; }
     /* QR Cafe Modal */
     .cafe-qr {
       display: block;
@@ -1137,6 +1165,13 @@
         <p style="margin:0 0 0.6rem; font-size:0.84rem; color:var(--text-muted);">Ủng hộ một ly cafe để có thêm động lực làm tiếp cho anh em nhiều thứ hay ho hơn.</p>
         <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
         <a href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg" style="color:var(--accent); font-size:0.82rem; font-weight:600; text-decoration:none;">Lưu ảnh QR về máy ↓</a>
+        <div class="supporter-list" aria-labelledby="supporter-list-title">
+          <h4 id="supporter-list-title">Danh sách người ủng hộ</h4>
+          <ul>
+            <li><strong>Đặng Gia Phát</strong><span>50.000đ · Ủng hộ web</span></li>
+            <li><strong>Việt Linh</strong><span>20.000đ · Tặng ly cafe</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
