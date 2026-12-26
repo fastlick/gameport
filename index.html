@@ -911,6 +911,14 @@
     }
     .detail-supplemental h2 { margin-bottom: 0.55rem; color: var(--accent); font-size: 0.78rem; }
     .detail-supplemental p { margin: 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .detail-information .detail-subhead { margin: 1rem 0 0.5rem; color: var(--accent); font-size: 0.76rem; letter-spacing: 0.04em; }
+    .detail-report { margin-top: 1rem; }
+    .detail-gallery { margin-top: 1.15rem; }
+    .detail-gallery[hidden] { display: none; }
+    .detail-gallery h2 { margin-bottom: 0.7rem; }
+    .detail-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.65rem; }
+    .detail-gallery-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--border); border-radius: 10px; }
+    .detail-gallery-note { margin: 0; color: var(--text-muted); font-size: 0.86rem; }
     .detail-information dl { margin: 0; display: grid; gap: 0.65rem; }
     .detail-information dl div {
       display: flex;
@@ -1215,6 +1223,10 @@
           <section class="detail-section">
             <h2>GIỚI THIỆU</h2>
             <div class="detail-content-stack" id="modal-content"></div>
+            <section class="detail-gallery" id="detail-gallery" hidden>
+              <h2>ẢNH TRONG GAME</h2>
+              <div class="detail-gallery-grid" id="detail-gallery-grid"></div>
+            </section>
             <section class="detail-supplemental" id="detail-supplemental" hidden>
               <h2>THÔNG TIN BỔ SUNG</h2>
               <p id="modal-supplemental"></p>
@@ -1992,6 +2004,8 @@
     const modalInfo = document.getElementById('modal-info');
     const modalSupplemental = document.getElementById('modal-supplemental');
     const detailSupplemental = document.getElementById('detail-supplemental');
+    const detailGallery = document.getElementById('detail-gallery');
+    const detailGalleryGrid = document.getElementById('detail-gallery-grid');
     const modalActions = document.getElementById('modal-actions');
     const modalPrimaryAction = document.getElementById('modal-primary-action');
     const modalClose = document.getElementById('modal-close');
@@ -2104,7 +2118,18 @@
       if (item.genre) facts.push(['Thể loại', item.genre]);
       facts.push(['Dung lượng', size]);
       facts.push(['Số lượng file tải', String(actions.length)]);
+      facts.push(['Phiên bản game', item.version || 'Chưa cập nhật']);
+      facts.push(['Cập nhật thông tin', item.updatedAt || 'Chưa ghi nhận']);
+      facts.push(['Tình trạng liên kết', item.linkStatus || 'Chưa kiểm tra']);
       if (item.badges && item.badges.length) facts.push(['Chi tiết', item.badges.join(' · ')]);
+      const compatibility = [
+        ['Phiên bản iOS', item.ios || 'Chưa cập nhật'],
+        ['Thiết bị đã thử', item.testedOn || 'Chưa cập nhật'],
+        ['Mạng', item.network || 'Chưa cập nhật'],
+        ['Tay cầm', item.controller || 'Chưa cập nhật'],
+        ['Hiệu năng', item.performance || 'Chưa có đánh giá'],
+        ['Lỗi đã biết', item.knownIssues || 'Chưa ghi nhận']
+      ];
       const details = document.createElement('dl');
       facts.forEach(([label, value]) => {
         const row = document.createElement('div');
@@ -2116,6 +2141,38 @@
         details.append(row);
       });
       modalInfo.prepend(details);
+      const compatibilityTitle = document.createElement('h3');
+      compatibilityTitle.className = 'detail-subhead';
+      compatibilityTitle.textContent = 'TƯƠNG THÍCH & TRẢI NGHIỆM';
+      const compatibilityDetails = document.createElement('dl');
+      compatibility.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = value;
+        row.append(dt, dd);
+        compatibilityDetails.append(row);
+      });
+      modalInfo.append(compatibilityTitle, compatibilityDetails);
+      const report = document.createElement('a');
+      report.className = 'btn btn-secondary detail-report';
+      report.href = 'https://t.me/Duc_Nguyen82?text=' + encodeURIComponent('Báo lỗi game: ' + item.title + ' — ');
+      report.target = '_blank';
+      report.rel = 'noopener noreferrer';
+      report.textContent = 'Báo link lỗi / game không chạy';
+      modalInfo.append(report);
+
+      detailGalleryGrid.innerHTML = '';
+      const screenshots = Array.isArray(item.screenshots) ? item.screenshots : [];
+      detailGallery.hidden = screenshots.length === 0;
+      screenshots.forEach((src, index) => {
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = (item.title || 'Game') + ' — ảnh trong game ' + (index + 1);
+        image.loading = 'lazy';
+        detailGalleryGrid.append(image);
+      });
 
       modalActions.innerHTML = '';
       actions.forEach(act => modalActions.append(createDownloadLink(act)));
