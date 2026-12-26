@@ -2138,20 +2138,21 @@
       const facts = [];
       if (item.tag) facts.push(['Danh mục', item.tag]);
       if (item.genre) facts.push(['Thể loại', item.genre]);
-      facts.push(['Dung lượng', size]);
+      if (size !== 'Chưa cập nhật') facts.push(['Dung lượng', size]);
       facts.push(['Số lượng file tải', String(actions.length)]);
-      facts.push(['Phiên bản game', item.version || 'Chưa cập nhật']);
-      facts.push(['Cập nhật thông tin', item.updatedAt || 'Chưa ghi nhận']);
-      facts.push(['Tình trạng liên kết', item.linkStatus || 'Chưa kiểm tra']);
+      if (item.version) facts.push(['Phiên bản game', item.version]);
+      if (item.updatedAt) facts.push(['Cập nhật thông tin', item.updatedAt]);
+      if (item.linkStatus) facts.push(['Tình trạng liên kết', item.linkStatus]);
+      if (item.sizeSource) facts.push(['Nguồn dung lượng', item.sizeSource]);
       if (item.badges && item.badges.length) facts.push(['Chi tiết', item.badges.join(' · ')]);
       const compatibility = [
-        ['Phiên bản iOS', item.ios || 'Chưa cập nhật'],
-        ['Thiết bị đã thử', item.testedOn || 'Chưa cập nhật'],
-        ['Mạng', item.network || 'Chưa cập nhật'],
-        ['Tay cầm', item.controller || 'Chưa cập nhật'],
-        ['Hiệu năng', item.performance || 'Chưa có đánh giá'],
-        ['Lỗi đã biết', item.knownIssues || 'Chưa ghi nhận']
-      ];
+        ['Phiên bản iOS', item.ios],
+        ['Thiết bị đã thử', item.testedOn],
+        ['Mạng', item.network],
+        ['Tay cầm', item.controller],
+        ['Hiệu năng', item.performance],
+        ['Lỗi đã biết', item.knownIssues]
+      ].filter(([, value]) => value);
       const details = document.createElement('dl');
       facts.forEach(([label, value]) => {
         const row = document.createElement('div');
@@ -2176,6 +2177,8 @@
         row.append(dt, dd);
         compatibilityDetails.append(row);
       });
+      compatibilityTitle.hidden = compatibility.length === 0;
+      compatibilityDetails.hidden = compatibility.length === 0;
       modalInfo.append(compatibilityTitle, compatibilityDetails);
       const report = document.createElement('a');
       report.className = 'btn btn-secondary detail-report';
