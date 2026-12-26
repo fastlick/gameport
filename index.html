@@ -1037,6 +1037,9 @@
       place-items: center;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     }
+
+    .sfx-toggle { font-size: 1rem; }
+    .sfx-toggle.muted { opacity: 0.62; }
     .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
     .eq i { display: block; width: 3px; height: 4px; background: currentColor; border-radius: 2px; }
     .music-fab.playing .eq i:nth-child(1) { animation: eq 0.75s infinite; }
@@ -1050,6 +1053,7 @@
   <div class="music-wrap">
     <span class="music-label" id="music-label" hidden>Noel Remix</span>
     <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
+    <button id="ui-sound-toggle" class="music-fab sfx-toggle" type="button" aria-label="Tắt hiệu ứng âm thanh" aria-pressed="true" title="Tắt hiệu ứng âm thanh">🔊</button>
   </div>
 
   <!-- HEADER KIỂU iOSPorting -->
@@ -2156,6 +2160,7 @@
     }
 
     function openModal(item) {
+      playUiSound('open');
       modalCover.innerHTML = '';
       if (item.img) {
         const img = document.createElement('img');
@@ -2351,6 +2356,7 @@
     }
 
     function closeModal() {
+      playUiSound('click');
       modal.classList.remove('open');
       document.body.style.overflow = '';
       setTimeout(() => { modal.hidden = true; }, 220);
@@ -2364,10 +2370,12 @@
     // Support Modal
     const supportModal = document.getElementById('support-modal');
     document.getElementById('support-btn').addEventListener('click', () => {
+      playUiSound('open');
       supportModal.hidden = false;
       requestAnimationFrame(() => supportModal.classList.add('open'));
     });
     function closeSupport() {
+      playUiSound('click');
       supportModal.classList.remove('open');
       setTimeout(() => { supportModal.hidden = true; }, 200);
     }
@@ -2402,6 +2410,78 @@
         copyStatus.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
       }
     });
+
+    // Gaming UI sound effects
+    const uiSoundToggle = document.getElementById('ui-sound-toggle');
+    const uiSoundSrc = 'ui-sfx.mp3';
+    const uiSoundCues = { click: [0.55, 0.38], swipe: [1.1, 0.38], open: [1.75, 0.6] };
+    let uiSoundEnabled = localStorage.getItem('gpUiSounds') !== 'off';
+    let uiAudioContext = null;
+    let uiSfxBuffer = null;
+    let uiSfxLoading = null;
+
+    function syncUiSoundToggle() {
+      uiSoundToggle.classList.toggle('muted', !uiSoundEnabled);
+      uiSoundToggle.textContent = uiSoundEnabled ? '🔊' : '🔇';
+      uiSoundToggle.setAttribute('aria-pressed', String(uiSoundEnabled));
+      uiSoundToggle.setAttribute('aria-label', uiSoundEnabled ? 'Tắt hiệu ứng âm thanh' : 'Bật hiệu ứng âm thanh');
+      uiSoundToggle.title = uiSoundEnabled ? 'Tắt hiệu ứng âm thanh' : 'Bật hiệu ứng âm thanh';
+    }
+
+    async function loadUiSound() {
+      if (uiSfxBuffer) return uiSfxBuffer;
+      if (!window.AudioContext && !window.webkitAudioContext) return null;
+      if (!uiSfxLoading) {
+        uiAudioContext = uiAudioContext || new (window.AudioContext || window.webkitAudioContext)();
+        uiSfxLoading = fetch(uiSoundSrc)
+          .then(response => { if (!response.ok) throw new Error('Không tải được âm thanh UI'); return response.arrayBuffer(); })
+          .then(bytes => uiAudioContext.decodeAudioData(bytes))
+          .then(buffer => (uiSfxBuffer = buffer))
+          .catch(() => { uiSfxLoading = null; return null; });
+      }
+      return uiSfxLoading;
+    }
+
+    function playUiSound(name) {
+      if (!uiSoundEnabled || !uiSoundCues[name]) return;
+      loadUiSound().then(buffer => {
+        if (!buffer || !uiSoundEnabled) return;
+        if (uiAudioContext.state === 'suspended') uiAudioContext.resume().catch(() => {});
+        const [offset, duration] = uiSoundCues[name];
+        const source = uiAudioContext.createBufferSource();
+        const gain = uiAudioContext.createGain();
+        source.buffer = buffer;
+        gain.gain.value = 0.52;
+        source.connect(gain).connect(uiAudioContext.destination);
+        source.start(0, offset, Math.min(duration, buffer.duration - offset));
+      });
+    }
+
+    syncUiSoundToggle();
+    uiSoundToggle.addEventListener('click', () => {
+      uiSoundEnabled = !uiSoundEnabled;
+      localStorage.setItem('gpUiSounds', uiSoundEnabled ? 'on' : 'off');
+      syncUiSoundToggle();
+      if (uiSoundEnabled) playUiSound('click');
+    });
+
+    document.addEventListener('click', event => {
+      const control = event.target.closest('button, a, [role="button"]');
+      if (!control || control.id === 'ui-sound-toggle' || control.id === 'support-btn' || control.classList.contains('card')) return;
+      playUiSound('click');
+    }, true);
+
+    let uiGestureStart = null;
+    modal.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') uiGestureStart = { x: event.clientX, y: event.clientY };
+    }, { passive: true });
+    modal.addEventListener('pointerup', event => {
+      if (!uiGestureStart) return;
+      const dx = event.clientX - uiGestureStart.x;
+      const dy = event.clientY - uiGestureStart.y;
+      uiGestureStart = null;
+      if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.3) playUiSound('swipe');
+    }, { passive: true });
 
     // Music
     const music = document.getElementById('bg-music');
