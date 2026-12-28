@@ -395,6 +395,14 @@
     @media (min-width: 960px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
     @media (min-width: 1200px) { .card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
+    .latest-games { margin: 0 0 1.2rem; }
+    .latest-games-head { display:flex; align-items:center; justify-content:space-between; margin:0 0 .7rem; }
+    .latest-games-head h2 { margin:0; font-family:var(--font-display); font-size:1.12rem; }
+    .latest-games-track { display:flex; gap:.8rem; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; padding:0 0 .5rem; scrollbar-width:thin; }
+    .latest-games-track .card { flex:0 0 clamp(10.5rem, 22vw, 14rem); scroll-snap-align:start; }
+    @media (max-width:639px) { .latest-games-track .card { flex-basis:10.5rem; } }
+
+
     .card {
       display: flex;
       flex-direction: column;
@@ -1093,6 +1101,13 @@
       <span>Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.</span>
       <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
     </div>
+
+    <section class="latest-games" aria-labelledby="latest-games-title">
+      <div class="latest-games-head">
+        <h2 id="latest-games-title">🎮 Game mới update!</h2>
+      </div>
+      <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
+    </section>
 
     <!-- TOOLBAR 3 HÀNG KIỂU iOSPorting -->
     <section class="toolbar" aria-label="Bộ lọc thư viện">
@@ -2081,7 +2096,7 @@
     const uiText = {
       vi: { library:'Thư viện', guide:'Hướng dẫn', contact:'Liên hệ', search:'Tìm game hoặc app…',
         searchAria:'Tìm game hoặc ứng dụng', all:'Tất cả', games:'Game Port', online:'Online', apps:'Ứng dụng',
-        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục',
+        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục', latest:'🎮 Game mới update!',
         empty:'Không tìm thấy game hoặc ứng dụng nào khớp với bộ lọc hiện tại.', overview:'Tổng quan',
         downloads:'Tải xuống', aboutGame:'Giới thiệu game', aboutApp:'Giới thiệu ứng dụng',
         about:'GIỚI THIỆU', gallery:'ẢNH TRONG GAME', extra:'THÔNG TIN BỔ SUNG', gameInfo:'THÔNG TIN GAME',
@@ -2090,7 +2105,7 @@
         languageTitle:'Chuyển ngôn ngữ', support:'☕ Ủng hộ' },
       en: { library:'Library', guide:'Guide', contact:'Contact', search:'Search games or apps…',
         searchAria:'Search games or apps', all:'All', games:'Game Ports', online:'Online', apps:'Apps',
-        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items',
+        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items', latest:'🎮 Newly updated games',
         empty:'No games or apps match the current filters.', overview:'Overview',
         downloads:'Downloads', aboutGame:'About this game', aboutApp:'About this app',
         about:'ABOUT', gallery:'IN-GAME IMAGES', extra:'ADDITIONAL INFORMATION', gameInfo:'GAME INFO',
@@ -2115,6 +2130,8 @@
       sortSelect.options[0].textContent = t.sort;
       sortSelect.options[1].textContent = t.az;
       sortSelect.options[2].textContent = t.za;
+      document.getElementById('latest-games-title').textContent = t.latest;
+      document.getElementById('latest-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Recently updated games' : 'Game mới cập nhật');
       const genreLabel = tagChips.querySelector('.chip-label');
       if (genreLabel) genreLabel.textContent = t.genre;
       document.querySelector('.top-nav')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Main navigation' : 'Điều hướng chính');
@@ -2207,7 +2224,15 @@
       return btn;
     }
 
+    function renderLatestGames() {
+      const track = document.getElementById('latest-games-track');
+      if (!track) return;
+      track.innerHTML = '';
+      ITEMS.filter(item => item.category === 'games').slice(0, 8).forEach(item => track.append(createCard(item)));
+    }
+
     function render() {
+      renderLatestGames();
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
       searchKbd.hidden = Boolean(q);
