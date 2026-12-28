@@ -1081,6 +1081,7 @@
         </div>
         <button id="retro-btn" class="icon-btn" type="button" title="Bật/tắt giao diện Retro">Retro</button>
         <button id="theme-btn" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối">☾</button>
+        <button id="language-btn" class="icon-btn" type="button" aria-label="Chuyển ngôn ngữ" title="Chuyển ngôn ngữ">🌐 Vi</button>
         <button id="support-btn" class="icon-btn support-btn" type="button">☕ Ủng hộ</button>
       </div>
     </div>
@@ -2063,6 +2064,65 @@
     const sortSelect = document.getElementById('sort-select');
     const tagChips = document.getElementById('tag-chips');
 
+    let currentLanguage = localStorage.getItem('gpLanguage') === 'en' ? 'en' : 'vi';
+    const languageBtn = document.getElementById('language-btn');
+    const uiText = {
+      vi: { library:'Thư viện', guide:'Hướng dẫn', contact:'Liên hệ', search:'Tìm game hoặc app…',
+        searchAria:'Tìm game hoặc ứng dụng', all:'Tất cả', games:'Game Port', online:'Online', apps:'Ứng dụng',
+        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục',
+        empty:'Không tìm thấy game hoặc ứng dụng nào khớp với bộ lọc hiện tại.', overview:'Tổng quan',
+        downloads:'Tải xuống', aboutGame:'Giới thiệu game', aboutApp:'Giới thiệu ứng dụng',
+        about:'GIỚI THIỆU', gallery:'ẢNH TRONG GAME', extra:'THÔNG TIN BỔ SUNG', gameInfo:'THÔNG TIN GAME',
+        files:'TỆP TẢI', filesDesc:'Các liên kết tải có sẵn cho game này.', back:'← Thư viện game',
+        noInfo:'Chưa có thêm thông tin cho game này.', warning:'⚠ Lưu ý: ', language:'🌐 Vi',
+        languageTitle:'Chuyển ngôn ngữ', support:'☕ Ủng hộ' },
+      en: { library:'Library', guide:'Guide', contact:'Contact', search:'Search games or apps…',
+        searchAria:'Search games or apps', all:'All', games:'Game Ports', online:'Online', apps:'Apps',
+        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items',
+        empty:'No games or apps match the current filters.', overview:'Overview',
+        downloads:'Downloads', aboutGame:'About this game', aboutApp:'About this app',
+        about:'ABOUT', gallery:'IN-GAME IMAGES', extra:'ADDITIONAL INFORMATION', gameInfo:'GAME INFO',
+        files:'DOWNLOAD FILES', filesDesc:'Available download links for this game.', back:'← Game library',
+        noInfo:'No additional information is available for this game.', warning:'⚠ Note: ', language:'🌐 En',
+        languageTitle:'Change language', support:'☕ Support' }
+    };
+    function applyLanguage(lang) {
+      currentLanguage = lang === 'en' ? 'en' : 'vi';
+      localStorage.setItem('gpLanguage', currentLanguage);
+      document.documentElement.lang = currentLanguage;
+      const t = uiText[currentLanguage];
+      languageBtn.textContent = t.language;
+      languageBtn.title = t.languageTitle;
+      languageBtn.setAttribute('aria-label', t.languageTitle);
+      const nav = document.querySelectorAll('.top-nav a');
+      [t.library,t.guide,t.contact].forEach((label,i) => { if (nav[i]) nav[i].textContent = label; });
+      searchInput.placeholder = t.search;
+      searchInput.setAttribute('aria-label', t.searchAria);
+      const labels = { all:t.all, games:t.games, online:t.online, apps:t.apps };
+      document.querySelectorAll('.seg-tab').forEach(b => { b.textContent = labels[b.dataset.type] || b.textContent; });
+      sortSelect.options[0].textContent = t.sort;
+      sortSelect.options[1].textContent = t.az;
+      sortSelect.options[2].textContent = t.za;
+      const genreLabel = tagChips.querySelector('.chip-label');
+      if (genreLabel) genreLabel.textContent = t.genre;
+      document.querySelector('.top-nav')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Main navigation' : 'Điều hướng chính');
+      document.querySelector('.toolbar')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Library filters' : 'Bộ lọc thư viện');
+      document.querySelector('.support-btn').textContent = t.support;
+      document.getElementById('empty-state').textContent = t.empty;
+      document.getElementById('modal-close').textContent = t.back;
+      document.getElementById('detail-overview-tab').textContent = t.overview;
+      document.getElementById('detail-downloads-tab').textContent = t.downloads;
+      const sectionHeads = document.querySelectorAll('#detail-overview h2, #detail-downloads h2');
+      [t.about,t.gallery,t.extra,t.gameInfo,t.files].forEach((label,i) => { if(sectionHeads[i]) sectionHeads[i].textContent = label; });
+      document.querySelector('#detail-downloads .modal-desc').textContent = t.filesDesc;
+      document.querySelector('#support-modal .modal-close').setAttribute('aria-label', currentLanguage === 'en' ? 'Close' : 'Đóng');
+      document.getElementById('support-btn').title = t.support.replace('☕ ','');
+      render();
+      const item = ITEMS.find(i => i.id === modal.dataset.itemId);
+      if (item) openModal(item, false);
+    }
+    languageBtn.addEventListener('click', () => applyLanguage(currentLanguage === 'vi' ? 'en' : 'vi'));
+
     const genres = ['Tất cả', ...new Set(ITEMS.map(i => i.genre).filter(Boolean))];
     genres.forEach(g => {
       const btn = document.createElement('button');
@@ -2153,7 +2213,7 @@
 
       grid.innerHTML = '';
       list.forEach(item => grid.append(createCard(item)));
-      countTitle.textContent = list.length + ' mục';
+      countTitle.textContent = list.length + ' ' + uiText[currentLanguage].items;
       emptyState.hidden = list.length !== 0;
     }
 
@@ -2293,8 +2353,9 @@
       return a;
     }
 
-    function openModal(item) {
-      playUiSound('click');
+    function openModal(item, playSound = true) {
+      if (playSound) playUiSound('click');
+      modal.dataset.itemId = item.id;
       modalCover.innerHTML = '';
       if (item.img) {
         const img = document.createElement('img');
@@ -2330,7 +2391,7 @@
       modalTitle.textContent = item.title;
       modalSummary.textContent = item.summary || '';
       modalSummary.hidden = !item.summary;
-      modalSummaryLabel.textContent = item.category === 'apps' ? 'Giới thiệu ứng dụng' : 'Giới thiệu game';
+      modalSummaryLabel.textContent = item.category === 'apps' ? uiText[currentLanguage].aboutApp : uiText[currentLanguage].aboutGame;
       modalSummaryLabel.hidden = !item.summary;
       modalContent.innerHTML = '';
       modalInfo.innerHTML = '';
@@ -2357,13 +2418,13 @@
       if (item.warning) {
         const warning = document.createElement('div');
         warning.className = 'modal-note';
-        warning.textContent = '⚠ Lưu ý: ' + item.warning;
+        warning.textContent = uiText[currentLanguage].warning + item.warning;
         modalContent.append(warning);
       }
       if (!modalContent.children.length) {
         const empty = document.createElement('p');
         empty.className = 'modal-desc';
-        empty.textContent = item.summary || 'Chưa có thêm thông tin cho game này.';
+        empty.textContent = item.summary || uiText[currentLanguage].noInfo;
         modalContent.append(empty);
       }
 
@@ -2679,7 +2740,7 @@
       else music.pause();
     });
 
-    render();
+    applyLanguage(currentLanguage);
     const hashItem = ITEMS.find(i => i.id === location.hash.slice(1));
     if (hashItem) openModal(hashItem);
   </script>
