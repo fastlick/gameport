@@ -1104,7 +1104,7 @@
 
     <section class="latest-games" aria-labelledby="latest-games-title">
       <div class="latest-games-head">
-        <h2 id="latest-games-title">🔥 Game nổi bật · lượt tải</h2>
+        <h2 id="latest-games-title">🎮 Game mới update!</h2>
       </div>
       <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
     </section>
@@ -2118,7 +2118,7 @@
     const uiText = {
       vi: { library:'Thư viện', guide:'Hướng dẫn', contact:'Liên hệ', search:'Tìm game hoặc app…',
         searchAria:'Tìm game hoặc ứng dụng', all:'Tất cả', games:'Game Port', online:'Online', apps:'Ứng dụng',
-        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục', latest:'🔥 Game nổi bật · lượt tải',
+        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục', latest:'🎮 Game mới update!',
         empty:'Không tìm thấy game hoặc ứng dụng nào khớp với bộ lọc hiện tại.', overview:'Tổng quan',
         downloads:'Tải xuống', aboutGame:'Giới thiệu game', aboutApp:'Giới thiệu ứng dụng',
         about:'GIỚI THIỆU', gallery:'ẢNH TRONG GAME', extra:'THÔNG TIN BỔ SUNG', gameInfo:'THÔNG TIN GAME',
@@ -2127,7 +2127,7 @@
         languageTitle:'Chuyển ngôn ngữ', support:'☕ Ủng hộ' },
       en: { library:'Library', guide:'Guide', contact:'Contact', search:'Search games or apps…',
         searchAria:'Search games or apps', all:'All', games:'Game Ports', online:'Online', apps:'Apps',
-        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items', latest:'🔥 Featured · most downloads',
+        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items', latest:'🎮 Recently updated games',
         empty:'No games or apps match the current filters.', overview:'Overview',
         downloads:'Downloads', aboutGame:'About this game', aboutApp:'About this app',
         about:'ABOUT', gallery:'IN-GAME IMAGES', extra:'ADDITIONAL INFORMATION', gameInfo:'GAME INFO',
@@ -2153,7 +2153,7 @@
       sortSelect.options[1].textContent = t.az;
       sortSelect.options[2].textContent = t.za;
       document.getElementById('latest-games-title').textContent = t.latest;
-      document.getElementById('latest-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Featured games by download count' : 'Game nổi bật theo lượt tải');
+      document.getElementById('latest-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Recently updated games' : 'Game mới cập nhật');
       const genreLabel = tagChips.querySelector('.chip-label');
       if (genreLabel) genreLabel.textContent = t.genre;
       document.querySelector('.top-nav')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Main navigation' : 'Điều hướng chính');
@@ -2246,50 +2246,15 @@
       return btn;
     }
 
-    let featuredLoadState = 'loading';
-    let featuredGamesCache = [];
-    function renderFeaturedGames() {
+    function renderLatestGames() {
       const track = document.getElementById('latest-games-track');
       if (!track) return;
       track.innerHTML = '';
-      if (featuredLoadState === 'loading') {
-        track.textContent = currentLanguage === 'en' ? 'Loading download rankings…' : 'Đang tải xếp hạng lượt tải…';
-        return;
-      }
-      if (featuredLoadState === 'unavailable') {
-        track.textContent = currentLanguage === 'en' ? 'Download ranking is unavailable. Public download counts need to be enabled.' : 'Chưa thể xếp hạng lượt tải. Cần bật bộ đếm công khai.';
-        return;
-      }
-      if (featuredLoadState === 'empty') {
-        track.textContent = currentLanguage === 'en' ? 'No download clicks have been recorded yet.' : 'Chưa có lượt bấm tải nào được ghi nhận.';
-        return;
-      }
-      featuredGamesCache.slice(0, 8).forEach(item => track.append(createCard(item)));
-    }
-    async function loadFeaturedGames() {
-      const games = ITEMS.filter(item => item.category === 'games' && item.actions?.length);
-      try {
-        const ranked = await Promise.all(games.map(async item => {
-          const counts = await Promise.all(item.actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
-          return { item, count: counts.reduce((sum, count) => sum + count, 0) };
-        }));
-        ranked.sort((a, b) => b.count - a.count);
-        if (!ranked.some(entry => entry.count > 0)) {
-          featuredLoadState = 'empty';
-          featuredGamesCache = [];
-        } else {
-          featuredLoadState = 'ready';
-          featuredGamesCache = ranked.filter(entry => entry.count > 0).map(entry => entry.item);
-        }
-      } catch {
-        featuredLoadState = 'unavailable';
-        featuredGamesCache = [];
-      }
-      renderFeaturedGames();
+      ITEMS.filter(item => item.category === 'games').slice(0, 8).forEach(item => track.append(createCard(item)));
     }
 
     function render() {
-      renderFeaturedGames();
+      renderLatestGames();
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
       searchKbd.hidden = Boolean(q);
@@ -2836,7 +2801,6 @@
     });
 
     applyLanguage(currentLanguage);
-    loadFeaturedGames();
     const hashItem = ITEMS.find(i => i.id === location.hash.slice(1));
     if (hashItem) openModal(hashItem);
   </script>
