@@ -1109,6 +1109,13 @@
       <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
     </section>
 
+    <section class="latest-games" aria-labelledby="featured-games-title">
+      <div class="latest-games-head">
+        <h2 id="featured-games-title">🔥 Game nổi bật · lượt tải</h2>
+      </div>
+      <div class="latest-games-track" id="featured-games-track" aria-label="Game nổi bật theo lượt tải" aria-live="polite"></div>
+    </section>
+
     <!-- TOOLBAR 3 HÀNG KIỂU iOSPorting -->
     <section class="toolbar" aria-label="Bộ lọc thư viện">
       <div class="toolbar-row">
@@ -2118,7 +2125,7 @@
     const uiText = {
       vi: { library:'Thư viện', guide:'Hướng dẫn', contact:'Liên hệ', search:'Tìm game hoặc app…',
         searchAria:'Tìm game hoặc ứng dụng', all:'Tất cả', games:'Game Port', online:'Online', apps:'Ứng dụng',
-        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục', latest:'🎮 Game mới update!',
+        sort:'Sắp xếp: Mặc định', az:'Tên: A → Z', za:'Tên: Z → A', genre:'Thể loại:', items:'mục', latest:'🎮 Game mới update!', featured:'🔥 Game nổi bật · lượt tải', downloadCount:'lượt tải', featuredUnavailable:'Cần bật bộ đếm công khai để xếp hạng lượt tải.',
         empty:'Không tìm thấy game hoặc ứng dụng nào khớp với bộ lọc hiện tại.', overview:'Tổng quan',
         downloads:'Tải xuống', aboutGame:'Giới thiệu game', aboutApp:'Giới thiệu ứng dụng',
         about:'GIỚI THIỆU', gallery:'ẢNH TRONG GAME', extra:'THÔNG TIN BỔ SUNG', gameInfo:'THÔNG TIN GAME',
@@ -2127,7 +2134,7 @@
         languageTitle:'Chuyển ngôn ngữ', support:'☕ Ủng hộ' },
       en: { library:'Library', guide:'Guide', contact:'Contact', search:'Search games or apps…',
         searchAria:'Search games or apps', all:'All', games:'Game Ports', online:'Online', apps:'Apps',
-        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items', latest:'🎮 Recently updated games',
+        sort:'Sort: Default', az:'Name: A → Z', za:'Name: Z → A', genre:'Genre:', items:'items', latest:'🎮 Recently updated games', featured:'🔥 Most downloaded games', downloadCount:'downloads', featuredUnavailable:'Enable public counters to see download rankings.',
         empty:'No games or apps match the current filters.', overview:'Overview',
         downloads:'Downloads', aboutGame:'About this game', aboutApp:'About this app',
         about:'ABOUT', gallery:'IN-GAME IMAGES', extra:'ADDITIONAL INFORMATION', gameInfo:'GAME INFO',
@@ -2154,6 +2161,8 @@
       sortSelect.options[2].textContent = t.za;
       document.getElementById('latest-games-title').textContent = t.latest;
       document.getElementById('latest-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Recently updated games' : 'Game mới cập nhật');
+      document.getElementById('featured-games-title').textContent = t.featured;
+      document.getElementById('featured-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Most downloaded games' : 'Game nổi bật theo lượt tải');
       const genreLabel = tagChips.querySelector('.chip-label');
       if (genreLabel) genreLabel.textContent = t.genre;
       document.querySelector('.top-nav')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Main navigation' : 'Điều hướng chính');
@@ -2253,8 +2262,43 @@
       ITEMS.filter(item => item.category === 'games').slice(0, 8).forEach(item => track.append(createCard(item)));
     }
 
+    let featuredGamesLoaded = false;
+    let featuredGamesLoading = false;
+    async function renderFeaturedGames() {
+      const track = document.getElementById('featured-games-track');
+      if (!track || featuredGamesLoaded || featuredGamesLoading) return;
+      const games = ITEMS.filter(item => item.category === 'games' && item.actions && item.actions.length);
+      if (!games.length) return;
+      featuredGamesLoading = true;
+      track.textContent = currentLanguage === 'en' ? 'Loading download rankings…' : 'Đang xếp hạng theo lượt tải…';
+      try {
+        const ranked = await Promise.all(games.map(async (item, order) => {
+          const counts = await Promise.all(item.actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
+          return { item, order, downloads: counts.reduce((sum, count) => sum + count, 0) };
+        }));
+        ranked.sort((a, b) => b.downloads - a.downloads || a.order - b.order);
+        track.innerHTML = '';
+        ranked.slice(0, 8).forEach(({ item, downloads }) => {
+          const card = createCard(item);
+          const meta = card.querySelector('.card-meta');
+          const pill = document.createElement('span');
+          pill.className = 'meta-pill accent';
+          pill.textContent = '⬇ ' + downloads.toLocaleString(currentLanguage === 'en' ? 'en-US' : 'vi-VN') + ' ' + uiText[currentLanguage].downloadCount;
+          meta.append(pill);
+          track.append(card);
+        });
+        featuredGamesLoaded = true;
+      } catch {
+        track.textContent = uiText[currentLanguage].featuredUnavailable;
+        featuredGamesLoaded = true;
+      } finally {
+        featuredGamesLoading = false;
+      }
+    }
+
     function render() {
       renderLatestGames();
+      renderFeaturedGames();
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
       searchKbd.hidden = Boolean(q);
@@ -2376,11 +2420,20 @@
       }, 100);
     }
 
+    const downloadCountCache = new Map();
     async function readDownloadClickCount(path) {
-      const response = await fetch(GOATCOUNTER_SITE + '/counter/' + encodeURIComponent(path) + '.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error('Visitor counter unavailable');
-      const data = await response.json();
-      return Number(String(data.count || '0').replace(/[^0-9]/g, '')) || 0;
+      if (downloadCountCache.has(path)) return downloadCountCache.get(path);
+      const request = (async () => {
+        const response = await fetch(GOATCOUNTER_SITE + '/counter/' + encodeURIComponent(path) + '.json', { cache: 'no-store' });
+        // GoatCounter returns 404 until an event has been recorded for this path; treat it as zero downloads.
+        if (response.status === 404) return 0;
+        if (!response.ok) throw new Error('Visitor counter unavailable');
+        const data = await response.json();
+        return Number(String(data.count || '0').replace(/[^0-9]/g, '')) || 0;
+      })();
+      downloadCountCache.set(path, request);
+      try { return await request; }
+      catch (error) { downloadCountCache.delete(path); throw error; }
     }
 
     async function showDownloadClickCount(item, target) {
