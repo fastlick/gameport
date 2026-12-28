@@ -2614,7 +2614,8 @@
           modalPrimaryAction.textContent = primary.label;
           modalPrimaryAction.rel = 'noopener noreferrer';
           modalPrimaryAction.target = '_blank';
-          modalPrimaryAction.onclick = null;
+          const primaryIndex = actions.indexOf(primary);
+          modalPrimaryAction.onclick = () => recordDownloadClick(downloadEventPath(item, primary, primaryIndex), 'Lượt bấm tải · ' + item.title + ' · ' + primary.label);
         }
         modalPrimaryAction.hidden = false;
       } else {
