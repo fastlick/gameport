@@ -2229,6 +2229,7 @@
       if (item.id === 'lien-quan-hack-menu') copy.warning = '“Antiban” is a claim made by the mod and does not guarantee protection from account bans. Modified builds may violate the game’s terms, cause errors, or affect your account or device. Consider the risks and avoid using your main account.';
       return copy;
     }
+    let wholePageIsEnglish = false;
     function applyWholePageLanguage() {
       const en = currentLanguage === 'en';
       const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
@@ -2262,10 +2263,15 @@
         const sm = document.querySelector('#support-modal .modal-body'); if(sm){sm.querySelector('h3').textContent='Buy a coffee, support the project ☕'; sm.querySelector('p').textContent='Thank you for being part of the community ♡'; sm.querySelector('img').alt='Techcombank QR code for coffee support'; sm.querySelector('a[download]').textContent='Save QR image ↓';}
         document.querySelectorAll('#detail-modal .modal-close').forEach(el=>el.setAttribute('aria-label','Close'));
       } else {
-        // Restore original Vietnamese copy on language switch.
-        location.reload();
+        // The initial Vietnamese page already has its original copy. Reload only
+        // when switching back from the translated English DOM.
+        if (wholePageIsEnglish) {
+          wholePageIsEnglish = false;
+          location.reload();
+        }
         return;
       }
+      wholePageIsEnglish = true;
       document.getElementById('copy-ipa-command')?.setAttribute('aria-label', en ? 'Copy install command' : 'Sao chép lệnh cài đặt');
       const sound = document.getElementById('ui-sound-toggle'); if(sound){sound.title=en?'Toggle interface sound effects':'Bật/tắt hiệu ứng âm thanh'; sound.setAttribute('aria-label', sound.title);}
       const music = document.getElementById('music-toggle'); if(music) music.title=en?'Play or pause background music':'Phát hoặc tạm dừng nhạc nền';
