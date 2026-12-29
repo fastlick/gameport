@@ -1301,6 +1301,26 @@
   <script>
     const ITEMS = [
       {
+        id: 'naruto-x-boruto-storm-connections',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Đối kháng',
+        title: 'NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS (Full DLC)',
+        sourcePlatforms: 'PlayStation 4, PlayStation 5, Nintendo Switch, Xbox One, Xbox Series X|S, PC',
+        img: 'https://cdn11.bigcommerce.com/s-xs1cevxe43/images/stencil/original/products/2934/14179/naruto-x-boruto-ultimate-ninja-storm-connections-agnostic__96353.1692629182.1280.1280__79564.1710979322.1280.1280__57134.1710979437.jpg?c=2',
+        alt: 'Ảnh bìa Naruto X Boruto Ultimate Ninja Storm Connections',
+        icon: '🍥',
+        badges: ['IPA + Data + DLC', 'Đối kháng'],
+        summary: 'Tái hiện những trận chiến tiêu biểu trong hành trình Naruto và Sasuke, cùng cốt truyện riêng xoay quanh Boruto. Game có hơn 130 nhân vật có thể chơi, các trận đấu ninja tốc độ cao và nhiều chế độ ngoại tuyến lẫn trực tuyến.',
+        supplemental: 'Nguồn game: MiaoLT. Gói Full DLC được cung cấp bằng liên kết riêng. Khả năng tương thích và hiệu năng của bản port chưa được xác nhận.',
+        actions: [
+          { label: 'Tải IPA', href: 'https://gofile.io/d/U54BgPh1', primary: true },
+          { label: 'Tải Data', href: 'https://gofile.io/d/wROrYJpG' },
+          { label: 'Tải Full DLC', href: 'https://gofile.io/d/LCbMOidp' }
+        ]
+      },
+
+      {
         id: 'watch-dogs',
         category: 'games',
         tag: 'Game Port',
@@ -2221,6 +2241,7 @@
     };
     const genreEn = { 'Đối kháng':'Fighting','Nhập vai':'RPG','Phiêu lưu':'Adventure','Hành động':'Action','Thể thao':'Sports','Thế giới mở':'Open world','Kinh dị':'Horror','Bắn súng':'Shooter','Đua xe':'Racing','MOBA':'MOBA','Tiện ích':'Utilities' };
     const textEn = {
+      'naruto-x-boruto-storm-connections':'Relive major battles from Naruto and Sasuke’s story, alongside an original Boruto storyline. The game features more than 130 playable characters, fast-paced ninja battles, and offline and online modes.',
       'watch-dogs':'Play as Aiden Pearce, a hacker and vigilante in Chicago. Use your phone to access the city’s connected systems, pursue your own mission, and explore an open world.',
       'sleeping-dogs':'Explore Hong Kong as Wei Shen, an undercover cop trying to take down the Triads from within. Combine martial arts, gunfights, street races, and open-world exploration.',
       'pes-2017':'PES 2017 is a football simulation featuring Real Touch controls, natural player movement, and adaptive AI. Build your squad, compete in matches, and explore modes such as Master League and myClub.',
@@ -2266,7 +2287,7 @@
     function localizedItem(item) {
       if (currentLanguage !== 'en') return item;
       const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
-      if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility','Hành động':'Action','Thế giới mở':'Open world' }[b] || b));
+      if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility','Hành động':'Action','Thế giới mở':'Open world','Đối kháng':'Fighting' }[b] || b));
       if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS').replace(/^Tải Việt hoá \+ BLV tiếng Việt/,'Download Vietnamese localization + commentary') }));
       if (item.img) copy.alt = item.title + ' cover image';
       const phraseMap = [
