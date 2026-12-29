@@ -1300,6 +1300,26 @@
 
   <script>
     const ITEMS = [
+      {
+        id: 'pes-2017',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Thể thao',
+        title: 'PES 2017',
+        sourcePlatforms: 'PC, PlayStation 3, PlayStation 4, Xbox 360, Xbox One, Android, iOS',
+        sizeSource: 'Chưa cập nhật',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pro_Evolution_Soccer_2017_Dortmund_(36851111485).jpg?width=900',
+        alt: 'Ảnh PES 2017 từ Wikimedia Commons',
+        icon: '⚽',
+        badges: ['IPA + Data', 'Việt hoá', 'BLV tiếng Việt'],
+        summary: 'PES 2017 là game mô phỏng bóng đá với cơ chế Real Touch, chuyển động cầu thủ tự nhiên và AI thích ứng theo lối chơi. Xây dựng đội hình, thi đấu và trải nghiệm các chế độ như Master League và myClub.',
+        supplemental: 'Bản game và gói Việt hoá/BLV do MiaoLt cung cấp. Đây là tệp do bên thứ ba chia sẻ; tương thích và hiệu năng trên thiết bị của bạn chưa được xác nhận.',
+        actions: [
+          { label: 'Tải IPA', href: 'https://drive.google.com/file/d/1l0GkwxAATvwpXKvUMH6gCXj3XkO8FYuT/view', primary: true },
+          { label: 'Tải Data', href: 'https://buzzheavier.com/j2tfbn0gd3a6' },
+          { label: 'Tải Việt hoá + BLV tiếng Việt', href: 'https://drive.usercontent.google.com/download?id=1odT0HLovzFmZaszydBj58GJc1iGwsJ1V&export=download&authuser=0' }
+        ]
+      },
 
       {
         id: 'ufc-undisputed-3',
@@ -2164,6 +2184,7 @@
     };
     const genreEn = { 'Đối kháng':'Fighting','Nhập vai':'RPG','Phiêu lưu':'Adventure','Hành động':'Action','Thể thao':'Sports','Thế giới mở':'Open world','Kinh dị':'Horror','Bắn súng':'Shooter','Đua xe':'Racing','MOBA':'MOBA','Tiện ích':'Utilities' };
     const textEn = {
+      'pes-2017':'PES 2017 is a football simulation featuring Real Touch controls, natural player movement, and adaptive AI. Build your squad, compete in matches, and explore modes such as Master League and myClub.',
       'ufc-undisputed-3':'An MMA fighting game featuring UFC and PRIDE bouts. Create a fighter, train, and progress through Career Mode, with more than 150 fighters and a distinct set of PRIDE rules.',
       'pokemon-legends-za':'Return to Lumiose City, where people and Pokémon take part in an urban redevelopment plan. Explore the city and compete in real-time battles at the Z-A Battle Club.',
       'jujutsu-kaisen-cursed-clash':'A 2-vs-2 action fighter based on Jujutsu Kaisen. Pair sorcerers or cursed spirits, coordinate cursed techniques, and power up during battle.',
@@ -2207,7 +2228,7 @@
       if (currentLanguage !== 'en') return item;
       const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
       if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility' }[b] || b));
-      if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS') }));
+      if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS').replace(/^Tải Việt hoá \+ BLV tiếng Việt/,'Download Vietnamese localization + commentary') }));
       if (item.img) copy.alt = item.title + ' cover image';
       const phraseMap = [
         ['Người đánh giá báo game chạy tốt; không nêu FPS.','A reviewer reported that the game runs well; no FPS was specified.'],
