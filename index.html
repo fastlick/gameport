@@ -2557,7 +2557,7 @@
     async function showDownloadClickCount(item, target) {
       const actions = item.actions || [];
       if (!actions.length) return;
-      target.textContent = 'Đang tải số liệu…';
+      target.textContent = currentLanguage === 'en' ? 'Loading count…' : 'Đang tải số liệu…';
       try {
         const counts = await Promise.all(actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
         if (target.isConnected) target.textContent = counts.reduce((sum, count) => sum + count, 0).toLocaleString('vi-VN');
@@ -2724,8 +2724,8 @@
       compatibilityTitle.hidden = compatibility.length === 0;
       compatibilityDetails.hidden = compatibility.length === 0;
       modalInfo.append(compatibilityTitle, compatibilityDetails);
-      const reportLabels = currentLanguage === 'en' ? ['Category','Genre','File size','Download files','Game version','Information updated','Link status','Size source','Original platform','Details'] : ['Danh mục','Thể loại','Dung lượng','Số lượng file tải','Phiên bản game','Cập nhật thông tin','Tình trạng liên kết','Nguồn dung lượng','Nền tảng bản gốc','Chi tiết'];
-      facts.forEach((fact, index) => { if (reportLabels[index]) fact[0] = reportLabels[index]; });
+      const factLabelEn = { 'Danh mục':'Category','Thể loại':'Genre','Dung lượng':'File size','Số lượng file tải':'Download files','Phiên bản game':'Game version','Cập nhật thông tin':'Information updated','Tình trạng liên kết':'Link status','Nguồn dung lượng':'Size source','Nền tảng bản gốc':'Original platform','Chi tiết':'Details' };
+      facts.forEach(fact => { if (currentLanguage === 'en') fact[0] = factLabelEn[fact[0]] || fact[0]; });
       const compatLabels = currentLanguage === 'en' ? ['iOS version','Tested device','Tested Apple chip','Network','Controller','Performance','Known issues'] : ['Phiên bản iOS','Thiết bị đã thử','Chip Apple đã thử','Mạng','Tay cầm','Hiệu năng','Lỗi đã biết'];
       compatibility.forEach((fact, index) => { if (compatLabels[index]) fact[0] = compatLabels[index]; });
       const report = document.createElement('a');
@@ -2855,11 +2855,26 @@
     document.getElementById('copy-ipa-command').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(commandField.value);
-        copyStatus.textContent = '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
+        copyStatus.textContent = currentLanguage === 'en' ? '✓ Copied. Open a-Shell and paste the command.' : '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
       } catch {
         commandField.focus();
         commandField.select();
-        copyStatus.textContent = 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
+        copyStatus.textContent = currentLanguage === 'en' ? 'Press and hold the selected command, then choose Copy.' : 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
+      }
+    });
+
+    // Keep the translated guide's recreated copy button functional.
+    document.addEventListener('click', async event => {
+      if (!event.target.closest('#copy-ipa-command')) return;
+      const field = document.getElementById('ipa-command');
+      const status = document.getElementById('copy-ipa-status');
+      if (!field || !status) return;
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = currentLanguage === 'en' ? '✓ Copied. Open a-Shell and paste the command.' : '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
+      } catch {
+        field.focus(); field.select();
+        status.textContent = currentLanguage === 'en' ? 'Press and hold the selected command, then choose Copy.' : 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
       }
     });
 
