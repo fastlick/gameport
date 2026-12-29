@@ -1310,7 +1310,7 @@
         img: 'https://waz.vteximg.com.br/arquivos/ids/187665-1000-1000/103922-1-xbox_360_sleeping_dogs_box-5.jpg?v=636529499733900000',
         alt: 'Ảnh bìa Sleeping Dogs phiên bản Xbox 360',
         icon: '🐉',
-        badges: ['IPA + Data', 'Action', 'Open world'],
+        badges: ['IPA + Data', 'Hành động', 'Thế giới mở'],
         summary: 'Khám phá Hong Kong trong vai Wei Shen, cảnh sát chìm tìm cách triệt phá Hội Tam Hoàng từ bên trong. Kết hợp võ thuật, đấu súng, rượt đuổi và khám phá thành phố thế giới mở.',
         supplemental: 'Nguồn game: MiaoLT. Khả năng tương thích và hiệu năng của bản port chưa được xác nhận.',
         actions: [
@@ -2247,7 +2247,7 @@
     function localizedItem(item) {
       if (currentLanguage !== 'en') return item;
       const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
-      if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility' }[b] || b));
+      if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility','Hành động':'Action','Thế giới mở':'Open world' }[b] || b));
       if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS').replace(/^Tải Việt hoá \+ BLV tiếng Việt/,'Download Vietnamese localization + commentary') }));
       if (item.img) copy.alt = item.title + ' cover image';
       const phraseMap = [
