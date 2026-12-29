@@ -2233,7 +2233,7 @@
       const en = currentLanguage === 'en';
       const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
       if (en) {
-        document.querySelector('#notice-banner span:nth-of-type(2)')?.replaceChildren(document.createTextNode('Game port guides, reviews, and updates — follow '), Object.assign(document.createElement('a'), { href:'https://t.me/gameport_ios', textContent:'Telegram' }), document.createTextNode(' for announcements.'));
+        document.querySelector('#notice-banner span:nth-of-type(2)')?.replaceChildren(document.createTextNode('Game port guides, reviews, and updates — follow '), Object.assign(document.createElement('a'), { href:'https://t.me/Duc_Nguyen82', textContent:'Telegram', target:'_blank', rel:'noopener noreferrer' }), document.createTextNode(' for announcements.'));
         set('#huong-dan .section-head h2','🛠 Installation guide');
         const guide = document.querySelector('#huong-dan-ipa summary'); if (guide) guide.textContent = 'HOW TO INSTALL AN IPA GAME ON iOS (7 steps)';
         const note = document.querySelector('.guide-note'); if (note) note.innerHTML = 'The direct, computer-free installation method below requires <strong>iOS 27 or later</strong> and Wi-Fi. For <strong>iOS 17.4–26.x</strong>, see the original guide for compatibility details; pairing files and a computer may be required.';
@@ -2875,21 +2875,6 @@
         commandField.focus();
         commandField.select();
         copyStatus.textContent = currentLanguage === 'en' ? 'Press and hold the selected command, then choose Copy.' : 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
-      }
-    });
-
-    // Keep the translated guide's recreated copy button functional.
-    document.addEventListener('click', async event => {
-      if (!event.target.closest('#copy-ipa-command')) return;
-      const field = document.getElementById('ipa-command');
-      const status = document.getElementById('copy-ipa-status');
-      if (!field || !status) return;
-      try {
-        await navigator.clipboard.writeText(field.value);
-        status.textContent = currentLanguage === 'en' ? '✓ Copied. Open a-Shell and paste the command.' : '✓ Đã sao chép. Mở a-Shell để dán câu lệnh.';
-      } catch {
-        field.focus(); field.select();
-        status.textContent = currentLanguage === 'en' ? 'Press and hold the selected command, then choose Copy.' : 'Nhấn giữ phần lệnh đã chọn rồi chọn Sao chép.';
       }
     });
 
