@@ -2162,6 +2162,100 @@
         noInfo:'No additional information is available for this game.', warning:'⚠ Note: ', language:'🌐 En',
         languageTitle:'Change language', support:'☕ Support' }
     };
+    const genreEn = { 'Đối kháng':'Fighting','Nhập vai':'RPG','Phiêu lưu':'Adventure','Hành động':'Action','Thể thao':'Sports','Thế giới mở':'Open world','Kinh dị':'Horror','Bắn súng':'Shooter','Đua xe':'Racing','MOBA':'MOBA','Tiện ích':'Utilities' };
+    const textEn = {
+      'ufc-undisputed-3':'An MMA fighting game featuring UFC and PRIDE bouts. Create a fighter, train, and progress through Career Mode, with more than 150 fighters and a distinct set of PRIDE rules.',
+      'pokemon-legends-za':'Return to Lumiose City, where people and Pokémon take part in an urban redevelopment plan. Explore the city and compete in real-time battles at the Z-A Battle Club.',
+      'jujutsu-kaisen-cursed-clash':'A 2-vs-2 action fighter based on Jujutsu Kaisen. Pair sorcerers or cursed spirits, coordinate cursed techniques, and power up during battle.',
+      'super-mario-odyssey':'Mario travels across kingdoms to rescue Peach. Cappy lets Mario borrow the abilities of different characters and creatures as you explore, collect Power Moons, and travel aboard the Odyssey.',
+      'hollow-knight-silksong-sea-of-sorrow':'An action adventure in the vast world of Pharloom. Play as Hornet and explore the challenging Sea of Sorrow expansion.',
+      'ori-and-the-blind-forest-definitive-edition':'A platforming adventure with painterly visuals and an emotional story.',
+      'pokemon-legends-arceus':'Join the Galaxy Team Survey Corps and explore ancient Hisui to document Pokémon. Observe, sneak up on, and catch Pokémon in the field before entering battles.',
+      'ao-tennis-2':'A tennis simulation featuring a career mode and the Australian Open.',
+      'red-dead-redemption-appstore':'Follow John Marston across the frontier and Mexico as he tracks down former gang members to protect his family. This open-world adventure features shootouts, horseback riding, hunting, and frontier activities.',
+      'batman-arkham-city':'Batman faces gangs and villains in Arkham City, a vast prison district built in Gotham. Investigate clues, traverse rooftops, and combine combat with the Dark Knight’s skills.',
+      'persona-4-golden':'In Inaba, mysterious murders connected to the Midnight Channel draw a group of students into a world beyond the TV screen. Investigate through RPG battles while building friendships and experiencing school life.',
+      'little-nightmares-ii':'Play as Mono, a boy trapped in a world distorted by a distant tower’s signal. Team up with Six, solve puzzles, and uncover the secrets of the Signal Tower.',
+      'stray':'A lost cat searches for a way home through the neon alleys of an abandoned cyberpunk city inhabited by robots. Climb, evade danger, meet residents, and follow clues to the city’s mystery.',
+      'dead-cells':'An action platformer blending roguelite and Metroidvania elements. Explore a changing castle, fight at high speed, and unlock permanent upgrades; each run offers new routes and builds.',
+      'assassins-creed-4':'Play as Edward Kenway, a pirate captain in the Caribbean during the Golden Age of Piracy. Sail, explore islands and cities, hunt treasure, and get drawn into the conflict between Assassins and Templars.',
+      'crysis-remastered':'A rescue mission on the Lingshan Islands turns into a battle against alien forces. Use the Nanosuit’s speed, strength, armor, and stealth modes to adapt in open-ended combat.',
+      'dragon-ball-z-kakarot':'Relive Dragon Ball Z through Goku’s journey. Fight familiar rivals, explore wide battlefields, and take part in activities such as flying, fishing, eating, and training.',
+      'super-mario-galaxy':'Travel through space and explore imaginative planets alongside Mario.',
+      'my-hero-academia':'An action fighting game based on the My Hero Academia anime.',
+      'prince-of-persia-lost-crown':'A side-scrolling action adventure with combat and time-control abilities.',
+      'mirrors-edge':'High-speed first-person parkour action.',
+      'demon-slayer-hinokami-chronicles-2':'An anime fighting game. Continue Tanjiro’s demon-slaying journey alongside the Hashira, with an expanded set of techniques.',
+      'fifa-22':'Football action with realistic movement. Build your dream squad and compete across a range of tournaments.',
+      'naruto-storm-4-road-to-boruto':'An action fighter set in the Naruto world, extending the story with Boruto and a new generation of ninja.',
+      'demon-slayer-hinokami-chronicles':'An action fighting game set in the world of Kimetsu no Yaiba.',
+      'db-sparking-zero':'A Dragon Ball fighting game featuring a large character roster and fast-paced battles.',
+      'naruto-storm-3':'Follow Naruto through the Fourth Great Ninja War, combining ninjutsu with team support attacks to turn the tide of battle.',
+      'gta-5':'Explore Los Santos through the stories of Michael, Franklin, and Trevor, three characters drawn into major heists.',
+      'lego-star-wars-skywalker-saga':'Play through all nine Star Wars films with lightsaber duels, piloting, and LEGO-style puzzles.',
+      'lego-2k-drive':'Build LEGO vehicles and race across an open world, switching between street cars, off-road vehicles, and boats.',
+      'attack-on-titan-2':'Join the Survey Corps, use omni-directional mobility gear, and fight the Titans.',
+      'dragon-ball-xenoverse-2':'Create your own warrior, learn from mentors, and help Trunks repair altered events in Dragon Ball history.',
+      'vnhax-pubg-mobile':'A third-party modified menu for PUBG Mobile on iOS.',
+      'delta-phot-alpha':'A modified IPA build of Delta Force Mobile with a DNS profile. Tap with three fingers to open the menu. This is an unofficial third-party build.',
+      'lien-quan-hack-menu':'Arena of Valor is a 5v5 MOBA: choose a hero, coordinate with teammates, contest objectives, and destroy the enemy core. The image and IPA here are an unofficial third-party mod.',
+      'get-more-ram':'An IPA installation file for iPhone and iPad.',
+      'youtube-plus':'YouTube Plus is an IPA app for iPhone and iPad.',
+      'filza-ios-27':'FilzaJailed27 is a file manager IPA for compatible iOS 17–27.2.1 devices.'
+    };
+    function localizedItem(item) {
+      if (currentLanguage !== 'en') return item;
+      const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
+      if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility' }[b] || b));
+      if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS') }));
+      if (item.id === 'ufc-undisputed-3') copy.supplemental = 'The Gofile link contains two files: UFC-U3-IOS.ipa (39.9 MB) and UFC Undisputed 3 (USA).iso (7.8 GB). Compatibility and performance of this port have not been verified.';
+      if (item.id === 'db-sparking-zero') copy.info = '<strong>How to use the save and game files:</strong><br>Step 1: Extract the save file and place it in the Save folder.<br>Step 2: Create a Game folder and place the game file inside (do not extract it).';
+      if (item.id === 'delta-phot-alpha') { copy.info = '<strong>How to play:</strong> Download the DNS profile → open Settings → General → VPN &amp; Device Management to install the profile → launch the game.'; copy.list = ['Download the IPA and DNS profile.','Install the DNS profile in iOS Settings.','Open the game and tap with three fingers to open its menu.']; copy.warning = 'This is an unofficial modified build. The DNS profile does not guarantee protection from account bans. The third-party profile may collect device information, lists an expiry date of Dec 22, 2026, and may require a password to remove.'; }
+      if (item.id === 'lien-quan-hack-menu') copy.warning = '“Antiban” is a claim made by the mod and does not guarantee protection from account bans. Modified builds may violate the game’s terms, cause errors, or affect your account or device. Consider the risks and avoid using your main account.';
+      return copy;
+    }
+    function applyWholePageLanguage() {
+      const en = currentLanguage === 'en';
+      const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+      if (en) {
+        document.querySelector('#notice-banner span:nth-of-type(2)')?.replaceChildren(document.createTextNode('Game port guides, reviews, and updates — follow '), Object.assign(document.createElement('a'), { href:'https://t.me/gameport_ios', textContent:'Telegram' }), document.createTextNode(' for announcements.'));
+        set('#huong-dan .section-head h2','🛠 Installation guide');
+        const guide = document.querySelector('#huong-dan-ipa summary'); if (guide) guide.textContent = 'HOW TO INSTALL AN IPA GAME ON iOS (7 steps)';
+        const note = document.querySelector('.guide-note'); if (note) note.innerHTML = 'The direct, computer-free installation method below requires <strong>iOS 27 or later</strong> and Wi-Fi. For <strong>iOS 17.4–26.x</strong>, see the original guide for compatibility details; pairing files and a computer may be required.';
+        const steps = document.querySelectorAll('.timeline li');
+        const stepText = [
+          '<strong>Prepare</strong><br>Install <a href="https://apps.apple.com/app/a-shell-mini/id1543537943" rel="noopener noreferrer">a-Shell mini</a> (or a-Shell) and WireGuard from the App Store. Download the <a href="https://sideinstaller.net/loopback" rel="noopener noreferrer">Loopback configuration</a>, open WireGuard, tap <strong>+</strong> → create from file, then select <code>Loopback.conf</code>.',
+          '<strong>Enable Developer Mode</strong><br>Go to Settings → Privacy &amp; Security → Developer Mode, turn it on, and restart. If the option is not visible, wait until siboot requests pairing.',
+          '<strong>Install SideInstaller</strong><br>Enable Loopback in WireGuard, open a-Shell mini, paste the command, and press Return:',
+          '<strong>Pair once</strong><br>Tap Start pairing. A picture-in-picture window displays a code. Go to Settings → Privacy &amp; Security → Developer Mode → Pair with siboot; enter your device passcode and the six-digit code. Return to a-Shell after pairing.',
+          '<strong>Sign in and trust the account</strong><br>Enter your email, password, and Apple Account verification code. Go to Settings → General → VPN &amp; Device Management and trust the account. Keep a-Shell open while siboot is running.',
+          '<strong>Install SideStore</strong><br>Keep Loopback enabled, open SideInstaller, sign in with your Apple Account, and choose Install SideStore or Install SideStore + LiveContainer. Download SideInstaller only from the <a href="https://sideinstaller.net/" rel="noopener noreferrer">official website</a> or the author’s <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">GitHub</a>.',
+          '<strong>Install a game</strong><br>Download the game IPA to the Files app. In SideStore, tap <strong>+</strong> in My Apps to select and install the IPA. For games with separate data files, download the data and follow that game’s instructions. Check My Apps and refresh before the expiry date.'
+        ];
+        steps.forEach((li,i) => { if (stepText[i]) { const code = li.querySelector('.code-wrap'); const status = li.querySelector('.copy-status'); li.innerHTML = stepText[i]; if (code) li.append(code); if (status) li.append(status); } });
+        const codeHead = document.querySelector('.code-head span'); if (codeHead) codeHead.textContent = 'siboot install command';
+        const copyBtn = document.getElementById('copy-ipa-command'); if (copyBtn) copyBtn.textContent = 'Copy';
+        const guideFoot = document.querySelector('#huong-dan-ipa .guide-body > p:last-child'); if (guideFoot) guideFoot.innerHTML = 'For iOS 26.4–26.x, the author requires a remote pairing file; iOS 17.4–26.3 requires a pairing file created with a computer. See the <a href="https://github.com/FrizzleM/SideInstaller" rel="noopener noreferrer">original guide and compatibility notes</a> for details.';
+        const panels = document.querySelectorAll('#lien-he .panel');
+        if (panels[0]) panels[0].querySelector('h3').textContent = 'Contact & Community';
+        if (panels[0]) { const links = panels[0].querySelectorAll('a'); if(links[1]) links[1].textContent='Telegram · Report issues & get help'; if(links[2]) links[2].textContent='TikTok · @gameport_ios'; }
+        if (panels[1]) { panels[1].querySelector('h3').textContent='Buy a coffee, support the project ☕'; panels[1].querySelector('p').textContent='A coffee helps keep the project going and brings more useful things to the community.'; panels[1].querySelector('img').alt='Techcombank QR code for coffee support'; panels[1].querySelector('a[download]').textContent='Save QR image ↓'; }
+        document.querySelectorAll('.supporter-list h4').forEach(h => h.textContent='Supporters');
+        const reasons = ['Website support','Bought a coffee','Wishing you good health!','Website support','Bought a coffee'];
+        document.querySelectorAll('.supporter-list li span').forEach((el,i) => { const amount = el.textContent.split('·')[0].trim(); el.textContent = amount+' · '+(reasons[i%reasons.length]||'Support'); });
+        const footerLinks = document.querySelectorAll('.foot-links a'); ['Library','Guide','Report an issue','Zalo','TikTok'].forEach((v,i)=>{if(footerLinks[i]) footerLinks[i].textContent=v;});
+        const sm = document.querySelector('#support-modal .modal-body'); if(sm){sm.querySelector('h3').textContent='Buy a coffee, support the project ☕'; sm.querySelector('p').textContent='Thank you for being part of the community ♡'; sm.querySelector('img').alt='Techcombank QR code for coffee support'; sm.querySelector('a[download]').textContent='Save QR image ↓';}
+        document.querySelectorAll('#detail-modal .modal-close').forEach(el=>el.setAttribute('aria-label','Close'));
+      } else {
+        // Restore original Vietnamese copy on language switch.
+        location.reload();
+        return;
+      }
+      document.getElementById('copy-ipa-command')?.setAttribute('aria-label', en ? 'Copy install command' : 'Sao chép lệnh cài đặt');
+      const sound = document.getElementById('ui-sound-toggle'); if(sound){sound.title=en?'Toggle interface sound effects':'Bật/tắt hiệu ứng âm thanh'; sound.setAttribute('aria-label', sound.title);}
+      const music = document.getElementById('music-toggle'); if(music) music.title=en?'Play or pause background music':'Phát hoặc tạm dừng nhạc nền';
+      const searchClear = document.getElementById('search-clear'); if(searchClear) searchClear.setAttribute('aria-label',en?'Clear search':'Xóa tìm kiếm');
+    }
     function applyLanguage(lang) {
       currentLanguage = lang === 'en' ? 'en' : 'vi';
       localStorage.setItem('gpLanguage', currentLanguage);
@@ -2185,6 +2279,7 @@
       document.getElementById('featured-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Most downloaded games' : 'Game nổi bật theo lượt tải');
       const genreLabel = tagChips.querySelector('.chip-label');
       if (genreLabel) genreLabel.textContent = t.genre;
+      tagChips.querySelectorAll('.chip[data-genre]').forEach(c => c.textContent = currentLanguage === 'en' ? (c.dataset.genre === 'Tất cả' ? 'All' : genreEn[c.dataset.genre] || c.dataset.genre) : c.dataset.genre);
       document.querySelector('.top-nav')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Main navigation' : 'Điều hướng chính');
       document.querySelector('.toolbar')?.setAttribute('aria-label', currentLanguage === 'en' ? 'Library filters' : 'Bộ lọc thư viện');
       document.querySelector('.support-btn').textContent = t.support;
@@ -2197,6 +2292,7 @@
       document.querySelector('#detail-downloads .modal-desc').textContent = t.filesDesc;
       document.querySelector('#support-modal .modal-close').setAttribute('aria-label', currentLanguage === 'en' ? 'Close' : 'Đóng');
       document.getElementById('support-btn').title = t.support.replace('☕ ','');
+      applyWholePageLanguage();
       render();
       const item = ITEMS.find(i => i.id === modal.dataset.itemId);
       if (item) openModal(item, false);
@@ -2208,16 +2304,18 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip' + (g === 'Tất cả' ? ' active' : '');
-      btn.textContent = g;
+      btn.dataset.genre = g;
+      btn.textContent = currentLanguage === 'en' ? (g === 'Tất cả' ? 'All' : genreEn[g] || g) : g;
       btn.addEventListener('click', () => {
         activeGenre = g;
-        tagChips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.textContent === g));
+        tagChips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.genre === g));
         render();
       });
       tagChips.append(btn);
     });
 
-    function createCard(item) {
+    function createCard(sourceItem) {
+      const item = localizedItem(sourceItem);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'card';
@@ -2271,7 +2369,7 @@
       body.append(meta);
 
       btn.append(media, body);
-      btn.addEventListener('click', () => openModal(item));
+      btn.addEventListener('click', () => openModal(sourceItem));
       return btn;
     }
 
@@ -2464,7 +2562,7 @@
         const counts = await Promise.all(actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
         if (target.isConnected) target.textContent = counts.reduce((sum, count) => sum + count, 0).toLocaleString('vi-VN');
       } catch {
-        if (target.isConnected) target.textContent = 'Cần bật bộ đếm công khai';
+        if (target.isConnected) target.textContent = currentLanguage === 'en' ? 'Public counter access is required' : 'Cần bật bộ đếm công khai';
       }
     }
 
@@ -2485,7 +2583,8 @@
       return a;
     }
 
-    function openModal(item, playSound = true) {
+    function openModal(sourceItem, playSound = true) {
+      const item = localizedItem(sourceItem);
       if (playSound) playUiSound('click');
       modal.dataset.itemId = item.id;
       modalCover.innerHTML = '';
@@ -2600,9 +2699,9 @@
         const row = document.createElement('div');
         const dt = document.createElement('dt');
         const dd = document.createElement('dd');
-        dt.textContent = 'Lượt bấm tải';
-        dd.textContent = 'Đang tải số liệu…';
-        dd.title = 'Tổng lượt nhấn nút tải IPA và Data; không xác nhận tệp đã tải hoàn tất.';
+        dt.textContent = currentLanguage === 'en' ? 'Download clicks' : 'Lượt bấm tải';
+        dd.textContent = currentLanguage === 'en' ? 'Loading count…' : 'Đang tải số liệu…';
+        dd.title = currentLanguage === 'en' ? 'Total clicks on IPA and Data download buttons; this does not confirm a completed download.' : 'Tổng lượt nhấn nút tải IPA và Data; không xác nhận tệp đã tải hoàn tất.';
         row.append(dt, dd);
         details.append(row);
         downloadCountTarget = dd;
@@ -2611,7 +2710,7 @@
       if (downloadCountTarget) showDownloadClickCount(item, downloadCountTarget);
       const compatibilityTitle = document.createElement('h3');
       compatibilityTitle.className = 'detail-subhead';
-      compatibilityTitle.textContent = 'TƯƠNG THÍCH & TRẢI NGHIỆM';
+      compatibilityTitle.textContent = currentLanguage === 'en' ? 'COMPATIBILITY & EXPERIENCE' : 'TƯƠNG THÍCH & TRẢI NGHIỆM';
       const compatibilityDetails = document.createElement('dl');
       compatibility.forEach(([label, value]) => {
         const row = document.createElement('div');
@@ -2625,12 +2724,16 @@
       compatibilityTitle.hidden = compatibility.length === 0;
       compatibilityDetails.hidden = compatibility.length === 0;
       modalInfo.append(compatibilityTitle, compatibilityDetails);
+      const reportLabels = currentLanguage === 'en' ? ['Category','Genre','File size','Download files','Game version','Information updated','Link status','Size source','Original platform','Details'] : ['Danh mục','Thể loại','Dung lượng','Số lượng file tải','Phiên bản game','Cập nhật thông tin','Tình trạng liên kết','Nguồn dung lượng','Nền tảng bản gốc','Chi tiết'];
+      facts.forEach((fact, index) => { if (reportLabels[index]) fact[0] = reportLabels[index]; });
+      const compatLabels = currentLanguage === 'en' ? ['iOS version','Tested device','Tested Apple chip','Network','Controller','Performance','Known issues'] : ['Phiên bản iOS','Thiết bị đã thử','Chip Apple đã thử','Mạng','Tay cầm','Hiệu năng','Lỗi đã biết'];
+      compatibility.forEach((fact, index) => { if (compatLabels[index]) fact[0] = compatLabels[index]; });
       const report = document.createElement('a');
       report.className = 'btn btn-secondary detail-report';
       report.href = 'https://t.me/Duc_Nguyen82?text=' + encodeURIComponent('Báo lỗi game: ' + item.title + ' — ');
       report.target = '_blank';
       report.rel = 'noopener noreferrer';
-      report.textContent = 'Báo link lỗi / game không chạy';
+      report.textContent = currentLanguage === 'en' ? 'Report a broken link / game issue' : 'Báo link lỗi / game không chạy';
       modalInfo.append(report);
 
       detailGalleryGrid.innerHTML = '';
@@ -2654,13 +2757,13 @@
           downloadEventTitle: 'Lượt bấm tải · ' + item.title + ' · ' + act.label
         }));
       });
-      detailDownloadsTab.textContent = 'Tải xuống (' + actions.length + ')';
+      detailDownloadsTab.textContent = (currentLanguage === 'en' ? 'Downloads (' : 'Tải xuống (') + actions.length + ')';
       if (actions.length) {
         const hasIpa = actions.some(act => /ipa/i.test(act.label));
         const hasData = actions.some(act => /data/i.test(act.label));
         if (hasIpa && hasData) {
           modalPrimaryAction.href = '#detail-downloads';
-          modalPrimaryAction.textContent = 'Xem các file tải';
+          modalPrimaryAction.textContent = currentLanguage === 'en' ? 'View download files' : 'Xem các file tải';
           modalPrimaryAction.rel = '';
           modalPrimaryAction.removeAttribute('target');
           modalPrimaryAction.onclick = event => {
@@ -2684,16 +2787,16 @@
       const shareBtn = document.createElement('button');
       shareBtn.type = 'button';
       shareBtn.className = 'btn btn-secondary';
-      shareBtn.textContent = 'Sao chép link game này';
+      shareBtn.textContent = currentLanguage === 'en' ? 'Copy game link' : 'Sao chép link game này';
       shareBtn.addEventListener('click', async () => {
         const url = location.origin + location.pathname + '#' + item.id;
         try {
           await navigator.clipboard.writeText(url);
-          shareBtn.textContent = '✓ Đã sao chép link!';
+          shareBtn.textContent = currentLanguage === 'en' ? '✓ Link copied!' : '✓ Đã sao chép link!';
         } catch {
           shareBtn.textContent = url;
         }
-        setTimeout(() => { shareBtn.textContent = 'Sao chép link game này'; }, 2200);
+        setTimeout(() => { shareBtn.textContent = currentLanguage === 'en' ? 'Copy game link' : 'Sao chép link game này'; }, 2200);
       });
       modalActions.append(shareBtn);
 
