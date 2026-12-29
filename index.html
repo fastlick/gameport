@@ -2208,6 +2208,21 @@
       const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
       if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility' }[b] || b));
       if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: a.label.replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS') }));
+      if (item.img) copy.alt = item.title + ' cover image';
+      const phraseMap = [
+        ['Người đánh giá báo game chạy tốt; không nêu FPS.','A reviewer reported that the game runs well; no FPS was specified.'],
+        ['Người đánh giá báo chạy mượt ở 60 FPS.','A reviewer reported smooth performance at 60 FPS.'],
+        ['Người đánh giá báo 30 FPS ổn định, không quá nóng hoặc crash.','A reviewer reported stable 30 FPS without excessive heat or crashes.'],
+        ['Một người đánh giá báo game rất lag và không chơi được; không nêu thiết bị.','One reviewer reported severe lag that made the game unplayable; no device was specified.'],
+        ['review cộng đồng iOSPorting','iOSPorting community review'],
+        ['chip của iPhone 12','the iPhone 12 chip'],
+        ['model thiết bị không được nêu','device model not specified']
+      ];
+      for (const key of ['testedOn','testedChip','performance','knownIssues','linkStatus','updatedAt']) {
+        if (typeof copy[key] === 'string') for (const [vi,en] of phraseMap) copy[key] = copy[key].replaceAll(vi,en);
+      }
+      if (typeof copy.testedOn === 'string') copy.testedOn = copy.testedOn.replace(' — ', ' — ');
+
       if (item.id === 'ufc-undisputed-3') copy.supplemental = 'The Gofile link contains two files: UFC-U3-IOS.ipa (39.9 MB) and UFC Undisputed 3 (USA).iso (7.8 GB). Compatibility and performance of this port have not been verified.';
       if (item.id === 'db-sparking-zero') copy.info = '<strong>How to use the save and game files:</strong><br>Step 1: Extract the save file and place it in the Save folder.<br>Step 2: Create a Game folder and place the game file inside (do not extract it).';
       if (item.id === 'delta-phot-alpha') { copy.info = '<strong>How to play:</strong> Download the DNS profile → open Settings → General → VPN &amp; Device Management to install the profile → launch the game.'; copy.list = ['Download the IPA and DNS profile.','Install the DNS profile in iOS Settings.','Open the game and tap with three fingers to open its menu.']; copy.warning = 'This is an unofficial modified build. The DNS profile does not guarantee protection from account bans. The third-party profile may collect device information, lists an expiry date of Dec 22, 2026, and may require a password to remove.'; }
@@ -2560,7 +2575,7 @@
       target.textContent = currentLanguage === 'en' ? 'Loading count…' : 'Đang tải số liệu…';
       try {
         const counts = await Promise.all(actions.map((act, index) => readDownloadClickCount(downloadEventPath(item, act, index))));
-        if (target.isConnected) target.textContent = counts.reduce((sum, count) => sum + count, 0).toLocaleString('vi-VN');
+        if (target.isConnected) target.textContent = counts.reduce((sum, count) => sum + count, 0).toLocaleString(currentLanguage === 'en' ? 'en-US' : 'vi-VN');
       } catch {
         if (target.isConnected) target.textContent = currentLanguage === 'en' ? 'Public counter access is required' : 'Cần bật bộ đếm công khai';
       }
