@@ -21,6 +21,9 @@ function publicPage(source) {
     strip('    // Support Modal', "    document.addEventListener('keydown'", 'supportModal', '\n');
     strip('        if (panels[1])', '        const footerLinks', 'supporter-list');
     html = html.replace('class="footer-grid" id="lien-he"', 'class="footer-grid" id="lien-he" style="grid-template-columns:1fr"')
+      // The storefront sets up keyboard shortcuts and a MutationObserver per dialog.
+      // The support dialog has been removed from this static build.
+      .replace(/,\s*byId\(['"]support-modal['"]\)(?=\s*\])/g, '')
       .replace(" || control.id === 'support-btn'", '')
       .replace(/, support:'☕ (?:Support|Ủng hộ)'/g, '')
       .split('\n').filter(line => !/<!-- LIÊN HỆ & ỦNG HỘ -->|id="support-btn"|supportModal|document\..*['"]#?\.?support-(btn|modal)/.test(line)).join('\n');
@@ -40,7 +43,7 @@ function publicPage(source) {
     throw Error('Private content or unsupported download');
   }
   // Parse only. Never execute repository scripts on the server.
-  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) new Script(js);
+  for (const [, js] of html.matchAll(/<script(?:\s+id="[^"]+")?>([\s\S]*?)<\/script>/gi)) new Script(js);
   return html;
 }
 module.exports = { publicPage };
