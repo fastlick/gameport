@@ -8,16 +8,18 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: add-game-${{ github.repository }}
-  cancel-in-progress: false
-
 jobs:
   add-game:
+    concurrency:
+      group: add-game-${{ github.repository }}
+      cancel-in-progress: false
     if: contains(github.event.issue.labels.*.name, 'add-game') && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
+    outputs:
+      video_sha: ${{ steps.add.outputs.video_sha }}
     steps:
       - name: Validate and add game to website
+        id: add
         uses: actions/github-script@v7
         with:
           script: |
@@ -69,10 +71,20 @@ jobs:
             const insertAt = start + "const ITEMS = [".length;
             const entry = "\n      " + JSON.stringify(game, null, 2).replace(/\n/g, "\n      ") + ",";
             const updated = html.slice(0, insertAt) + entry + html.slice(insertAt);
-            await github.rest.repos.createOrUpdateFileContents({
+            const saved = await github.rest.repos.createOrUpdateFileContents({
               ...context.repo, path: "index.html", message: "Add " + title + " to game list",
               content: Buffer.from(updated).toString("base64"), sha: response.data.sha,
               branch: context.payload.repository.default_branch
             });
+            core.setOutput("video_sha", saved.data.commit.sha);
             await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: "Đã thêm **" + title + "** vào danh sách trên website." });
             await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: "closed" });
+
+  video:
+    needs: add-game
+    if: ${{ always() && !cancelled() && needs.add-game.outputs.video_sha != '' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gameport-video.yml
+    with:
+      issue_commit: ${{ needs.add-game.outputs.video_sha }}

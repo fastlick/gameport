@@ -1,0 +1,109 @@
+name: GamePort Video
+on:
+  push:
+    branches: [main]
+    paths: [index.html, ".github/workflows/gameport-video.yml", "tools/video/**"]
+  workflow_call:
+    inputs:
+      issue_commit:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      game_id:
+        description: "ID game sau dấu # trong link chi tiết"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.issue_commit || github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/video
+            index.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Read prior catalogue for the exact push or issue commit
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          SAVED: ${{ inputs.issue_commit }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$SAVED" ]]; then
+            BEFORE=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SAVED" --jq '.parents[0].sha')
+          fi
+          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$BEFORE" > "$RUNNER_TEMP/previous.html"
+          echo "BASELINE=$RUNNER_TEMP/previous.html" >> "$GITHUB_ENV"
+      - name: Test parser and list new game IDs
+        id: plan
+        working-directory: tools/video
+        env:
+          GAME_ID: ${{ inputs.game_id }}
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-fund --no-audit
+          node --test test.mjs
+          ids=$(node catalog.mjs)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "GamePort Video • $ids" >> "$GITHUB_STEP_SUMMARY"
+
+  video:
+    needs: detect
+    if: needs.detect.outputs.ids != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        game: ${{ fromJSON(needs.detect.outputs.ids) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.issue_commit || github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/video
+            index.html
+            avatar.webp
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Prepare renderer
+        working-directory: tools/video
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy
+          /usr/bin/python3 -c 'import numpy, scipy'
+          npm ci --ignore-scripts --no-fund --no-audit
+      - name: Render and verify vertical MP4
+        working-directory: tools/video
+        env:
+          GAME_ID: ${{ matrix.game }}
+          MUSIC_PYTHON: /usr/bin/python3
+        run: node render.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: GamePort-${{ matrix.game }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tools/video/out/*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

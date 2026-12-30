@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css"><script src="gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060716;color:#f8fbff;font:800 56px/1.24 'Be Vietnam Pro',sans-serif}
+main{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 10% 74%,#153278,transparent 52%),radial-gradient(ellipse at 100% 38%,#292061,transparent 60%),#060716}
+#sky{position:absolute;inset:-300px;background:radial-gradient(#9ce4ff66 1.6px,transparent 2px) 0 0/51px 51px;opacity:.45}
+#glow{position:absolute;inset:220px 0;background:radial-gradient(ellipse,#00e5a836,transparent 67%)}
+#rings{position:absolute;top:865px;left:540px}
+#rings i{position:absolute;border:2px solid #71fff86b;border-radius:100%}
+header{position:absolute;top:142px;left:88px;right:88px;display:flex;align-items:center;gap:20px;font:700 55px 'Space Grotesk';letter-spacing:-3px}
+header img{width:98px;border-radius:29px;border:2px solid #989dff}
+b{color:#38ffc3}header small{margin-left:auto;font-size:33px;letter-spacing:4px}
+section{position:absolute;inset:278px 88px 324px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#pad{width:575px;height:368px;margin-bottom:54px}
+h1,h2,p{margin:0;overflow-wrap:anywhere;text-wrap:balance}
+h1{letter-spacing:-.055em;font-size:119px;line-height:1.16;max-width:100%}
+h2{font-size:72px;letter-spacing:-3px}
+#genre{font-size:43px;background:#38ffc3;color:#06182d;padding:19px 48px;border-radius:100px;margin-top:57px;max-width:100%;overflow-wrap:anywhere}
+#story,#spec{align-items:stretch;text-align:left}
+#story p{font-size:73px;line-height:1.32;letter-spacing:-.034em}
+.label{color:#38ffc3;font-size:41px;letter-spacing:2px;margin-bottom:42px}
+#spec h2{margin-bottom:65px}
+.row{padding:29px 0;border-top:2px solid #697496;font-size:61px;letter-spacing:-2px;overflow-wrap:anywhere}
+.row small{display:block;color:#c5c4ff;font-size:34px;margin-bottom:9px;letter-spacing:0}
+#qr{width:506px;height:506px;border-radius:40px;image-rendering:pixelated}
+#end h2{font:700 141px 'Space Grotesk';letter-spacing:-10px;margin:36px 0 10px}
+#end p{font-size:48px;font-weight:600}
+#address{font:700 50px 'Space Grotesk';letter-spacing:-2px;margin-top:60px;background:#38ffc3;color:#06172b;border-radius:90px;padding:31px 48px}
+footer{position:absolute;bottom:199px;left:88px;right:88px;display:flex;align-items:center;gap:40px;color:#c2d4f8;font:700 36px 'Space Grotesk'}
+#rail{height:7px;flex:1;background:#9aa4f953}
+#progress{height:100%;background:#38ffc3;transform-origin:left}
+</style></head><body>
+<main data-composition-id="gameport" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+<div id="sky"></div><div id="glow"></div><div id="rings"></div>
+<header><img src="avatar.webp" alt=""><span>Game<b>Port</b></span><small>iOS</small></header>
+<section id="hero">
+<svg id="pad" viewBox="0 0 500 320" fill="none" stroke-linejoin="round">
+<defs><linearGradient id="neon" x2="0.8" y2="1"><stop stop-color="#9facff"/><stop offset="1" stop-color="#23ffbc"/></linearGradient></defs>
+<path fill="#101032" stroke="url(#neon)" stroke-width="10" d="M104 50Q138 28 181 53Q250 70 319 53Q382 22 416 78Q455 154 470 247C478 306 426 314 397 280L340 219H160L103 280C74 314 22 306 30 247Q45 154 84 78Z"/>
+<path stroke="#b9bbff" stroke-linecap="round" stroke-width="19" d="M112 138H176M144 106V170"/>
+<g fill="#32ffc4"><circle cx="356" cy="102" r="14"/><circle cx="356" cy="171" r="14"/><circle cx="321" cy="136" r="14"/><circle cx="391" cy="136" r="14"/></g>
+<path stroke="#9faeff" stroke-width="9" d="M214 176h26m20 0h26"/></svg>
+<h1></h1><div id="genre"></div></section>
+<section id="story"><div class="label">GIỚI THIỆU GAME</div><p></p></section>
+<section id="spec"><h2>Thông tin <b>game</b></h2><div id="rows"></div></section>
+<section id="end"><img id="qr" src="link.png" alt="QR"><h2>Game<b>Port</b></h2><p>Quét mã để xem game</p><div id="address">fastlick.github.io/gameport/</div></section>
+<footer><span>@gameport_ios</span><div id="rail"><div id="progress"></div></div></footer>
+</main>
+<script>
+const game=__GAME_JSON__;
+const get=s=>document.querySelector(s);
+get('h1').textContent=game.title;
+get('#genre').textContent=game.genre;
+get('#story p').textContent=game.summary;
+for(const [name,value] of game.info){
+ const el=document.createElement('div'), key=document.createElement('small');
+ el.className='row'; key.textContent=name; el.append(key,document.createTextNode(value));
+ get('#rows').append(el);
+}
+function fit(){
+ for(const [selector,limit,initial] of [['h1',588,119],['#story p',955,73],['#rows',1030,61]]){
+  const el=get(selector);
+  for(let n=initial;n>26;n-=2){
+   if(selector==='#rows') el.querySelectorAll('.row').forEach(row=>row.style.fontSize=n+'px');
+   else el.style.fontSize=n+'px';
+   if(el.scrollHeight<=limit && el.scrollWidth<=905) break;
+  }
+ }
+}
+fit();document.fonts.ready.then(fit);
+for(let i=0;i<12;i++){
+ const ring=document.createElement('i'),w=1330+i*86,h=660+i*48;
+ ring.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(-w/2)+'px;top:'+(-h/2)+'px;transform:rotate('+(-34+i*2)+'deg);opacity:'+(1-i*.068);
+ get('#rings').append(ring);
+}
+const tl=gsap.timeline({paused:true});window.__timelines={gameport:tl};
+tl.to('#sky',{y:300,x:-180,duration:16,ease:'none'},0)
+.to('#progress',{scaleX:1,duration:16,startAt:{scaleX:0},ease:'none'},0)
+.to('#rings',{rotation:110,duration:16,ease:'none'},0)
+.to('#rings',{opacity:.18,duration:.4},2.7)
+.to('#rings',{opacity:.76,duration:.5},12.35)
+.from('#pad',{rotation:-22,scale:.6,duration:.64,ease:'back.out(1.5)'},0)
+.to('#pad',{rotation:7,y:-30,duration:2},.65)
+.from('h1,#genre',{y:100,opacity:.24,stagger:.12,duration:.48,ease:'power4.out'},0)
+.to('#hero',{y:-116,opacity:0,duration:.26},2.74)
+.from('#story>*',{x:115,opacity:0,stagger:.1,duration:.4,ease:'power3.out'},3)
+.to('#story',{x:-130,opacity:0,duration:.25},8.5)
+.from('#spec h2,.row',{y:80,opacity:0,stagger:.1,duration:.44,ease:'power3.out'},8.75)
+.to('#spec',{y:-110,opacity:0,duration:.25},12.25)
+.from('#end>*',{y:72,opacity:0,stagger:.09,duration:.38,ease:'power3.out'},12.5);
+</script></body></html>
