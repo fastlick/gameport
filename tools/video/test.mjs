@@ -37,3 +37,40 @@ test('show both game and data sizes from download labels',()=>{
  const result=copy({...game,actions:[{label:'Tải game (866 MB)'},{label:'Tải data (5,2 GB)'}]});
  assert.deepEqual(result.info,[['Dung lượng','Game 866 MB · Data 5,2 GB']]);
 });
+
+import { exact, selectMovie, relative, variant, windowAt, moving } from './footage.mjs';
+const steamApp={id:321,type:'app',name:'Road_Race™'};
+const movie={id:99,name:'Gameplay Walkthrough',hls_h264:'https://video.akamai.steamstatic.com/store_trailers/321/1/hls.m3u8'};
+const detail={name:steamApp.name,type:'game',steam_appid:steamApp.id,movies:[movie]};
+test('exact title after punctuation, reject sequel and ambiguous search',()=>{
+ assert.equal(exact('Road Race',[steamApp]),steamApp);
+ assert.throws(()=>exact('Road Race 2',[steamApp]));
+ assert.throws(()=>exact('Road Race',[steamApp,steamApp]));
+});
+test('require labelled gameplay and matching Steam app',()=>{
+ assert.equal(selectMovie(steamApp,detail),movie);
+ for(const name of ['Launch Trailer','Cinematic Trailer','Gameplay Interview','Teaser','Gameplay DLC'])
+  assert.throws(()=>selectMovie(steamApp,{...detail,movies:[{...movie,name}]}));
+ assert.throws(()=>selectMovie(steamApp,{...detail,steam_appid:222}));
+ assert.throws(()=>selectMovie(steamApp,{...detail,movies:[{...movie,hls_h264:'https://example.org/movie.m3u8'}]}));
+});
+test('same-directory playlist only',()=>{
+ assert.equal(relative(movie.hls_h264,'dash_h264/init.m4s'),'https://video.akamai.steamstatic.com/store_trailers/321/1/dash_h264/init.m4s');
+ for(const path of ['file:///tmp/file','../foo.m4s','//example.com/a.m4s','https://example.com/a.m4s','%2e%2e/movie.m4s'])
+  assert.throws(()=>relative(movie.hls_h264,path));
+});
+test('pick 720p, limit segments and reject short or encrypted video',()=>{
+ assert.equal(variant('#EXT-X-STREAM-INF:RESOLUTION=1920x1080\nhd.m3u8\n#EXT-X-STREAM-INF:RESOLUTION=1280x720\nmid.m3u8'),'mid.m3u8');
+ const list='#EXT-X-MAP:URI="init.m4s"\n'+'#EXTINF:3,\na.m4s\n'.repeat(20);
+ assert.equal(windowAt(list,.59).names.length,5);
+ assert.equal(windowAt(list,.59).offset,33);
+ assert.throws(()=>windowAt(list.slice(0,60),.28));
+ assert.throws(()=>windowAt('#EXT-X-KEY:abc\n'+list,.59));
+});
+test('reject blank or frozen samples',()=>{
+ const frames=Buffer.alloc(96*54*38,0);
+ assert.equal(moving(frames),false);
+ assert.equal(moving(frames.fill(110)),false);
+ for(let i=0;i<38;i++)frames.fill(55+i*3,i*5184,(i+1)*5184);
+ assert.equal(moving(frames),true);
+});
