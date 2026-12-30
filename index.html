@@ -1058,20 +1058,294 @@
     .music-fab.playing .eq i:nth-child(3) { animation: eq 0.85s infinite 0.25s; }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
   </style>
+<style id="gameport-shelf">
+/* GamePort / cover shelf. Uses the native theme and existing cover data. */
+:root { --gp-gutter:clamp(16px,3.25vw,48px); --gp-stage:clamp(252px,25vw,338px); --max-w:1384px; --text-dim:#a1acbb; }
+html[data-theme="dark"] { --bg:#0c1116; --bg-elev:#11171e; --surface:#171e26; --surface-2:#222d37; --text:#f4f6f9; --text-muted:#bcc5ce; --accent:#67efbc; --accent-soft:rgba(103,239,188,.12); }
+html[data-theme="light"] { --accent:#096a48; --accent-soft:#e0f3e9; --text-dim:#506173; }
+html { scroll-padding-top:90px }
+body { background:var(--bg); }
+.container,.header-inner { padding-inline:max(var(--gp-gutter),env(safe-area-inset-left)) max(var(--gp-gutter),env(safe-area-inset-right)); }
+.container { padding-top:clamp(20px,2.7vw,38px); }
+.site-header { padding-top:env(safe-area-inset-top); background:var(--bg); }
+.header-inner { min-height:72px; gap:clamp(12px,2.5vw,34px); flex-wrap:nowrap; }
+.brand img { width:41px; height:41px; border:1px solid var(--border-strong); border-radius:13px; }
+.brand-name { font:750 clamp(15px,1.45vw,19px)/1.3 var(--font-display); letter-spacing:-.035em; }
+.brand-sub { font-size:11px; letter-spacing:.01em; color:var(--text-muted); }
+.top-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border-radius:0; white-space:nowrap; font-size:14px; font-weight:550; transition:color .12s; }
+.top-nav a.active,.top-nav a:hover { background:none; color:var(--accent); }
+.header-actions { gap:10px; min-width:0; }
+.search-wrap { min-width:0; }
+.search-wrap::before { content:''; position:absolute; left:14px; width:12px; height:12px; border:1.6px solid var(--text-muted); border-radius:50%; pointer-events:none; }
+.search-wrap::after { content:''; position:absolute; left:25px; top:calc(50% + 5px); width:6px; height:1.6px; background:var(--text-muted); transform:rotate(45deg); pointer-events:none; }
+.search-input,.search-input:focus { width:clamp(200px,26vw,365px); height:44px; padding:0 44px 0 40px; border-radius:12px; font-size:16px; background:var(--surface); }
+.search-input::-webkit-search-cancel-button { display:none; }
+.search-clear { inset-inline-end:0; width:44px; height:44px; background:transparent; }
+.search-kbd { right:12px; }
+#gp-prefs { position:relative; flex:none; }
+#gp-prefs summary,.gp-step { width:44px; height:44px; display:grid; place-items:center; cursor:pointer; color:var(--text); background:transparent; border:1px solid var(--border-strong); border-radius:50%; list-style:none; }
+#gp-prefs summary::-webkit-details-marker { display:none; }
+#gp-prefs summary { border-radius:12px; }
+#gp-prefs summary svg { width:20px; height:20px; }
+#gp-prefs[open] summary,.gp-step:hover,#gp-prefs summary:hover { color:var(--accent); border-color:var(--accent); }
+.gp-pref-grid { position:absolute; z-index:55; top:calc(100% + 8px); right:0; width:228px; padding:10px; display:grid; grid-template-columns:1fr 1fr; gap:6px; border:1px solid var(--border-strong); border-radius:14px; background:var(--bg-elev); box-shadow:0 12px 32px #0005; }
+.gp-pref-grid .icon-btn { min-height:44px; justify-content:center; }
+.gp-pref-grid #theme-btn::after { content:'Sáng / tối'; font-size:12px; }
+html[lang="en"] .gp-pref-grid #theme-btn::after { content:'Light / dark'; }
+.gp-skip { position:fixed; z-index:1000; left:var(--gp-gutter); top:6px; transform:translateY(-180%); padding:10px 16px; border-radius:8px; background:var(--accent); color:var(--accent-ink); }
+.gp-skip:focus { transform:none; }
+.gp-heading,.gp-shelf-head h1,#featured-games-title { margin:0; font-family:var(--font-display); letter-spacing:-.055em; line-height:1.12; text-wrap:balance; }
+.gp-shelf-head { margin-bottom:clamp(12px,1.3vw,20px); gap:12px; }
+.gp-shelf-head h1 { font-size:clamp(31px,4vw,56px); font-weight:700; }
+.gp-steps { display:flex; gap:8px; flex:none; }
+.gp-step svg { width:20px; height:20px; }
+.gp-step:disabled { color:var(--text-dim); opacity:.48; border-color:var(--border-strong); cursor:default; }
+#latest-games-track { gap:12px; padding:2px 2px 8px; margin:-2px -2px 0; scrollbar-width:none; }
+#latest-games-track::-webkit-scrollbar { display:none; }
+#latest-games-track .card { position:relative; isolation:isolate; flex:0 0 clamp(187px,18vw,258px); height:var(--gp-stage); border:0; border-radius:14px; background:#25323b; color:white; }
+#latest-games-track .card:first-child { flex-basis:clamp(360px,34vw,510px); }
+#latest-games-track .card-media { position:absolute; z-index:-2; inset:0; width:100%; height:100%; aspect-ratio:auto; background:#22303c; }
+#latest-games-track .card-media img { object-fit:cover; object-position:center 35%; }
+#latest-games-track .card-media::after { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(180deg,#05091014 18%,#05091000 35%,#050910a8 69%,#050910f5 100%); }
+#latest-games-track .card-badge { top:12px; left:12px; z-index:2; background:#101820e8; border-color:#ffffff38; color:#fff; }
+#latest-games-track .card-body { flex:none; margin-top:auto; z-index:1; width:100%; padding:17px 16px; gap:9px; }
+#latest-games-track .card:first-child .card-body { padding:clamp(19px,2.15vw,32px); }
+#latest-games-track .card-title { max-width:30ch; font-family:var(--font-display); font-size:clamp(17px,1.55vw,24px); font-weight:700; letter-spacing:-.028em; line-height:1.14; -webkit-line-clamp:3; text-shadow:0 1px 4px #10182070; }
+#latest-games-track .card:first-child .card-title { max-width:23ch; font-size:clamp(26px,2.45vw,39px); }
+#latest-games-track .meta-pill { color:#f6f9f8; font-size:12px; border:1px solid #ffffff42; background:#071117a6; border-radius:5px; }
+.card { text-align:start; border-radius:11px; }
+.card-title { font-size:clamp(14px,1.06vw,17px); line-height:1.38; letter-spacing:-.02em; -webkit-line-clamp:3; overflow-wrap:anywhere; }
+.card-body { gap:9px; padding:12px; }
+.card-grid { gap:clamp(10px,1.4vw,20px); }
+.card-media { aspect-ratio:1.52; }
+.meta-pill { font-size:12px; }
+.card:hover,.card:hover .card-media img { transform:none; box-shadow:none; }
+@media (hover:hover) and (pointer:fine) { .card:hover .card-media img { transform:scale(1.025); } .card:hover { border-color:var(--accent); } }
+.gp-heading,#featured-games-title { font-size:clamp(23px,2.2vw,34px); }
+.gp-heading { margin:0 0 15px; }
+.latest-games { margin-bottom:clamp(20px,2.3vw,34px); }
+#featured-games-track:not(:has(.card)) { font-size:14px; color:var(--text-muted); padding:0 0 4px; line-height:1.55; }
+.notice-banner { gap:9px; padding:4px 6px 4px 14px; margin-bottom:clamp(22px,2.25vw,33px); border:0; border-inline-start:2px solid var(--accent); border-radius:0 8px 8px 0; background:var(--surface); font-size:13px; line-height:1.55; }
+.notice-close { width:44px; min-width:44px; height:44px; color:var(--text-muted); }
+.toolbar { border:0; border-radius:0; border-block:1px solid var(--border-strong); background:transparent; padding:10px 0; gap:8px; }
+.seg-tab,.sort-select,.chip,.detail-tab,.detail-back,.btn { min-height:44px; }
+.chip { padding-inline:12px; background:transparent; border-radius:9px; font-size:13px; }
+.chip-label { text-transform:none; letter-spacing:0; }
+.seg-tab { padding-inline:14px; }
+.sort-select { font-size:14px; background:var(--surface); }
+.count-title { color:var(--text-muted); font-size:14px; font-variant-numeric:tabular-nums; }
+body:has(#search-input:not(:placeholder-shown)) :is(.gp-front, #notice-banner, #gp-featured) { display:none }
+button,a,summary,select { touch-action:manipulation; }
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible, .sort-select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.latest-games-track .card:focus-visible { outline-offset:-4px; outline-color:#fff; }
+.search-input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.detail-page,.modal-sheet { overscroll-behavior:contain; }
+.detail-nav { padding-top:max(8px,env(safe-area-inset-top)); padding-inline:max(var(--gp-gutter),env(safe-area-inset-left)) max(var(--gp-gutter),env(safe-area-inset-right)); }
+.detail-hero { box-shadow:none; background:var(--surface); border-radius:17px; }
+.detail-hero::after { display:none; }
+.detail-summary { line-height:1.65; }
+.detail-tabs { position:relative; }
+#detail-downloads { scroll-margin-top:76px; }
+.music-wrap { gap:3px; padding:2px; right:max(14px,env(safe-area-inset-right)); border-radius:30px; border:1px solid var(--border-strong); background:var(--bg-elev); }
+.music-fab { border:0; border-radius:50%; box-shadow:none; background:transparent; }
+@media(max-width:800px) {
+  html { scroll-padding-top:120px; }
+  .header-inner { display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 8px; padding-block:6px 9px; }
+  .brand { gap:7px; }
+  .brand img { width:31px; height:31px; border-radius:9px; }
+  .brand-name { font-size:15px; }
+  .brand-sub { font-size:10px; }
+  .top-nav { margin:0; justify-self:end; gap:0; }
+  .top-nav a { padding:0 6px; font-size:12px; }
+  .header-actions { grid-column:1/-1; width:100%; margin:0; gap:8px; }
+  .search-wrap { flex:1; }
+  .search-input,.search-input:focus { width:100%; }
+  .search-kbd { display:none; }
+  .gp-shelf-head { align-items:center; }
+  .gp-steps { gap:0; }
+  .gp-step { border:0; border-radius:8px; }
+  #latest-games-track .card { flex-basis:clamp(165px,47vw,260px); }
+  #latest-games-track .card:first-child { flex-basis:clamp(240px,78vw,460px); }
+  #latest-games-track .card-title { font-size:20px; }
+  #latest-games-track .card:first-child .card-title { font-size:27px; }
+  .container { padding-top:20px; }
+  .toolbar-row { gap:8px; }
+  .seg-tabs { width:100%; }
+  .seg-tab { flex:auto; padding:0 6px; }
+  .chip-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; padding-block:2px; }
+  .chip-row>* { flex:none; }
+  .detail-hero { display:grid; grid-template-columns:90px minmax(0,1fr); column-gap:13px; row-gap:8px; padding:16px; align-items:start; background:var(--surface); }
+  .detail-hero-copy { display:contents; }
+  .modal-cover { grid-column:1; grid-row:1/3; align-self:start; border-radius:10px; }
+  .modal-badges { grid-column:2; margin:0; gap:4px; }
+  .detail-hero h1 { grid-column:2; margin:0; font-size:clamp(20px,5.1vw,27px); letter-spacing:-.036em; line-height:1.2; align-self:start; }
+  .detail-intro-label,.detail-summary,.detail-primary { grid-column:1/-1; }
+  .detail-intro-label { margin:10px 0 0; }
+  .detail-summary { font-size:14px; margin:0 0 5px; }
+  .detail-primary { width:100%; }
+}
+@media(max-width:360px) { :root { --gp-gutter:12px; } .top-nav a { font-size:11px; padding:0 4px; } .brand-sub { display:none; } .gp-shelf-head h1 { font-size:27px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } *,*::before,*::after { transition-duration:0s!important; animation-duration:0s!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }
+/* Audio stays optional, in Preferences rather than obscuring cards and sorting. */
+.gp-pref-grid .music-wrap { grid-column:1/-1; position:static; margin-top:2px; border:0; border-top:1px solid var(--border); border-radius:0; padding:6px 0 0; background:transparent; }
+.gp-pref-grid .music-wrap::before { content:'Âm thanh'; color:var(--text-muted); font-size:13px; margin-right:auto; }
+html[lang="en"] .gp-pref-grid .music-wrap::before { content:'Sound'; }
+.gp-pref-grid .music-fab { flex:0 0 44px; width:44px; height:44px; }
+.gp-pref-grid .music-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gp-pref-grid .music-wrap:has(.music-label:not([hidden]))::before { display:none; }
+#support-close { width:44px; height:44px; }
+@media(max-width:340px) { .header-inner { column-gap:10px; } .brand img { width:25px; height:25px; } .brand { gap:5px; } .brand-name { font-size:13px; } }
+</style>
+<style id="gp-storefront-v2">
+/* GamePort Storefront v2. Storefront presentation only: original catalog and links remain. */
+:root { --gp-gutter:clamp(16px,4vw,52px); --max-w:1350px; --gp-stage:auto; }
+html[data-theme="dark"] {
+ --bg:#121d2b; --bg-elev:#0c1421; --surface:#203149; --surface-2:#2b425e; --border:#a9d6ff1f; --border-strong:#a9d6ff3c;
+ --text:#f4f8fc; --text-muted:#c4d3e1; --text-dim:#aabbcd; --accent:#75cfff; --accent-ink:#0b2334; --accent-soft:#76cfff22;
+ color-scheme:dark
+}
+html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a3e 470px,#121d2b 1050px); }
+.site-header { background:var(--bg-elev); border-bottom:1px solid var(--border-strong); }
+.header-inner { min-height:76px; }
+.brand img { border-radius:9px; width:43px;height:43px; }
+.brand-name { font-size:20px; font-weight:700; letter-spacing:-.035em; }
+.brand-sub { color:var(--text-dim); font-size:11px; }
+.top-nav { gap:14px; }
+.top-nav a { font-size:15px; min-height:44px; padding:0 4px; border-bottom:2px solid transparent; }
+.top-nav a.active { color:var(--accent); border-color:var(--accent); }
+.header-actions { gap:12px; }
+.search-input,.search-input:focus { background:var(--surface); border-radius:5px; }
+#gp-prefs summary { border-radius:5px; }
+.gp-pref-grid { border-radius:7px; }
+.gp-pref-grid .icon-btn { border-radius:5px; }
+.container { padding-top:clamp(21px,3vw,38px); }
+.gp-shelf-head h1 { font:700 clamp(27px,2.8vw,43px)/1.18 var(--font-display);letter-spacing:-.035em; }
+.gp-shelf-head h1::after { content:none }
+.gp-shelf-head { margin-bottom:14px; }
+.gp-steps { align-items:center; gap:8px; }
+.gp-step { border-radius:4px; background:var(--bg-elev); }
+.gp-pagination { font-size:13px; color:var(--text-muted); min-width:36px; text-align:center; font-variant-numeric:tabular-nums; }
+#latest-games-track { padding:0; margin:0; gap:12px; scrollbar-width:none; overflow-x:auto; scroll-padding-inline:0; scroll-snap-type:x mandatory; }
+#latest-games-track .card,#latest-games-track .card:first-child {
+ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); min-width:100%; max-width:100%; width:100%; flex:0 0 100%;
+ height:clamp(290px,33vw,405px); border-radius:5px; border:1px solid var(--border-strong); background:var(--bg-elev);
+ box-shadow:0 14px 40px #0004; color:var(--text); overflow:hidden; scroll-snap-align:start; position:relative;
+}
+#latest-games-track .card-media { position:relative; z-index:0; inset:auto; width:100%; height:100%; min-height:0; aspect-ratio:auto; background:var(--surface); }
+#latest-games-track .card-media img { object-fit:cover; object-position:center 38%; }
+#latest-games-track .card-media::after { background:linear-gradient(90deg,transparent 65%,rgba(7,16,28,.32)),linear-gradient(180deg,rgba(4,12,22,.22),transparent 25%); }
+#latest-games-track .card-badge { color:white; font-size:12px; border-radius:3px; left:14px;top:14px; background:#0e1b2be0; }
+#latest-games-track .card-body,#latest-games-track .card:first-child .card-body {
+ z-index:1; position:relative; min-width:0; height:100%; margin:0; align-self:center; padding:clamp(24px,3vw,44px);
+ display:flex; align-items:start; justify-content:center; flex:none; gap:14px; background:linear-gradient(140deg,var(--surface),var(--bg-elev) 85%);
+}
+#latest-games-track .card-title,#latest-games-track .card:first-child .card-title { max-width:none;font:700 clamp(26px,3vw,44px)/1.06 var(--font-display); letter-spacing:-.04em; text-shadow:none; -webkit-line-clamp:3; }
+.gp-feature-platform { color:var(--accent);font-weight:650;font-size:12px; line-height:1.3; }
+.gp-feature-copy { color:var(--text-muted); line-height:1.7; font-size:14px; margin:0; display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
+#latest-games-track .card-meta { margin:0; gap:5px; }
+#latest-games-track .meta-pill { background:var(--accent-soft); color:var(--text); border-color:transparent; font-size:12px; border-radius:3px; }
+.gp-feature-action { display:inline-flex; align-items:center; justify-content:center; gap:18px; min-height:44px; margin-top:5px; padding:0 18px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:750;border-radius:4px; }
+.gp-feature-action svg { width:17px;height:17px; }
+.gp-thumbnails { margin-top:12px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; }
+.gp-thumbnail { display:flex; align-items:center; gap:10px; min-width:0; position:relative; overflow:hidden; padding:0; background:var(--surface); border:1px solid var(--border-strong); border-radius:4px; min-height:50px; cursor:pointer; color:var(--text); opacity:.78; }
+.gp-thumbnail img,.gp-thumb-placeholder { aspect-ratio:16/9; object-fit:cover; width:100%; height:100%; }
+.gp-thumb-placeholder { display:grid; place-items:center; font-size:24px; }
+.gp-thumbnail[aria-current="true"] { border:2px solid var(--accent); opacity:1; }
+.gp-thumbnail:hover,.gp-thumbnail:focus-visible { opacity:1; }
+.gp-thumbnail::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,#0a141e44); pointer-events:none }
+.gp-thumbnails .gp-thumbnail:focus-visible { outline-offset:-4px; }
+#latest-games-track .card:focus-visible { outline-color:var(--accent); }
+.latest-games { margin-bottom:clamp(20px,2.1vw,32px); }
+#featured-games-title,.gp-heading { font-family:var(--font-display);font-weight:700;font-size:clamp(22px,2.2vw,31px); letter-spacing:-.025em; }
+#featured-games-track:not(:has(.card)) { font-size:13px;color:var(--text-dim) }
+#gp-featured { padding-block:0 13px; border-bottom:1px solid var(--border-strong); }
+.notice-banner { font-size:12.5px; color:var(--text-muted); background:var(--surface); border-inline-start:2px solid var(--accent); border-radius:3px; margin-bottom:22px; }
+.toolbar { gap:12px; border:0; border-bottom:1px solid var(--border-strong); padding:0 0 12px; margin-bottom:17px; }
+.seg-tabs { border:0; background:transparent; padding:0; border-radius:0; gap:6px; }
+.seg-tab { background:var(--surface); border-radius:4px; color:var(--text-muted); font-size:13px; font-weight:650; }
+.seg-tab.active { color:var(--accent-ink); background:var(--accent); }
+.count-title { font-size:13px; }
+.sort-select { border-radius:4px; font-size:13px; }
+.chip { border-radius:4px; background:var(--surface); font-size:12px; border-color:var(--border); }
+.chip.active { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+.card-grid .card,.latest-games-track:not(#latest-games-track) .card { border-radius:5px; border-color:var(--border-strong);background:var(--surface); }
+.card-grid .card:hover,.latest-games-track:not(#latest-games-track) .card:hover { border-color:var(--accent); }
+.card-grid .card-title,.latest-games-track:not(#latest-games-track) .card-title { line-height:1.35; font-size:15px; }
+.card-grid .card-media,.latest-games-track:not(#latest-games-track) .card-media { aspect-ratio:1.6; }
+.card-grid .card-meta,.latest-games-track:not(#latest-games-track) .card-meta { gap:4px;margin-top:auto; }
+.card-grid .meta-pill,.latest-games-track:not(#latest-games-track) .meta-pill { border-radius:3px;font-size:11px; padding:.2rem .4rem; }
+.card-grid .card-badge { border-radius:3px; background:#081521dc; }
+.card-grid { gap:14px; }
+.detail-nav { background:var(--bg-elev); border-color:var(--border-strong); }
+.detail-back,.detail-primary,.btn { border-radius:4px; }
+.detail-hero { background:var(--surface); border-radius:5px; border-color:var(--border-strong); }
+.detail-hero h1 { font-family:var(--font-display); letter-spacing:-.035em; }
+.detail-intro-label { color:var(--accent); }
+.detail-information,.detail-section,.detail-downloads { border-radius:5px; border-color:var(--border-strong); }
+.modal-cover { border-radius:4px; box-shadow:none; }
+.detail-tab[aria-selected="true"] { color:var(--accent); }
+@media(max-width:800px) {
+ .header-inner { min-height:0; }
+ .brand img { width:31px;height:31px;border-radius:5px; }
+ .brand-name { font-size:15px; }
+ .brand-sub { font-size:10px; }
+ .top-nav { gap:6px; }
+ .top-nav a { font-size:12px;padding-inline:4px; }
+ .header-actions { gap:8px; }
+ .gp-shelf-head h1 { font-size:25px; }
+ .gp-shelf-head { margin-bottom:10px; }
+ .gp-steps { gap:0; }
+ .gp-step { width:36px;height:44px; border:0; background:transparent; }
+ .gp-pagination { font-size:12px;min-width:28px; }
+ #latest-games-track .card,#latest-games-track .card:first-child { grid-template-columns:minmax(0,1fr); grid-template-rows:clamp(168px,52vw,240px) auto; height:100%; align-self:stretch; }
+ #latest-games-track .card-media { width:100%; min-height:0; }
+ #latest-games-track .card-media::after { background:linear-gradient(180deg,transparent 68%,rgba(9,19,33,.3)); }
+ #latest-games-track .card-body,#latest-games-track .card:first-child .card-body { padding:15px; gap:8px; min-height:154px; align-self:stretch; justify-content:flex-start; }
+ #latest-games-track .card-title,#latest-games-track .card:first-child .card-title { font-size:clamp(23px,5vw,32px); -webkit-line-clamp:3; line-height:1.08; }
+ .gp-feature-copy { display:none; }
+ .gp-feature-platform { font-size:11px; }
+ .gp-feature-action { min-height:40px; margin-top:auto; padding-inline:14px; width:100%; }
+ .gp-thumbnails { margin-top:9px; grid-template-columns:repeat(8,minmax(64px,1fr)); overflow-x:auto; scrollbar-width:thin; padding-bottom:3px;gap:6px; }
+ .gp-thumbnail { min-height:0; aspect-ratio:16/9; }
+ .gp-pagination { min-width:24px; white-space:nowrap; }
+ .gp-heading,#featured-games-title { font-size:23px; }
+ .card-grid { gap:10px; }
+ .card-grid .card-title { font-size:14px; }
+ .card-grid .card-body { padding:10px; }
+ .notice-banner { padding-left:10px;margin-bottom:20px; }
+}
+@media(max-width:340px) { .top-nav { gap:3px; } .brand img { width:25px;height:25px; } .brand-name { font-size:13px; } .top-nav a { padding-inline:3px;font-size:11px; } .gp-shelf-head h1 { font-size:23px; } .gp-step { width:32px; } }
+/* Final artwork and spacing pass from actual iPhone/desktop captures. */
+.search-input::placeholder { color:var(--text-dim);opacity:1; }
+#latest-games-track .card-media img { object-position:center 18%; }
+@media(min-width:801px) {
+ #latest-games-track .card,#latest-games-track .card:first-child { height:clamp(290px,29vw,365px); }
+ .gp-thumbnails { grid-auto-rows:70px; }
+ .gp-thumbnail { height:70px; }
+}
+@media(max-width:800px) {
+ #latest-games-track .card,#latest-games-track .card:first-child { height:auto; grid-template-rows:clamp(158px,44vw,235px) 1fr; align-self:stretch; }
+ #latest-games-track .card-body,#latest-games-track .card:first-child .card-body { min-height:146px; height:100%; padding:13px;gap:7px; }
+ #latest-games-track .card-title,#latest-games-track .card:first-child .card-title { -webkit-line-clamp:2; }
+ .gp-step { width:44px;height:44px; }
+ .gp-feature-action { min-height:44px; }
+ .gp-thumbnail { min-width:64px;min-height:44px;aspect-ratio:auto; }
+ .gp-thumbnail img,.gp-thumb-placeholder { aspect-ratio:auto; width:100%;height:44px; }
+ .gp-shelf-head h1 { font-size:clamp(22px,6.1vw,25px); }
+ .gp-shelf-head { gap:2px; }
+ .gp-pagination { font-size:11px; }
+}
+</style>
 </head>
 <body>
+  <a class="gp-skip" href="#gp-browse" id="gp-skip">Đến danh sách game</a>
   <audio id="bg-music" src="noel-remix.mp3" preload="metadata" playsinline></audio>
-  <div class="music-wrap">
-    <span class="music-label" id="music-label" hidden>Noel Remix</span>
-    <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
-    <button id="ui-sound-toggle" class="music-fab sfx-toggle" type="button" aria-label="Tắt hiệu ứng âm thanh" aria-pressed="true" title="Tắt hiệu ứng âm thanh">🔊</button>
-  </div>
 
   <!-- HEADER KIỂU iOSPorting -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="https://www.tiktok.com/@gameport_ios" target="_blank" rel="noopener noreferrer">
-        <img src="avatar.webp" alt="Port Game iOS">
+        <img src="avatar.webp" alt="" width="41" height="41">
         <div class="brand-text">
           <span class="brand-name">Port Game iOS</span>
           <span class="brand-sub">@gameport_ios</span>
@@ -1086,33 +1360,50 @@
 
       <div class="header-actions">
         <div class="search-wrap">
-          <input id="search-input" class="search-input" type="search" placeholder="Tìm game hoặc app…" aria-label="Tìm game hoặc ứng dụng">
+          <input id="search-input" name="q" enterkeyhint="search" autocomplete="off" class="search-input" type="search" placeholder="Tìm game hoặc app…" aria-label="Tìm game hoặc ứng dụng">
           <span class="search-kbd" id="search-kbd">/</span>
           <button id="search-clear" class="search-clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
         </div>
+        <details id="gp-prefs">
+          <summary aria-label="Tùy chọn" title="Tùy chọn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></summary>
+          <div class="gp-pref-grid">
         <button id="retro-btn" class="icon-btn" type="button" title="Bật/tắt giao diện Retro">Retro</button>
         <button id="theme-btn" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối">☾</button>
         <button id="language-btn" class="icon-btn" type="button" aria-label="Chuyển ngôn ngữ" title="Chuyển ngôn ngữ">🌐 Vi</button>
         <button id="support-btn" class="icon-btn support-btn" type="button">☕ Ủng hộ</button>
+  <div class="music-wrap">
+    <span class="music-label" id="music-label" hidden>Noel Remix</span>
+    <button id="music-toggle" class="music-fab" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">♫</button>
+    <button id="ui-sound-toggle" class="music-fab sfx-toggle" type="button" aria-label="Tắt hiệu ứng âm thanh" aria-pressed="true" title="Tắt hiệu ứng âm thanh">🔊</button>
+  </div>
+          </div>
+        </details>
       </div>
     </div>
   </header>
 
   <main class="container" id="library">
+
+    <section class="latest-games gp-front" aria-labelledby="latest-games-title">
+      <div class="latest-games-head gp-shelf-head">
+        <h1 id="latest-games-title">Game mới cập nhật</h1>
+        <div class="gp-steps">
+          <button type="button" class="gp-step" id="gp-prev" aria-controls="latest-games-track" aria-label="Game trước" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <span class="gp-pagination" id="gp-page" aria-hidden="true">1 / 8</span>
+          <button type="button" class="gp-step" id="gp-next" aria-controls="latest-games-track" aria-label="Game tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
+      <div class="gp-thumbnails" id="gp-thumbnails" role="group" aria-label="Chọn game mới"></div>
+    </section>
+
     <div class="notice-banner" id="notice-banner" role="note">
       <span>ℹ</span>
       <span>Khuyên dùng <strong>iPhone 12 trở lên</strong> để chơi ổn định. Bản port có thể còn lỗi — gửi tên game &amp; dòng máy qua <a href="https://t.me/Duc_Nguyen82" target="_blank" rel="noopener noreferrer">Telegram</a> nếu cần hỗ trợ.</span>
       <button class="notice-close" id="notice-close" type="button" aria-label="Ẩn thông báo">×</button>
     </div>
 
-    <section class="latest-games" aria-labelledby="latest-games-title">
-      <div class="latest-games-head">
-        <h2 id="latest-games-title">🎮 Game mới update!</h2>
-      </div>
-      <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
-    </section>
-
-    <section class="latest-games" aria-labelledby="featured-games-title">
+    <section class="latest-games" id="gp-featured" aria-labelledby="featured-games-title">
       <div class="latest-games-head">
         <h2 id="featured-games-title">🔥 Game nổi bật · lượt tải</h2>
       </div>
@@ -1120,15 +1411,16 @@
     </section>
 
     <!-- TOOLBAR 3 HÀNG KIỂU iOSPorting -->
+    <h2 class="gp-heading" id="gp-browse" tabindex="-1">Khám phá thư viện</h2>
     <section class="toolbar" aria-label="Bộ lọc thư viện">
       <div class="toolbar-row">
-        <div class="seg-tabs" role="tablist">
+        <div class="seg-tabs" role="group" aria-label="Danh mục">
           <button class="seg-tab active" type="button" data-type="all">Tất cả</button>
           <button class="seg-tab" type="button" data-type="games">Game Port</button>
           <button class="seg-tab" type="button" data-type="online">Online</button>
           <button class="seg-tab" type="button" data-type="apps">Ứng dụng</button>
         </div>
-        <span class="count-title" id="count-title">36 mục</span>
+        <span class="count-title" id="count-title" role="status" aria-live="polite">36 mục</span>
         <div class="sort-wrap">
           <select id="sort-select" class="sort-select" aria-label="Sắp xếp">
             <option value="default">Sắp xếp: Mặc định</option>
@@ -1285,11 +1577,11 @@
   </div>
 
   <!-- MODAL ỦNG HỘ -->
-  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" hidden>
+  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="gp-support-title" hidden>
     <div class="modal-sheet" style="max-width:24rem;">
       <button class="modal-close" id="support-close" type="button" aria-label="Đóng">×</button>
       <div class="modal-body" style="text-align:center;">
-        <h3 style="margin-top:0.4rem;">Một ly cafe, thêm động lực ☕</h3>
+        <h3 id="gp-support-title" style="margin-top:0.4rem;">Một ly cafe, thêm động lực ☕</h3>
         <p class="modal-desc">Cảm ơn anh em đã đồng hành ♡</p>
         <img class="cafe-qr" src="ly-cafe-qr.jpeg" width="707" height="796" loading="lazy" alt="Mã QR Techcombank ủng hộ một ly cafe">
         <a class="btn btn-primary" href="ly-cafe-qr.jpeg" download="QR-ung-ho-cafe.jpeg">Lưu ảnh QR về máy ↓</a>
@@ -2424,9 +2716,9 @@
       sortSelect.options[0].textContent = t.sort;
       sortSelect.options[1].textContent = t.az;
       sortSelect.options[2].textContent = t.za;
-      document.getElementById('latest-games-title').textContent = t.latest;
+      document.getElementById('latest-games-title').textContent = currentLanguage === 'en' ? 'Recently updated' : 'Game mới cập nhật';
       document.getElementById('latest-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Recently updated games' : 'Game mới cập nhật');
-      document.getElementById('featured-games-title').textContent = t.featured;
+      document.getElementById('featured-games-title').textContent = currentLanguage === 'en' ? 'Most downloaded' : 'Nổi bật theo lượt tải';
       document.getElementById('featured-games-track').setAttribute('aria-label', currentLanguage === 'en' ? 'Most downloaded games' : 'Game nổi bật theo lượt tải');
       const genreLabel = tagChips.querySelector('.chip-label');
       if (genreLabel) genreLabel.textContent = t.genre;
@@ -2567,7 +2859,10 @@
     }
 
     function render() {
-      renderLatestGames();
+      if (renderLatestGames.lang !== currentLanguage) {
+        renderLatestGames();
+        renderLatestGames.lang = currentLanguage;
+      }
       renderFeaturedGames();
       const q = searchInput.value.trim().toLowerCase();
       searchClear.hidden = !q;
@@ -2586,6 +2881,7 @@
 
       grid.innerHTML = '';
       list.forEach(item => grid.append(createCard(item)));
+      document.querySelectorAll('.seg-tab, .chip[data-genre]').forEach(b => b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
       countTitle.textContent = list.length + ' ' + uiText[currentLanguage].items;
       emptyState.hidden = list.length !== 0;
     }
@@ -2976,7 +3272,8 @@
           modalPrimaryAction.onclick = event => {
             event.preventDefault();
             selectDetailTab('downloads');
-            document.getElementById('detail-downloads').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            detailDownloadsTab.focus({preventScroll:true});
+            document.getElementById('detail-downloads').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
           };
         } else {
           const primary = actions.find(act => act.primary) || actions[0];
@@ -3201,5 +3498,131 @@
     };
   </script>
   <script data-goatcounter="https://acccflmobi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="gameport-controls">
+(() => {
+  const byId = id => document.getElementById(id);
+  const prefs = byId('gp-prefs'), summary = prefs.querySelector('summary');
+  const track = byId('latest-games-track'), prev = byId('gp-prev'), next = byId('gp-next');
+  const html = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const words = () => {
+    const en = html.lang === 'en';
+    byId('gp-browse').textContent = en ? 'Explore the library' : 'Khám phá thư viện';
+    byId('gp-skip').textContent = en ? 'Skip to the catalog' : 'Đến danh sách game';
+    const label = (node, name) => { node.setAttribute('aria-label',name); node.title=name; };
+    label(summary,en?'Preferences':'Tùy chọn');
+    label(prev,en?'Previous game':'Game trước'); label(next,en?'Next game':'Game tiếp theo');
+    label(byId('theme-btn'),en?'Switch light or dark theme':'Đổi giao diện sáng hoặc tối');
+    label(byId('retro-btn'),en?'Retro theme':'Giao diện Retro');
+    label(document.querySelector('.seg-tabs'),en?'Category':'Danh mục');
+    label(byId('search-clear'),en?'Clear search':'Xóa tìm kiếm');
+    label(byId('sort-select'),en?'Sort games and apps':'Sắp xếp game và ứng dụng');
+    const tab = document.querySelector('.detail-tabs'); tab.setAttribute('aria-label',en?'Game details':'Thông tin game');
+    byId('theme-btn').setAttribute('aria-pressed',String(html.dataset.theme==='light'));
+    byId('retro-btn').setAttribute('aria-pressed',String(html.dataset.theme==='retro'));
+    const featured = byId('featured-games-track');
+    if (featured && !featured.querySelector('.card') && /bộ đếm|public counters|xếp hạng chưa|rankings are unavailable/i.test(featured.textContent)) {
+      featured.textContent = en?'Download rankings are unavailable right now.':'Bảng xếp hạng chưa có dữ liệu để hiển thị.';
+    }
+  };
+  words();
+  new MutationObserver(words).observe(html,{attributes:true,attributeFilter:['lang','data-theme']});
+  // Single translation of an asynchronously failed ranking, never invent a count.
+  const ranking = byId('featured-games-track');
+  new MutationObserver(()=>{if (!ranking.querySelector('.card') && /bộ đếm|public counters/i.test(ranking.textContent)) words()}).observe(ranking,{childList:true});
+  const sync = () => {
+    prev.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  };
+  const shift = dir => {
+    const left=track.getBoundingClientRect().left;
+    const offsets=[...track.children].map(c=>c.getBoundingClientRect().left-left+track.scrollLeft);
+    const x=dir>0?offsets.find(p=>p>track.scrollLeft+4):offsets.reverse().find(p=>p<track.scrollLeft-4);
+    track.scrollTo({left:x ?? (dir>0?track.scrollWidth:0),behavior:reduce.matches?'instant':'smooth'});
+  };
+  prev.addEventListener('click',()=>shift(-1)); next.addEventListener('click',()=>shift(1));
+  track.addEventListener('scroll',sync,{passive:true}); new ResizeObserver(sync).observe(track); sync();
+  document.addEventListener('click',e=>{ if(prefs.open && !prefs.contains(e.target)) prefs.open=false; });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && prefs.open){prefs.open=false;summary.focus()} });
+  const nav=[...document.querySelectorAll('.top-nav a')];
+  const syncNav=()=>{ const active=nav.find(a=>a.hash===location.hash)||nav[0]; nav.forEach(a=>{a.classList.toggle('active',a===active);if(a===active){a.setAttribute('aria-current','location')}else{a.removeAttribute('aria-current')}}) };
+  window.addEventListener('hashchange',syncNav); syncNav();
+  for (const dlg of [byId('detail-modal'),byId('support-modal')]){
+    const isOpen=()=>!dlg.hidden && dlg.classList.contains('open');
+    let previous=null, locked=false;
+    const bg=[document.querySelector('header.site-header'),byId('library'),byId('gp-skip')].filter(Boolean);
+    const focusable=()=>[...dlg.querySelectorAll('button:not([disabled]),a[href],[tabindex="0"],summary,select,input,textarea')].filter(n=>n.getClientRects().length && n.tabIndex>=0);
+    new MutationObserver(()=>{
+      if(isOpen()&&!locked){
+        locked=true; previous=document.activeElement; bg.forEach(el=>el.inert=true);
+        if(dlg.id==='support-modal') document.body.style.overflow='hidden';
+        const first = dlg.querySelector(dlg.id==='detail-modal'?'#modal-close':'#support-close');
+        first?.focus({preventScroll:true});
+      }else if(locked&&!isOpen()){
+        locked=false; bg.forEach(el=>el.inert=false); if(dlg.id==='support-modal') document.body.style.overflow='';
+        const target = previous&&previous!==document.body&&previous.isConnected&&previous.getClientRects().length&&!previous.closest('details:not([open])')?previous:(dlg.id==='support-modal'?summary:byId('search-input'));
+        target.focus({preventScroll:true});
+      }
+    }).observe(dlg,{attributes:true,attributeFilter:['class','hidden']});
+    dlg.addEventListener('keydown',e=>{
+      if(e.key!=='Tab'||!isOpen())return;
+      const nodes=focusable(); const i=nodes.indexOf(document.activeElement);
+      if(e.shiftKey && i<=0){e.preventDefault();nodes.at(-1)?.focus()}
+      else if(!e.shiftKey&&i===nodes.length-1){e.preventDefault();nodes[0]?.focus()}
+    });
+  }
+  const tabs=[...document.querySelectorAll('[data-detail-tab]')];
+  const syncTabs=()=>tabs.forEach(t=>t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1);
+  tabs.forEach((tab,i)=>{
+    new MutationObserver(syncTabs).observe(tab,{attributes:true,attributeFilter:['aria-selected']});
+    tab.addEventListener('keydown',e=>{
+      let to;
+      if(e.key==='ArrowRight')to=(i+1)%tabs.length; if(e.key==='ArrowLeft')to=(i+tabs.length-1)%tabs.length;
+      if(e.key==='Home')to=0;if(e.key==='End')to=tabs.length-1;
+      if(to!==undefined){e.preventDefault();tabs[to].click();tabs[to].focus()}
+    });
+  }); syncTabs();
+})();
+</script>
+<script id="gameport-storefront-v2">
+(() => {
+  const track=document.getElementById('latest-games-track'), nav=document.getElementById('gp-thumbnails'), count=document.getElementById('gp-page');
+  let cards=[],buttons=[],idx=0,lang;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const titles=()=>document.documentElement.lang==='en'?['Preview game','Show game','Games preview']:['Xem chi tiết','Xem trước','Chọn game mới'];
+  const isEn=()=>document.documentElement.lang==='en';
+  function rebuild() {
+    if(!track.children.length || (cards.length===track.children.length&&cards.every(c=>c.isConnected)&&lang===document.documentElement.lang))return;
+    lang=document.documentElement.lang; cards=[...track.querySelectorAll('.card')]; buttons=[];nav.replaceChildren();
+    nav.setAttribute('aria-label',titles()[2]);
+    const source=ITEMS.filter(item=>item.category==='games').slice(0,8);
+    cards.forEach((card,i)=>{
+      const body=card.querySelector('.card-body'), title=card.querySelector('.card-title'), item=localizedItem(source[i]);
+      body.querySelectorAll('.gp-feature-platform,.gp-feature-copy,.gp-feature-action').forEach(el=>el.remove());
+      if(item.sourcePlatforms){const platform=document.createElement('div');platform.className='gp-feature-platform';platform.textContent=(isEn()?'Original platform: ':'Nền tảng gốc: ')+item.sourcePlatforms;body.prepend(platform);}
+      if(item.summary){const desc=document.createElement('p');desc.className='gp-feature-copy';desc.textContent=item.summary;title.after(desc);}
+      const cta=document.createElement('span');cta.className='gp-feature-action'; cta.textContent=titles()[0];cta.setAttribute('aria-hidden','true');cta.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>');body.append(cta);
+      const button=document.createElement('button');button.type='button';button.className='gp-thumbnail'; button.setAttribute('aria-label',titles()[1]+': '+item.title);
+      button.title=item.title;const cover=card.querySelector('img');
+      if(cover){const p=cover.cloneNode();p.alt='';p.loading='eager';p.removeAttribute('style');p.addEventListener('error',()=>{const f=document.createElement('span');f.className='gp-thumb-placeholder';f.textContent=item.icon||'🎮';p.replaceWith(f);},{once:true});button.append(p);}
+      else{const f=document.createElement('span');f.className='gp-thumb-placeholder';f.textContent=item.icon||'🎮';button.append(f);}
+      button.addEventListener('click',()=>go(i));nav.append(button);buttons.push(button);
+    });
+    sync();
+  }
+  const go=i=>{const card=cards[i]; if(!card)return;track.scrollTo({left:track.scrollLeft+card.getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:reduced.matches?'instant':'smooth'});};
+  function sync(){
+    if(!cards.length)return;
+    const left=track.getBoundingClientRect().left;
+    idx=cards.reduce((n,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[n].getBoundingClientRect().left-left)?i:n,0);
+    count.textContent=(idx+1)+' / '+cards.length; buttons.forEach((b,i)=> {if(i===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    const selected=buttons[idx]; if(selected&&nav.scrollWidth>nav.clientWidth){const a=selected.getBoundingClientRect(),b=nav.getBoundingClientRect(); if(a.left<b.left)nav.scrollLeft+=a.left-b.left; else if(a.right>b.right)nav.scrollLeft+=a.right-b.right;}
+  }
+  new MutationObserver(rebuild).observe(track,{childList:true});track.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(track);
+  new MutationObserver(rebuild).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(()=>{const meta=document.querySelector('meta[name="theme-color"]');meta.content=getComputedStyle(document.documentElement).getPropertyValue('--bg-elev').trim()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg-elev').trim();
+  rebuild();
+})();
+</script>
 </body>
 </html>
