@@ -1603,6 +1603,24 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
   <script>
     const ITEMS = [
       {
+        id: 'red-dead-redemption-2',
+        category: 'games',
+        tag: 'Game Port',
+        genre: 'Thế giới mở',
+        title: 'Red Dead Redemption 2',
+        sourcePlatforms: 'PlayStation 4, Xbox One, PC',
+        img: 'https://upload.wikimedia.org/wikipedia/en/4/44/Red_Dead_Redemption_II.jpg',
+        alt: 'Ảnh bìa Red Dead Redemption 2',
+        icon: '🤠',
+        badges: ['IPA + Data', 'HD texture pack', 'Thế giới mở'],
+        summary: 'Theo chân Arthur Morgan và băng Van der Linde trong hành trình sinh tồn giữa miền viễn Tây nước Mỹ cuối thế kỷ 19. Khám phá thế giới mở rộng lớn, săn bắn, cưỡi ngựa và đối mặt với những lựa chọn ảnh hưởng đến câu chuyện.',
+        actions: [
+          { label: 'Tải IPA', href: 'https://gofile.io/d/NUqqGqxB', primary: true },
+          { label: 'Tải Data', href: 'https://dropdrive.rip/d/yjY86ibq' },
+          { label: 'Tải gói texture HD', href: 'https://dropdrive.rip/d/fwxOaGlr' }
+        ]
+      },
+      {
         id: 'nier-automata-the-end-of-yorha-edition',
         category: 'games',
         tag: 'Game Port',
@@ -2579,6 +2597,7 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
     };
     const genreEn = { 'Đối kháng':'Fighting','Nhập vai':'RPG','Phiêu lưu':'Adventure','Hành động':'Action','Thể thao':'Sports','Thế giới mở':'Open world','Kinh dị':'Horror','Bắn súng':'Shooter','Đua xe':'Racing','MOBA':'MOBA','Tiện ích':'Utilities' };
     const textEn = {
+      'red-dead-redemption-2':'Follow Arthur Morgan and the Van der Linde gang as they struggle to survive in the American West at the end of the 19th century. Explore a vast open world, hunt, ride, and make choices that shape the story.',
       'nier-automata-the-end-of-yorha-edition':'Play as 2B, an android soldier in the YoRHa force. Explore Earth’s ruined cities with 9S, combine sword strikes with covering fire from your Pod, and discover why the machines you fight have begun to imitate humans.',
       'uncharted-2-ps4':'In UNCHARTED 2: Among Thieves Remastered, Nathan Drake follows clues left by Marco Polo’s lost fleet in search of the legendary Himalayan valley of Shambhala. Scale ancient ruins, solve puzzles and fight mercenaries along the way.',
       'naruto-x-boruto-storm-connections':'Relive major battles from Naruto and Sasuke’s story, alongside an original Boruto storyline. The game features more than 130 playable characters, fast-paced ninja battles, and offline and online modes.',
@@ -2630,7 +2649,7 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
       if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility','Hành động':'Action','Thế giới mở':'Open world','Đối kháng':'Fighting' }[b] || b));
       const englishSize = value => value.replace(/(\d),(\d+)(?=\s*(?:KB|MB|GB|TB)\b)/gi, '$1.$2');
       if (item.size) copy.size = englishSize(item.size);
-      if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: englishSize(a.label).replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS').replace(/^Tải Việt hoá \+ BLV tiếng Việt/,'Download Vietnamese localization + commentary') }));
+      if (item.actions) copy.actions = item.actions.map(a => ({ ...a, label: englishSize(a.label).replace(/^Tải Game/,'Download Game').replace(/^Tải game/,'Download game').replace(/^Tải IPA/,'Download IPA').replace(/^Tải Data/,'Download Data').replace(/^Tải gói texture HD/,'Download HD texture pack').replace(/^Tải data/,'Download data').replace(/^Tải DNS/,'Download DNS').replace(/^Tải Việt hoá \+ BLV tiếng Việt/,'Download Vietnamese localization + commentary') }));
       if (item.img) copy.alt = item.title + ' cover image';
       const phraseMap = [
         ['Người đánh giá báo game chạy tốt; không nêu FPS.','A reviewer reported that the game runs well; no FPS was specified.'],
