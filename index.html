@@ -289,6 +289,20 @@
       cursor: pointer;
     }
 
+    .new-year-banner {
+      display:flex; align-items:center; gap:.7rem; padding:.85rem 1rem;
+      margin:0 0 .75rem; border:1px solid rgba(251,191,36,.35); border-radius:var(--radius-sm);
+      background:linear-gradient(110deg,rgba(251,191,36,.12),rgba(236,72,153,.10) 55%,rgba(16,185,129,.10));
+      color:var(--text); box-shadow:0 8px 28px rgba(236,72,153,.08);
+    }
+    .new-year-banner .new-year-copy { line-height:1.55; font-size:.88rem; }
+    .new-year-banner .new-year-icon { font-size:1.35rem; flex:0 0 auto; }
+    .spring-petals { position:fixed; inset:0; overflow:hidden; z-index:80; pointer-events:none; }
+    .spring-petal { position:absolute; top:-5vh; left:var(--left); font-size:var(--size); opacity:0; animation:spring-petal-fall var(--duration) linear var(--delay) infinite; filter:drop-shadow(0 1px 3px rgba(0,0,0,.15)); }
+    @keyframes spring-petal-fall { 0% { transform:translate3d(0,-5vh,0) rotate(0deg); opacity:0; } 10% { opacity:.68; } 85% { opacity:.55; } 100% { transform:translate3d(var(--drift),110vh,0) rotate(420deg); opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .spring-petal { animation:none; display:none; } }
+    @media (max-width:600px) { .new-year-banner { align-items:flex-start; } }
+
     /* TOOLBAR 3 HÀNG kiểu iOSPorting */
     .toolbar {
       display: flex;
@@ -1396,6 +1410,11 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
       <div class="latest-games-track" id="latest-games-track" aria-label="Game mới cập nhật"></div>
       <div class="gp-thumbnails" id="gp-thumbnails" role="group" aria-label="Chọn game mới"></div>
     </section>
+
+    <div class="new-year-banner" id="new-year-banner" role="status">
+      <span class="new-year-icon" aria-hidden="true">🎉</span>
+      <span class="new-year-copy">Chúc mừng năm mới 2027! Chúc bạn một năm an khang, nhiều niềm vui và thật nhiều game hay 🌸</span>
+    </div>
 
     <div class="notice-banner" id="notice-banner" role="note">
       <span>ℹ</span>
@@ -2676,6 +2695,8 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
       const en = currentLanguage === 'en';
       const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
       if (en) {
+        const newYearCopy = document.querySelector('#new-year-banner .new-year-copy');
+        if (newYearCopy) newYearCopy.textContent = 'Happy New Year 2027! Wishing you health, happiness, and lots of great games 🌸';
         document.querySelector('#notice-banner span:nth-of-type(2)')?.replaceChildren(document.createTextNode('Game port guides, reviews, and updates — follow '), Object.assign(document.createElement('a'), { href:'https://t.me/Duc_Nguyen82', textContent:'Telegram', target:'_blank', rel:'noopener noreferrer' }), document.createTextNode(' for announcements.'));
         set('#huong-dan .section-head h2','🛠 Installation guide');
         const guide = document.querySelector('#huong-dan-ipa summary'); if (guide) guide.textContent = 'HOW TO INSTALL AN IPA GAME ON iOS (7 steps)';
@@ -2719,6 +2740,27 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
       const music = document.getElementById('music-toggle'); if(music) music.title=en?'Play or pause background music':'Phát hoặc tạm dừng nhạc nền';
       const searchClear = document.getElementById('search-clear'); if(searchClear) searchClear.setAttribute('aria-label',en?'Clear search':'Xóa tìm kiếm');
     }
+    function addSpringPetals() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('.spring-petals')) return;
+      const layer = document.createElement('div');
+      layer.className = 'spring-petals';
+      layer.setAttribute('aria-hidden', 'true');
+      const petals = ['🌸','🌸','🌼','🌸','🌺','🌸','🌼','🌸','🌺','🌸'];
+      petals.forEach((petal, i) => {
+        const node = document.createElement('span');
+        node.className = 'spring-petal';
+        node.textContent = petal;
+        node.style.setProperty('--left', ((i * 37 + 8) % 100) + 'vw');
+        node.style.setProperty('--size', (12 + (i % 3) * 3) + 'px');
+        node.style.setProperty('--duration', (13 + (i % 5) * 2) + 's');
+        node.style.setProperty('--delay', (-((i * 3) % 17)) + 's');
+        node.style.setProperty('--drift', (((i % 2) ? 1 : -1) * (20 + (i % 4) * 14)) + 'px');
+        layer.append(node);
+      });
+      document.body.append(layer);
+    }
+    addSpringPetals();
+
     function applyLanguage(lang) {
       currentLanguage = lang === 'en' ? 'en' : 'vi';
       localStorage.setItem('gpLanguage', currentLanguage);
