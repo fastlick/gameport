@@ -59,7 +59,7 @@ try {
  const bg=gameplay?'[0:v][3:v]overlay=0:30:eof_action=pass:repeatlast=0[canvas];[canvas]':'[0:v]';
  run('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=0x191325:s=1080x1920:r=60:d=30',
   '-f','concat','-safe','0','-i','layers','-i','mix.wav',...footage,
-  '-filter_complex',bg+'[1:v]overlay=0:0:format=auto,format=yuv420p[v]','-map','[v]','-map','2:a',
+  '-filter_complex',bg+'[1:v]overlay=0:0:format=auto,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.3,fps=60:start_time=0[v]','-map','[v]','-map','2:a',
   '-threads','4','-c:v','libx264','-preset','veryfast','-crf','17','-t','30','-c:a','aac','-b:a','224k','-movflags','+faststart',out]);
  const stats=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',out]));
  const v=stats.streams.find(s=>s.codec_type==='video');

@@ -83,3 +83,11 @@ test('Studio v2 creates distinct narration for new titles and the western edit',
  assert.ok(!lines.join(' ').includes('1899'));
  assert.equal(script(western,{}).length,10);
 });
+test('fallback trailers require validated host and title, gameplay wins',()=>{
+ const trailer={...movie,name:'Launch Trailer'};
+ const data={...detail,movies:[trailer]};
+ assert.equal(selectMovie(steamApp,data,true),trailer);
+ assert.equal(selectMovie(steamApp,{...data,movies:[trailer,movie]},true),movie);
+ assert.throws(()=>selectMovie(steamApp,{...data,name:'Another game'},true));
+ assert.throws(()=>selectMovie(steamApp,{...data,movies:[{...trailer,hls_h264:'https://example.com/film.m3u8'}]},true));
+});

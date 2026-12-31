@@ -16,13 +16,25 @@ export function exact(title,items){
  return matches[0];
 }
 
-export function selectMovie(app,data){
+export function selectMovie(app,data,allowTrailer=false){
  check(data?.type==='game' && data.steam_appid===app.id && norm(data.name)===norm(app.name),'Steam detail mismatch');
  const options=(data.movies||[]).filter(m=>m.hls_h264 && Number.isSafeInteger(m.id)
   && /\bgame\s*play\b/i.test(norm(m.name))
   && !/\b(cinematic|teaser|interview|soundtrack|behind the scenes|dlc|live action|non gameplay|review)\b/.test(norm(m.name)));
  const movie=options.find(m=>/walkthrough|demo|in action|extended/i.test(m.name))||options[0];
+ if(!movie && allowTrailer){
+  const trailers=(data.movies||[]).filter(m=>m.hls_h264 && Number.isSafeInteger(m.id)
+    && /\btrailer\b/i.test(norm(m.name))
+    && !/\b(interview|soundtrack|dlc|behind the scenes|live action|teaser|review)\b/.test(norm(m.name)));
+  const trailer=trailers.find(m=>/launch|official/i.test(m.name))||trailers[0];
+  check(trailer,'No matching trailer');
+  checkCDN(trailer,app);
+  return trailer;
+ }
  check(movie,'No labelled gameplay');
+ return checkCDN(movie,app);
+}
+function checkCDN(movie,app){
  const u=new URL(movie.hls_h264);
  check(u.protocol==='https:' && !u.username && !u.password && !u.port &&
   /^(video|video\.akamai|video\.fastly|video\.cloudflare)\.steamstatic\.com$/.test(u.hostname) &&
@@ -105,7 +117,10 @@ export async function source(item,work,ratios=[.59,.28]){
  const term=item.title.trim().replace(/\s*\((?:ps[345]|appstore|ios port)\)\s*$/i,'').trim();
  const search=await api('storesearch/?term='+encodeURIComponent(term)+'&l=english&cc=US');
  const app=exact(term,search.items);
- const movie=selectMovie(app,(await api('appdetails?appids='+app.id))[app.id]?.data);
+ const details=(await api('appdetails?appids='+app.id))[app.id]?.data;
+ let movie,kind='steam';
+ try { movie=selectMovie(app,details); }
+ catch(e){ movie=selectMovie(app,details,true);kind='trailer'; }
  const base=movie.hls_h264;
  const media=relative(base,variant((await get(base)).toString()));
  const playlist=(await get(media)).toString();
@@ -120,7 +135,7 @@ export async function source(item,work,ratios=[.59,.28]){
    const input=join(work,'raw.mp4');
    writeFileSync(input,Buffer.concat(chunks));
    prepare(input,work);
-   return {kind:'steam',source:'https://store.steampowered.com/app/'+app.id+'/',
+   return {kind,source:'https://store.steampowered.com/app/'+app.id+'/',
      title:app.name,movie:movie.name,movieId:movie.id,offset,playlist:base};
   }catch(e){failure=e;}
  }
