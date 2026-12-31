@@ -91,3 +91,9 @@ test('fallback trailers require validated host and title, gameplay wins',()=>{
  assert.throws(()=>selectMovie(steamApp,{...data,name:'Another game'},true));
  assert.throws(()=>selectMovie(steamApp,{...data,movies:[{...trailer,hls_h264:'https://example.com/film.m3u8'}]},true));
 });
+test('keep long edition names intact and never cut download sizes',()=>{
+ const title='NieR:Automata – The End of YoRHa Edition';
+ const list=script('nier',{title,genre:'Nhập vai',summary:'Một cuộc phiêu lưu.',info:[['Dung lượng','IPA 93,3 MB · Data 10,8 GB']]});
+ assert.ok(list.join(' ').startsWith(title));
+ assert.ok(list.includes('Dung lượng • IPA 93,3 MB · Data 10,8 GB'));
+});
