@@ -15,7 +15,7 @@ export async function panels(work,brief){
   const list=[];
   for(let n=0;n<1800;){
    const t=n/60;
-   const dynamic=t<.5 || t>=26.3&&t<26.8 || brief.words.some(([s])=>t>=s-.23&&t<s+.12);
+   const dynamic=t<3.25 || t>=26.3&&t<26.8 || brief.words.some(([s])=>t>=s-.23&&t<s+.12);
    const step=Math.min(dynamic?2:12,1800-n);
    await page.evaluate(t=>window.frame(t),t);
    await page.screenshot({path:join(work,n+'.png'),omitBackground:true,optimizeForSpeed:true});

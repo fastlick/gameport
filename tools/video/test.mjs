@@ -97,3 +97,10 @@ test('keep long edition names intact and never cut download sizes',()=>{
  assert.ok(list.join(' ').startsWith(title));
  assert.ok(list.includes('Dung lượng • IPA 93,3 MB · Data 10,8 GB'));
 });
+import {intro} from './studio.mjs';
+test('same brand hook with different color themes for different game genres',()=>{
+ const race=intro({genre:'Đua xe'}),adventure=intro({genre:'Phiêu lưu'});
+ assert.equal(race.hook,adventure.hook);
+ assert.notEqual(race.tone,adventure.tone);
+ assert.notEqual(intro({west:true,genre:'Thế giới mở'}).tone,adventure.tone);
+});

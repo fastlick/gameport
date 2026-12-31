@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import chromium from '@sparticuz/chromium';
 import QRCode from 'qrcode';
 import {cut} from './cut.mjs';
-import {script,western} from './studio.mjs';
+import {script,western,intro} from './studio.mjs';
 import {panels} from './panels.mjs';
 import { appendFileSync } from 'node:fs';
 import { catalog,copy } from './catalog.mjs';
@@ -31,12 +31,14 @@ try {
  brief.footage=media.kind;
  console.log('Footage',JSON.stringify(media));
  brief.west=item.id===western;
+ brief.opening=intro(brief);
  const python=process.env.MUSIC_PYTHON||'python3';
- writeFileSync(join(work,'lines.json'),JSON.stringify(script(item.id,brief)));
+ writeFileSync(join(work,'lines.json'),JSON.stringify(brief.west?script(item.id,brief):[brief.opening.hook,...script(item.id,brief)]));
  run(python,[resolve('speech.py')]);
  run(python,[resolve('music.py')]);
  brief.words=JSON.parse(readFileSync(join(work,'words.json')));
  brief.videoSeconds=gameplay?Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',join(work,'movie.mp4')])):0;
+ if(gameplay)run('ffmpeg',['-v','error','-i','movie.mp4','-t','3.2','-vf','fps=30,scale=810:990','-q:v','2','-start_number','0','scene/shot%d.jpg']);
  const text=JSON.stringify(brief).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
  writeFileSync(join(project,'index.html'),readFileSync('template.html','utf8').replace('__GAME_JSON__',()=>text));
  copyFileSync('../../avatar.webp',join(project,'avatar.webp'));
@@ -67,7 +69,7 @@ try {
    !stats.streams.some(s=>s.codec_name==='aac'&&+s.duration>=29.95)) throw Error('Unexpected media format');
  run('ffmpeg',['-xerror','-v','error','-i',out,'-f','null','-']);
  writeFileSync(resolve('out',item.id+'.json'),JSON.stringify({
-  game:item.id,...media,seconds:brief.videoSeconds,studio:2,voice:"Piper vi_VN-vais1000-medium, VAIS 1000 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium",captions:brief.words,sourceAudio:false,
+  game:item.id,...media,seconds:brief.videoSeconds,studio:2.1,voice:"Piper vi_VN-vais1000-medium, VAIS 1000 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium",captions:brief.words,sourceAudio:false,
   review:'Check source, edition, footage and reuse rights before publishing. No iPhone performance claim.'
  },null,2));
  if(process.env.GITHUB_STEP_SUMMARY){

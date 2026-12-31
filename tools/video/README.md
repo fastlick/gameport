@@ -1,8 +1,9 @@
-# GamePort Studio v2.0
+# GamePort Studio v2.1
 
+Intro « Tối nay chơi gì? » dài 3 giây. Khung điện thoại phát cảnh từ clip đã chọn rồi chuyển sang video chính. Tên và thể loại lấy từ danh mục. Màu nhấn do intro() trong studio.mjs chọn. Thiếu video thì dùng thẻ thông tin.
 Mỗi ID mới trong nhóm games hoặc online của index.html tạo một video dọc 30 giây. GitHub Actions so sánh với bản trước khi push lên main. Workflow thêm bằng Issue gọi lại đúng commit vừa ghi. Chỉnh sửa, sắp xếp lại hoặc thêm ứng dụng không tạo video.
 
-Mở Actions → GamePort Studio v2.0 → Run workflow và điền ID sau dấu # để dựng lại. Một commit thay đổi công cụ với thông điệp studio-preview/ID cũng có thể dựng thử khi không có game mới.
+Mở Actions → GamePort Studio v2.1 → Run workflow và điền ID sau dấu # để dựng lại. Một commit thay đổi công cụ với thông điệp studio-preview/ID cũng có thể dựng thử khi không có game mới.
 
 Artifacts riêng cho từng game gồm MP4 H.264 1080×1920, 60 fps, AAC và JSON nguồn, lời đọc, thời gian. Lưu 30 ngày. Không tự đăng lên mạng xã hội. Kiểm tra quyền sử dụng, phát âm tên riêng, vùng cắt dọc và phiên bản game trước khi xuất bản.
 

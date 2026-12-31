@@ -4,7 +4,7 @@ from scipy.io import wavfile
 from subprocess import run
 voice=PiperVoice.load(os.environ['VOICE_MODEL'])
 lines=json.load(open('lines.json'))
-starts=[.35,3.35,5.65,9.7,12.65,15.15,17.55,20.65,23.55,26.6] if os.environ['GAME_ID']=='red-dead-redemption-2' else [.25+i*26.35/(len(lines)-1) for i in range(len(lines))]
+starts=[.35,3.35,5.65,9.7,12.65,15.15,17.55,20.65,23.55,26.6] if os.environ['GAME_ID']=='red-dead-redemption-2' else [.25]+[3.25+i*23.35/(len(lines)-2) for i in range(len(lines)-1)]
 json.dump(list(zip(starts,lines)),open('words.json','w'))
 for i,line in enumerate(lines):
  s=line.replace('GamePort','Gêm Po').replace('1899','một nghìn tám trăm chín mươi chín')

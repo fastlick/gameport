@@ -19,12 +19,42 @@ article{position:absolute;left:76px;width:860px;top:1384px;font-size:61px;line-h
 footer{top:1640px;font:700 26px 'Space Grotesk';letter-spacing:2px}footer i{height:6px;background:#ffffff40;flex:1}u{display:block;height:100%;background:var(--hot);transform-origin:left}
 aside{position:absolute;inset:260px 64px auto;height:605px;border:solid #fff9;border-width:3px 0;mask:linear-gradient(90deg,black 54px,transparent 54px calc(100% - 54px),black 0)}
 #info{position:absolute;top:400px;left:70px;width:910px;font-size:58px;overflow-wrap:anywhere}
+#intro{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 75% 38%,#352363 0%,transparent 53%),radial-gradient(ellipse at 18% 50%,#005d64,transparent 48%),#060a21;text-align:center}
+#rings{position:absolute;inset:-80px;background:repeating-radial-gradient(ellipse 840px 290px at 34% 55%,transparent 0 35px,#6be9ec25 36px 38px);transform:rotate(-16deg);mask:linear-gradient(transparent 28%,black 52%,transparent 85%)}
+#brand,#nav{display:flex;align-items:center;justify-content:center;font:700 54px 'Space Grotesk';letter-spacing:-3px}
+#brand{margin:111px auto 56px}
+#intro img.logo{width:83px;border-radius:21px;margin-right:18px}
+#intro em{color:#34ffcf;font-style:normal}
+#question{font-size:151px;line-height:1.13;letter-spacing:-10px}
+#question em{display:block}
+#device{position:absolute;top:695px;left:114px;width:852px;height:1680px;border-radius:120px;background:linear-gradient(110deg,#788490,#f6ffff 25%,#79808a 44%,#f8f9ff 62%,#45546a);box-shadow:0 60px 100px #0009;padding:12px}
+#glass{height:100%;border-radius:110px;overflow:hidden;border:17px solid #060711;background:#0e111d}
+#notch{width:226px;height:58px;border-radius:32px;background:#030409;margin:15px auto}
+#nav{justify-content:start;padding:18px 40px;font-size:41px;letter-spacing:-2px}
+#nav img.logo{width:62px}
+#genre{margin-left:auto;padding:12px 21px;background:var(--tone);color:#090916;border-radius:50px;font:800 24px 'Be Vietnam Pro';letter-spacing:0;max-width:360px}
+#screen{position:relative;height:970px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,var(--tone),#090c17 68%)}
+#shot{width:100%;height:100%;object-fit:cover}
+#screen:after{content:'';position:absolute;inset:0;background:linear-gradient(#05061070,transparent 21%,transparent 30%,#090912de 66%,#090a14 79%)}
+#caption{position:absolute;left:42px;right:42px;top:445px;text-align:left;z-index:1}
+#source{color:var(--tone);font:700 28px 'Space Grotesk';letter-spacing:4px}
+#name{font-size:81px;line-height:1.08;letter-spacing:-4px;margin:20px 0;text-wrap:balance;overflow-wrap:anywhere}
+#meter{background:#ffffff60;height:6px;width:96%;margin-top:40px}
+#meter div{height:100%;background:var(--tone);transform-origin:left}
 </style>
 <main data-composition-id="gameport" data-duration="30" data-start="0" data-width="1080" data-height="1920">
 <aside></aside><div id="info"></div><div id="end">QUÉT MÃ ĐỂ XEM GAME<img src="link.png"><span>fastlick.github.io/gameport</span></div>
 <header><img src="avatar.webp">GamePort<small></small></header>
 <section><label></label><h1></h1></section>
 <article></article><footer>01<i><u></u></i>GP // 02</footer>
+<div id="intro">
+<div id="rings"></div>
+<div id="brand"><img class="logo" src="avatar.webp">Game<em>Port</em></div>
+<div id="question">Tối nay<em>chơi gì?</em></div>
+<div id="device"><div id="glass"><div id="notch"></div>
+<div id="nav"><img class="logo" src="avatar.webp">Game<em>Port</em><div id="genre"></div></div>
+<div id="screen"><img id="shot" alt=""><div id="caption"><div id="source"></div><div id="name"></div><div id="meter"><div></div></div></div></div>
+</div></div></div>
 </main>
 <script>
 const b=__GAME_JSON__,q=s=>document.querySelector(s),tl=gsap.timeline({paused:true});window.__timelines={gameport:tl};
@@ -41,7 +71,26 @@ b.words.forEach(([t,line],i)=>{
  tl.set('article',{textContent:line},t-.12).fromTo('article',{x:38,opacity:0},{x:0,opacity:1,duration:.16,immediateRender:false},t-.12);
  tl.set('footer',{attr:{'data-step':i}},t-.12);
 });
-window.frame=t=>{
+q('#intro').style.setProperty('--tone',b.opening.tone);
+q('#name').textContent=b.title;
+q('#genre').textContent=b.genre;
+q('#source').textContent=q('small').textContent;
+if(!b.videoSeconds)q('#shot').hidden=true;
+tl.from('#question',{scale:.88,y:44,duration:.35,ease:'back.out(1.6)'},0)
+ .from('#question em',{opacity:.3,y:40,duration:.28},.05)
+ .fromTo('#device',{y:540,rotation:3},{y:0,rotation:-6,duration:.63,ease:'power3.out'},0)
+ .to('#device',{rotation:3,y:-50,duration:1.33,ease:'sine.inOut'},.63)
+ .to('#device',{rotation:0,y:-90,duration:.38},1.96)
+ .to('#device',{scale:1.52,y:-545,duration:.61,ease:'power3.inOut'},2.34)
+ .to('#caption',{opacity:0,duration:.26},2.42)
+ .to('#intro',{opacity:0,duration:.21},2.78)
+ .set('#intro',{display:'none'},3)
+ .from('#meter div',{scaleX:0,duration:2.52,ease:'none'},0);
+window.frame=async t=>{
+ if(t<3){
+  fit(q('#name'),206,31);
+  if(b.videoSeconds){const shot=q('#shot');shot.src='shot'+Math.round(t*30)+'.jpg';await shot.decode()}
+ }
  tl.seek(t);if(!b.west)fit(title,420,42);
  const a=q('article');a.style.fontSize='61px';fit(a,215,37);
  const j=Number(q('footer').dataset.step||0);
