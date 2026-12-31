@@ -1,28 +1,26 @@
-# GamePort Video
+# GamePort Studio v2.0
 
-Khi có game mới trên main, mở [Actions](https://github.com/fastlick/gameport/actions) và chọn lần chạy GamePort Video hoặc Add game from issue tương ứng. Tải từng MP4 trong Artifacts (GitHub đóng gói ZIP, cần đăng nhập, lưu tối đa 30 ngày). Không tự đăng lên website hoặc mạng xã hội.
+Mỗi ID mới trong nhóm games hoặc online của index.html tạo một video dọc 30 giây. GitHub Actions so sánh với bản trước khi push lên main. Workflow thêm bằng Issue gọi lại đúng commit vừa ghi. Chỉnh sửa, sắp xếp lại hoặc thêm ứng dụng không tạo video.
 
-- Push trực tiếp dùng nội dung index.html trước và sau cả lần push. Biểu mẫu Issues gọi chung workflow với SHA vừa ghi và so với commit cha. Chỉ tính ID mới trong games hoặc online. Đổi ID hoặc xóa rồi thêm lại ở lần push khác được tính là thêm mới. Giữ nguyên ID khi sửa tên và cập nhật link. Không dùng games.json.
-- Để dựng lại, vào [GamePort Video](https://github.com/fastlick/gameport/actions/workflows/gameport-video.yml) → Run workflow, chọn main và nhập phần sau dấu # trên trang chi tiết, ví dụ `lego-2k-drive`. Không nhập cả URL. Nếu chỉ sửa chữ, workflow có thể hiện dấu tích xanh mà không có MP4.
-- Video 16 giây dùng logo, đồ họa tay cầm, mô tả tiếng Việt, thông tin hiện có và QR mở trang game. Có thể chèn gameplay từ clip của bạn hoặc video giới thiệu trên Steam. Không tải tệp cài đặt game. Kiểm tra nội dung và quyền sử dụng trước khi đăng. Thiếu trường thì ẩn, mô tả dài được rút gọn. Không suy ra FPS hoặc tương thích.
-- Mỗi ID chạy độc lập. Nếu nguồn HTML đổi cấu trúc hoặc ID trùng/sai, xem lỗi ở detect. Sửa nguồn rồi chạy thủ công theo ID nếu cần. Chỉ dùng chữ Latin, chữ số, gạch nối hoặc gạch dưới cho ID, bắt đầu bằng chữ hoặc số.
+Mở Actions → GamePort Studio v2.0 → Run workflow và điền ID sau dấu # để dựng lại. Một commit thay đổi công cụ với thông điệp studio-preview/ID cũng có thể dựng thử khi không có game mới.
 
-## Cách chọn gameplay
+Artifacts riêng cho từng game gồm MP4 H.264 1080×1920, 60 fps, AAC và JSON nguồn, lời đọc, thời gian. Lưu 30 ngày. Không tự đăng lên mạng xã hội. Kiểm tra quyền sử dụng, phát âm tên riêng, vùng cắt dọc và phiên bản game trước khi xuất bản.
 
-1. Nếu có `tools/video/clips/<id>.mp4`, dùng 9,5 giây đầu của clip đó. Nên dùng bản quay ngang đã cắt sẵn, dài ít nhất 10 giây. Kho mã công khai, chỉ đưa vào clip bạn được phép chia sẻ. Có thể thêm cùng commit với game mới hoặc chạy lại theo ID nếu cập nhật clip cho game cũ. Clip tự cung cấp bị lỗi sẽ chuyển sang bản chữ.
-2. Nếu chưa có clip, tìm trên Steam Store theo tên tiếng Anh của game. Chỉ nhận một kết quả khớp chính xác sau khi chuẩn hóa dấu câu, ký hiệu thương hiệu và hậu tố nền tảng trong ngoặc. Kiểm tra lại tên, loại và mã ứng dụng. Không tự thay thế bằng bản khác, DLC hay phần tiếp theo.
-3. Tìm video có chữ Gameplay trong tên, ưu tiên walkthrough hoặc demo. Bỏ qua video quảng bá chung và phim giới thiệu điện ảnh. Chỉ lấy các đoạn HLS công khai của chính ứng dụng trên CDN Steam, ưu tiên 720p. Nếu đoạn ở khoảng 59% không đạt thì thử khoảng 28%. Không dùng âm thanh nguồn.
-4. Kiểm tra độ dài, độ sáng và chuyển động. Từ giây 3 đến 12,5, FFmpeg ghép khung hình 1024 × 576 giữ nguyên tỉ lệ vào bố cục HyperFrames. Tên nguồn xuất hiện ngay trên khung. Không có nguồn phù hợp, lỗi mạng, lỗi giải mã hoặc hai đoạn không đạt thì xuất bản đồ họa cũ.
-5. Artifact gồm MP4 và JSON. Xem `kind` (steam, local, fallback), `source`, `movie`, `offset` tính bằng giây hoặc `reason` nếu dùng bản chữ. Xem lại đoạn trích và quyền sử dụng trước khi đăng. Nhãn của nhà phát hành và chuyển động không đảm bảo không có đoạn cắt cảnh. Clip Steam không chứng minh khả năng chạy trên iPhone.
+- Ưu tiên tools/video/clips/ID.mp4 (ít nhất 9,5 giây, có chuyển động). Dùng 8,8 giây đầu. Các đoạn còn lại dùng thông tin danh mục.
+- Với Steam, yêu cầu duy nhất một game trùng tên, phim có nhãn gameplay. Thử ba vị trí, mỗi đoạn 8,8 giây. Khi không đủ nguồn, hiển thị thẻ thông tin cho thời gian còn lại. Không suy diễn hiệu năng trên iPhone.
+- Riêng red-dead-redemption-2 dùng 10 đoạn trailer Steam 256768270, nhãn trailer và kịch bản riêng. Chỉnh studio.mjs, cut.mjs và speech.py nếu bổ sung kịch bản thủ công.
+- HyperFrames dùng template.html và GSAP. panels.mjs lấy mẫu các lớp chữ trong Chromium bằng Puppeteer. FFmpeg ghép video nền 60 fps, nguồn thấp hơn được lặp khung hình. Nhạc tổng hợp tại chỗ, tắt âm thanh nguồn.
+- Piper vi_VN-vais1000-medium, dữ liệu [VAIS 1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [model card](https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD). Giọng đọc tổng hợp, đã phối với nhạc.
 
-## Kiểm tra cục bộ trên Linux x64
+Chạy trên Ubuntu 24.04, Node 24, Python 3.12, python3-venv và FFmpeg, từ tools/video trong môi trường dựng cô lập.
 
-Cần Node 24, curl, FFmpeg, Python 3 với numpy và scipy. Chạy từ tools/video.
-
-```sh
+```bash
 npm ci --ignore-scripts
 node --test test.mjs
-GAME_ID=stray node render.mjs
+export RUNNER_TEMP=$(mktemp -d)
+export GITHUB_ENV="$RUNNER_TEMP/env"
+bash voice.sh
+export VOICE_MODEL="$RUNNER_TEMP/voice.onnx"
+export MUSIC_PYTHON="$RUNNER_TEMP/gp-voice/bin/python"
+GAME_ID=red-dead-redemption-2 node render.mjs
 ```
-
-Đầu ra ở out/. Xem template.html để đổi đồ họa, music.py để đổi nhạc và catalog.mjs để đổi cách đọc dữ liệu. Phiên bản HyperFrames, Chromium và phông chữ nằm trong package-lock.json.

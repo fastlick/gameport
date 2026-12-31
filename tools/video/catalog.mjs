@@ -54,7 +54,7 @@ export function copy(game) {
   };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const current = catalog(readFileSync('../../index.html','utf8'));
   const before = process.env.BASELINE;
   const ids = select(current,before ? catalog(readFileSync(before,'utf8')) : null,process.env.GAME_ID);

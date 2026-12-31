@@ -74,3 +74,12 @@ test('reject blank or frozen samples',()=>{
  for(let i=0;i<38;i++)frames.fill(55+i*3,i*5184,(i+1)*5184);
  assert.equal(moving(frames),true);
 });
+
+import {script,western} from './studio.mjs';
+test('Studio v2 creates distinct narration for new titles and the western edit',()=>{
+ const lines=script('racing',copy(game));
+ assert.ok(lines.length>=4&&lines.length<=10);
+ assert.equal(lines[0],game.title);
+ assert.ok(!lines.join(' ').includes('1899'));
+ assert.equal(script(western,{}).length,10);
+});

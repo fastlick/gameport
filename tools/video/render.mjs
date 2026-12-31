@@ -4,7 +4,9 @@ import { resolve,join } from 'node:path';
 import { tmpdir } from 'node:os';
 import chromium from '@sparticuz/chromium';
 import QRCode from 'qrcode';
-import { source,seconds } from './footage.mjs';
+import {cut} from './cut.mjs';
+import {script,western} from './studio.mjs';
+import {panels} from './panels.mjs';
 import { appendFileSync } from 'node:fs';
 import { catalog,copy } from './catalog.mjs';
 
@@ -19,7 +21,7 @@ const out=resolve('out',item.id+'.mp4');
 const run=(bin,args)=>execFileSync(bin,args,{cwd:work,stdio:'inherit'});
 try {
  let media;
- try { media=await source(item,work); }
+ try { media=await cut(item,work); }
  catch(err){
   const reason=err.message.split('\n')[0].slice(0,210);
   console.warn('Using text version:',reason);
@@ -28,6 +30,13 @@ try {
  const gameplay=media.kind!=='fallback';
  brief.footage=media.kind;
  console.log('Footage',JSON.stringify(media));
+ brief.west=item.id===western;
+ const python=process.env.MUSIC_PYTHON||'python3';
+ writeFileSync(join(work,'lines.json'),JSON.stringify(script(item.id,brief)));
+ run(python,[resolve('speech.py')]);
+ run(python,[resolve('music.py')]);
+ brief.words=JSON.parse(readFileSync(join(work,'words.json')));
+ brief.videoSeconds=gameplay?Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',join(work,'movie.mp4')])):0;
  const text=JSON.stringify(brief).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
  writeFileSync(join(project,'index.html'),readFileSync('template.html','utf8').replace('__GAME_JSON__',()=>text));
  copyFileSync('../../avatar.webp',join(project,'avatar.webp'));
@@ -45,26 +54,24 @@ try {
  await QRCode.toFile(join(project,'link.png'),brief.url,{scale:18,margin:4,errorCorrectionLevel:'M',color:{dark:'#070921'}});
  process.env.HYPERFRAMES_BROWSER_PATH=await chromium.executablePath();
  process.env.DO_NOT_TRACK='1';
- run(process.env.MUSIC_PYTHON || 'python3',[resolve('music.py')]);
- const cli=resolve('node_modules/.bin/hyperframes');
- run(cli,['render',project,'--strict','--no-browser-gpu','--workers','2','--fps','30','--output',join(work,'video.mp4')]);
- const video=gameplay ? ['-i','clip.mp4','-filter_complex',
-  "[2:v]fade=t=in:d=0.17,fade=t=out:st=9.3:d=0.2,setpts=PTS-STARTPTS+3/TB[play];[0:v][play]overlay=x=28:y=418:eof_action=pass:repeatlast=0:enable='gte(t,3)*lt(t,12.5)'[v]",
-  '-map','[v]','-c:v','libx264','-preset','veryfast','-threads','3','-crf','17','-pix_fmt','yuv420p']
-  : ['-map','0:v','-c:v','copy'];
- run('ffmpeg',['-v','error','-y','-i','video.mp4','-i','beat.wav',...video,'-map','1:a',
-  '-af','volume=-1dB','-c:a','aac','-b:a','224k','-movflags','+faststart',out]);
+ await panels(work,brief);
+ const footage=gameplay?['-i','movie.mp4']:[];
+ const bg=gameplay?'[0:v][3:v]overlay=0:30:eof_action=pass:repeatlast=0[canvas];[canvas]':'[0:v]';
+ run('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=0x191325:s=1080x1920:r=60:d=30',
+  '-f','concat','-safe','0','-i','layers','-i','mix.wav',...footage,
+  '-filter_complex',bg+'[1:v]overlay=0:0:format=auto,format=yuv420p[v]','-map','[v]','-map','2:a',
+  '-threads','4','-c:v','libx264','-preset','veryfast','-crf','17','-t','30','-c:a','aac','-b:a','224k','-movflags','+faststart',out]);
  const stats=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',out]));
  const v=stats.streams.find(s=>s.codec_type==='video');
- if(v?.codec_name!=='h264'||v.width!==1080||v.height!==1920||+v.nb_frames!==480||
-   !stats.streams.some(s=>s.codec_name==='aac'&&+s.duration>=15.95)) throw Error('Unexpected media format');
+ if(v?.codec_name!=='h264'||v.width!==1080||v.height!==1920||+v.nb_frames!==1800||
+   !stats.streams.some(s=>s.codec_name==='aac'&&+s.duration>=29.95)) throw Error('Unexpected media format');
  run('ffmpeg',['-xerror','-v','error','-i',out,'-f','null','-']);
  writeFileSync(resolve('out',item.id+'.json'),JSON.stringify({
-  game:item.id,...media,seconds:gameplay?seconds:0,sourceAudio:false,
+  game:item.id,...media,seconds:brief.videoSeconds,studio:2,voice:"Piper vi_VN-vais1000-medium, VAIS 1000 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium",captions:brief.words,sourceAudio:false,
   review:'Check source, edition, footage and reuse rights before publishing. No iPhone performance claim.'
  },null,2));
  if(process.env.GITHUB_STEP_SUMMARY){
-  const note=gameplay ? (media.kind==='steam' ? 'Steam • '+media.source : 'Clip GamePort') : 'Không có clip phù hợp, đã dựng bản chữ.';
+  const note=gameplay ? (media.kind!=='local' ? 'Steam • '+media.source : 'Clip GamePort') : 'Không có clip phù hợp, đã dựng bản chữ.';
   appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### '+item.id+'\n'+note+'\n');
  }
  console.log('Verified '+out);

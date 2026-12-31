@@ -95,7 +95,7 @@ function prepare(input,work){
  check(Number(frames)===285,'Clip shorter than 9.5 seconds');
  check(moving(ff(['-i',clip,'-vf','fps=4,scale=96:54,format=gray','-f','rawvideo','-'])),'Dark or static segment');
 }
-export async function source(item,work){
+export async function source(item,work,ratios=[.59,.28]){
  const file=resolve('clips',item.id+'.mp4');
  if(existsSync(file)){
   check(lstatSync(file).isFile(),'Local clip must be a regular file');
@@ -110,7 +110,7 @@ export async function source(item,work){
  const media=relative(base,variant((await get(base)).toString()));
  const playlist=(await get(media)).toString();
  let failure;
- for(const ratio of [.59,.28]){
+ for(const ratio of ratios){
   try{
    const {names,offset}=windowAt(playlist,ratio);
    const urls=names.map(n=>relative(media,n));
@@ -125,4 +125,15 @@ export async function source(item,work){
   }catch(e){failure=e;}
  }
  throw failure;
+}
+
+// Editorial cut of the 60 FPS trailer identified by Steam movie 256768270.
+export async function westernTrailer(work){
+ const root='https://video.akamai.steamstatic.com/store_trailers/1174180/254597/faa95c66c77c5e0c75488d220c73e90ef869399b/1750634152/dash_h264/';
+ const chunks=[await get(root+'init-stream1.m4s')];
+ for(let n=1;n<=16;n+=4){
+  chunks.push(...await Promise.all([0,1,2,3].map(k=>get(root+'chunk-stream1-'+String(n+k).padStart(5,'0')+'.m4s',6000000))));
+ }
+ writeFileSync(join(work,'raw.mp4'),Buffer.concat(chunks));
+ return {kind:'trailer',source:'https://store.steampowered.com/app/1174180/',movieId:256768270};
 }
