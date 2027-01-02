@@ -2538,6 +2538,37 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
         ]
       },
       {
+      {
+        id: 'miku-gamepad-v1-1',
+        category: 'apps',
+        tag: 'Ứng dụng',
+        genre: 'Tiện ích',
+        title: 'Miku Gamepad',
+        img: './images/miku-gamepad.png',
+        alt: 'Biểu tượng Miku Gamepad',
+        fit: 'contain',
+        icon: '🎮',
+        version: '1.1',
+        badges: ['IPA chưa ký', 'iPhone/iPad'],
+        summary: 'Miku Gamepad phiên bản 1.1 dành cho iPhone và iPad. Tệp IPA chưa ký nên cần cài qua SideStore hoặc AltStore.',
+        list: [
+          'IPA chưa ký: cần SideStore hoặc AltStore để ký và cài; không thể cài bằng cách mở tệp trong Files.',
+          '1. Tải IPA và lưu vào ứng dụng Tệp trên iPhone/iPad.',
+          '2. Mở SideStore → My Apps → dấu +, rồi chọn MikuGamepad_v1.1_Unsigned.ipa.',
+          '3. Chờ SideStore ký và cài đặt xong, sau đó mở Miku Gamepad từ Màn hình chính.',
+          '4. Trước khi chữ ký hết hạn, mở SideStore và làm mới ứng dụng theo hướng dẫn của SideStore.'
+        ],
+        listEn: [
+          'This IPA is unsigned. Use SideStore or AltStore to sign and install it; opening it directly in Files will not install it.',
+          '1. Download the IPA and save it in the Files app on your iPhone or iPad.',
+          '2. Open SideStore → My Apps → +, then select MikuGamepad_v1.1_Unsigned.ipa.',
+          '3. Wait for SideStore to sign and install it, then open Miku Gamepad from the Home Screen.',
+          '4. Before the signature expires, open SideStore and refresh the app using SideStore’s instructions.'
+        ],
+        actions: [
+          { label: 'Tải IPA v1.1', href: './downloads/MikuGamepad_v1.1_Unsigned.ipa', primary: true, download: true }
+        ]
+      },
         id: 'get-more-ram',
         category: 'apps',
         tag: 'Ứng dụng',
@@ -2632,6 +2663,7 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
     };
     const genreEn = { 'Đối kháng':'Fighting','Nhập vai':'RPG','Phiêu lưu':'Adventure','Hành động':'Action','Thể thao':'Sports','Thế giới mở':'Open world','Kinh dị':'Horror','Bắn súng':'Shooter','Đua xe':'Racing','MOBA':'MOBA','Tiện ích':'Utilities' };
     const textEn = {
+      'miku-gamepad-v1-1':'Miku Gamepad version 1.1 for iPhone and iPad. This IPA is unsigned, so install it with SideStore or AltStore.',
       '007-james-bond-nightfire':'Play as secret agent James Bond in a mission to investigate an industrialist and a plot to seize control of a defence satellite. Complete action missions with weapons and spy gadgets; the game also includes multiplayer.',
 
       'red-dead-redemption-2':'Follow Arthur Morgan and the Van der Linde gang as they struggle to survive in the American West at the end of the 19th century. Explore a vast open world, hunt, ride, and make choices that shape the story.',
@@ -2683,6 +2715,7 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
     function localizedItem(item) {
       if (currentLanguage !== 'en') return item;
       const copy = { ...item, summary: textEn[item.id] || item.summary, tag: item.tag === 'Ứng dụng' ? 'App' : item.tag, genre: genreEn[item.genre] || item.genre };
+      if (item.listEn) copy.list = item.listEn;
       if (item.badges) copy.badges = item.badges.map(b => ({ 'Bóng đá':'Football','Menu iOS':'iOS menu','Bên thứ 3':'Third party','Quản lý tệp':'File manager','Tiện ích':'Utility','Hành động':'Action','Thế giới mở':'Open world','Đối kháng':'Fighting' }[b] || b));
       const englishSize = value => value.replace(/(\d),(\d+)(?=\s*(?:KB|MB|GB|TB)\b)/gi, '$1.$2');
       if (item.size) copy.size = englishSize(item.size);
