@@ -2550,20 +2550,22 @@ html[data-theme="dark"] body { background:linear-gradient(180deg,#253f58 0,#182a
         icon: '🎮',
         version: '1.1',
         badges: ['IPA chưa ký', 'iPhone/iPad'],
-        summary: 'Miku Gamepad phiên bản 1.1 dành cho iPhone và iPad. Tệp IPA chưa ký nên cần cài qua SideStore hoặc AltStore.',
+        summary: 'Miku Gamepad phiên bản 1.1 dành cho iPhone và iPad. Tệp IPA chưa ký; có thể cài bằng ESign, LCSign, KSign, SideStore hoặc AltStore.',
         list: [
-          'IPA chưa ký: cần SideStore hoặc AltStore để ký và cài; không thể cài bằng cách mở tệp trong Files.',
+          'IPA chưa ký; dùng một trong các cách ESign, LCSign, KSign, SideStore hoặc AltStore để ký và cài. Không thể cài chỉ bằng cách mở tệp trong Files.',
           '1. Tải IPA và lưu vào ứng dụng Tệp trên iPhone/iPad.',
-          '2. Mở SideStore → My Apps → dấu +, rồi chọn MikuGamepad_v1.1_Unsigned.ipa.',
-          '3. Chờ SideStore ký và cài đặt xong, sau đó mở Miku Gamepad từ Màn hình chính.',
-          '4. Trước khi chữ ký hết hạn, mở SideStore và làm mới ứng dụng theo hướng dẫn của SideStore.'
+          '2. Với ESign, LCSign hoặc KSign: nhập IPA, ký bằng chứng chỉ hợp lệ rồi chọn cài đặt.',
+          '3. Với SideStore hoặc AltStore: vào My Apps → dấu +, rồi chọn MikuGamepad_v1.1_Unsigned.ipa.',
+          '4. Chờ cài xong rồi mở Miku Gamepad từ Màn hình chính. Nếu iOS yêu cầu tin cậy nhà phát triển, làm theo hướng dẫn hiển thị trên thiết bị.',
+          '5. Làm mới ứng dụng theo hạn chữ ký của phương thức bạn dùng.'
         ],
         listEn: [
-          'This IPA is unsigned. Use SideStore or AltStore to sign and install it; opening it directly in Files will not install it.',
+          'This IPA is unsigned. Use ESign, LCSign, KSign, SideStore, or AltStore to sign and install it; opening it directly in Files is not enough.',
           '1. Download the IPA and save it in the Files app on your iPhone or iPad.',
-          '2. Open SideStore → My Apps → +, then select MikuGamepad_v1.1_Unsigned.ipa.',
-          '3. Wait for SideStore to sign and install it, then open Miku Gamepad from the Home Screen.',
-          '4. Before the signature expires, open SideStore and refresh the app using SideStore’s instructions.'
+          '2. With ESign, LCSign, or KSign: import the IPA, sign it with a valid certificate, then choose Install.',
+          '3. With SideStore or AltStore: open My Apps → +, then select MikuGamepad_v1.1_Unsigned.ipa.',
+          '4. Wait for installation to finish, then open Miku Gamepad from the Home Screen. If iOS asks you to trust the developer, follow the on-device prompt.',
+          '5. Refresh the app according to the signing method’s expiry period.'
         ],
         actions: [
           { label: 'Tải IPA v1.1', href: './downloads/MikuGamepad_v1.1_Unsigned.ipa', primary: true, download: true }
